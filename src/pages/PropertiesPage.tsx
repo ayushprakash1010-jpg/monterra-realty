@@ -14,7 +14,9 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import AreaConverter from '../components/AreaConverter';
 import CorridorSchematic from '../components/CorridorSchematic';
+import Reveal from '../components/Reveal';
 import {
   corridorLocations,
   propertiesData,
@@ -23,27 +25,46 @@ import {
   type PropertyCategory,
   type PropertyListing,
 } from '../data/properties';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function PropertiesPage() {
+  usePageMeta({
+    title: 'Our Properties — Agricultural Land, Farmhouses & Villas | MONTERRA REALTY',
+    description:
+      'Explore curated agricultural land, farmhouse plots, ready farmhouses, and weekend villas across Karjat, Pali, and nearby Maharashtra destinations.',
+    canonicalPath: '/properties',
+  });
+
   const [searchParams, setSearchParams] = useSearchParams();
   const paramCategory = searchParams.get('category');
+  const paramCorridor = searchParams.get('corridor');
+
   const selectedCategory: 'All' | PropertyCategory =
     paramCategory && propertyCategories.includes(paramCategory as PropertyCategory)
       ? (paramCategory as PropertyCategory)
       : 'All';
 
-  const [selectedCorridor, setSelectedCorridor] = useState<'All' | CorridorLocation>('All');
+  const selectedCorridor: 'All' | CorridorLocation =
+    paramCorridor && corridorLocations.includes(paramCorridor as CorridorLocation)
+      ? (paramCorridor as CorridorLocation)
+      : 'All';
+
   const [activeListing, setActiveListing] = useState<PropertyListing | null>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
 
-  // Close modal with Escape key
+  // Close modal with Escape key and lock background scroll while open
   useEffect(() => {
     if (!activeListing) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveListing(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeListing]);
 
   const filteredProperties = useMemo(() => {
@@ -55,12 +76,27 @@ export default function PropertiesPage() {
   }, [selectedCategory, selectedCorridor]);
 
   const handleCategoryChange = (cat: 'All' | PropertyCategory) => {
+    const next = new URLSearchParams(searchParams);
     if (cat === 'All') {
-      searchParams.delete('category');
-      setSearchParams(searchParams, { replace: true });
+      next.delete('category');
     } else {
-      setSearchParams({ category: cat }, { replace: true });
+      next.set('category', cat);
     }
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleCorridorChange = (corridor: 'All' | CorridorLocation) => {
+    const next = new URLSearchParams(searchParams);
+    if (corridor === 'All') {
+      next.delete('corridor');
+    } else {
+      next.set('corridor', corridor);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  const handleResetFilters = () => {
+    setSearchParams({}, { replace: true });
   };
 
   const openListingModal = (listing: PropertyListing) => {
@@ -71,10 +107,10 @@ export default function PropertiesPage() {
   return (
     <div>
       {/* Page Hero */}
-      <section className="border-b border-sand bg-ivory pt-12 pb-12 lg:pt-16 lg:pb-14">
+      <section className="border-b border-sand bg-ivory pt-10 pb-10 lg:pt-14 lg:pb-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-sage-deep">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sage-deep">
               Our Properties
             </span>
             <h1 className="mt-3 text-4xl leading-[1.08] font-normal text-forest sm:text-5xl">
@@ -88,26 +124,31 @@ export default function PropertiesPage() {
           </div>
 
           {/* Compliance / Illustrative Sample Notice */}
-          <div className="mt-7 flex items-start gap-3 rounded-xl border border-sand bg-sand-soft/75 p-4 text-xs leading-relaxed text-charcoal">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-sand bg-sand-soft/75 p-4 text-xs leading-relaxed text-charcoal">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
             <p>
               <strong className="font-semibold text-forest">
                 Illustrative Showcase &amp; Verification Standard:
               </strong>{' '}
-              The cards below demonstrate MONTERRA REALTY&apos;s structured listing format across our
-              six property categories. Only verified approvals, ownership status, and permitted land
-              uses are shared for live client mandates during consultation.
+              The cards below demonstrate MONTERRA REALTY&apos;s structured listing format across
+              our six property categories. Only verified approvals, ownership status, and permitted
+              land uses are shared for live client mandates during consultation.
             </p>
           </div>
 
-          {/* Interactive Filters */}
-          <div className="mt-8 space-y-4">
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Property Categories">
+          {/* Interactive Filters — horizontally scrollable on narrow mobile so cards appear near the fold */}
+          <div className="mt-7 space-y-3.5">
+            <div
+              className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              role="tablist"
+              aria-label="Property Categories"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={selectedCategory === 'All'}
                 onClick={() => handleCategoryChange('All')}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                   selectedCategory === 'All'
                     ? 'bg-forest text-ivory'
                     : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
@@ -115,52 +156,66 @@ export default function PropertiesPage() {
               >
                 All Categories
               </button>
-              {propertyCategories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    selectedCategory === cat
-                      ? 'bg-forest text-ivory'
-                      : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {propertyCategories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                      isSelected
+                        ? 'bg-forest text-ivory'
+                        : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Location Corridor Filter */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="mr-1 text-[11px] font-semibold tracking-[0.16em] uppercase text-sage-deep">
+            {/* Consistent Bordered Location Filter Chips */}
+            <div
+              className="flex flex-nowrap items-center gap-2 overflow-x-auto pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              role="group"
+              aria-label="Filter by location corridor"
+            >
+              <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
                 Location:
               </span>
               <button
                 type="button"
-                onClick={() => setSelectedCorridor('All')}
-                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                aria-pressed={selectedCorridor === 'All'}
+                onClick={() => handleCorridorChange('All')}
+                className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                   selectedCorridor === 'All'
-                    ? 'bg-sand text-forest'
-                    : 'text-charcoal-muted hover:bg-sand-soft'
+                    ? 'border-forest/35 bg-sand text-forest'
+                    : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
                 }`}
               >
                 All Destinations
               </button>
-              {corridorLocations.map((loc) => (
-                <button
-                  key={loc}
-                  type="button"
-                  onClick={() => setSelectedCorridor(loc)}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                    selectedCorridor === loc
-                      ? 'bg-sand text-forest'
-                      : 'text-charcoal-muted hover:bg-sand-soft'
-                  }`}
-                >
-                  {loc}
-                </button>
-              ))}
+              {corridorLocations.map((loc) => {
+                const isSelected = selectedCorridor === loc;
+                return (
+                  <button
+                    key={loc}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleCorridorChange(loc)}
+                    className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                      isSelected
+                        ? 'border-forest/35 bg-sand text-forest'
+                        : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
+                    }`}
+                  >
+                    {loc}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -181,11 +236,8 @@ export default function PropertiesPage() {
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  onClick={() => {
-                    handleCategoryChange('All');
-                    setSelectedCorridor('All');
-                  }}
-                  className="rounded-full border border-forest px-5 py-2.5 text-xs font-semibold uppercase text-forest hover:bg-sand-soft"
+                  onClick={handleResetFilters}
+                  className="rounded-full border border-forest px-5 py-2.5 text-xs font-semibold uppercase text-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
                 >
                   Show All Properties
                 </button>
@@ -204,32 +256,44 @@ export default function PropertiesPage() {
                   key={property.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-ivory-card transition-shadow hover:shadow-[0_22px_48px_-20px_rgba(20,56,34,0.22)]"
                 >
-                  {/* Thumbnail + Photo Count */}
-                  <button
-                    type="button"
-                    onClick={() => openListingModal(property)}
-                    className="relative block w-full overflow-hidden text-left focus:outline-none"
-                    aria-label={`View gallery and details for ${property.name}`}
-                  >
-                    <img
-                      src={property.images[0].src}
-                      alt={property.images[0].caption}
-                      className="editorial-img aspect-[16/10] w-full object-cover"
-                    />
-                    <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
-                      <span className="rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
+                  {/* Thumbnail with isolated accessible trigger + visual overlay pills */}
+                  <div className="relative overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => openListingModal(property)}
+                      className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                      aria-label={`Open photo gallery and details for ${property.name}`}
+                    >
+                      <img
+                        src={property.images[0].src}
+                        alt={property.images[0].caption}
+                        width={1376}
+                        height={768}
+                        loading="lazy"
+                        decoding="async"
+                        className="editorial-img aspect-[16/10] w-full object-cover"
+                      />
+                    </button>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-3.5 right-16 top-3.5 flex flex-wrap gap-1.5"
+                    >
+                      <span className="max-w-full truncate rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
                         {property.category}
                       </span>
                     </div>
-                    <span className="absolute bottom-3 right-3 rounded-md bg-charcoal/80 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
+                    >
                       {property.images.length} Photos
                     </span>
-                  </button>
+                  </div>
 
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-sage-deep">
-                      <MapPin className="h-3.5 w-3.5" />
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
                       <span>{property.locationLabel}</span>
                     </div>
 
@@ -241,7 +305,7 @@ export default function PropertiesPage() {
                       {property.highlights}
                     </p>
 
-                    {/* Structured Template Summary */}
+                    {/* Valid <dl> Specification Summary */}
                     <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-sand pt-4 text-xs">
                       <div>
                         <dt className="text-[11px] uppercase tracking-wider text-charcoal-muted">
@@ -257,24 +321,25 @@ export default function PropertiesPage() {
                         </dt>
                         <dd className="mt-0.5 font-semibold text-forest">{property.price}</dd>
                       </div>
-                      <div className="col-span-2 flex items-start gap-1.5 text-charcoal-muted">
-                        <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage-deep" />
-                        <span>{property.documentationStatus}</span>
-                      </div>
                     </dl>
 
-                    {/* Card Actions */}
-                    <div className="mt-6 flex items-center gap-3 pt-2">
+                    <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-charcoal-muted">
+                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage-deep" />
+                      <span>{property.documentationStatus}</span>
+                    </p>
+
+                    {/* Card Actions pinned cleanly to bottom */}
+                    <div className="mt-auto flex items-center gap-3 pt-5">
                       <button
                         type="button"
                         onClick={() => openListingModal(property)}
-                        className="flex-1 rounded-full bg-forest px-4 py-2.5 text-center text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid"
+                        className="flex-1 rounded-full bg-forest px-4 py-2.5 text-center text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
                       >
                         View Details &amp; Map
                       </button>
                       <Link
                         to={`/contact?property=${encodeURIComponent(property.name)}&location=${encodeURIComponent(property.corridor)}&interest=${encodeURIComponent(property.propertyType)}`}
-                        className="inline-flex items-center justify-center rounded-full border border-sand p-2.5 text-forest transition-colors hover:border-forest hover:bg-sand-soft"
+                        className="inline-flex items-center justify-center rounded-full border border-sand p-2.5 text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
                         title="Enquire About This Property"
                         aria-label={`Enquire about ${property.name}`}
                       >
@@ -287,8 +352,13 @@ export default function PropertiesPage() {
             </div>
           )}
 
+          {/* Land Area Utility */}
+          <Reveal className="mt-12">
+            <AreaConverter />
+          </Reveal>
+
           {/* Custom Sourcing Callout */}
-          <div className="mt-14 rounded-2xl border border-sand bg-sand-soft/65 p-8 sm:p-10">
+          <div className="mt-10 rounded-2xl border border-sand bg-sand-soft/65 p-8 sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="text-3xl font-normal text-forest">
@@ -312,46 +382,54 @@ export default function PropertiesPage() {
         </div>
       </section>
 
-      {/* Property Detail Modal (Full Listing Template + Multi-Photo Gallery + Map Context) */}
+      {/* Property Detail Modal (Scroll isolated cleanly inside rounded container) */}
       {activeListing && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/75 p-4 backdrop-blur-sm sm:p-6"
+          className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-charcoal/75 p-3 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-property-title"
           onClick={() => setActiveListing(null)}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-sand bg-ivory shadow-2xl"
+            className="animate-modal-rise flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-sand bg-ivory shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Sticky Modal Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-sand bg-ivory/95 px-6 py-4 backdrop-blur-md">
-              <div>
-                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
+            {/* Modal Header */}
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-sand bg-ivory px-5 py-4 sm:px-7">
+              <div className="min-w-0">
+                <span className="block truncate text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
                   {activeListing.category} • {activeListing.locationLabel}
                 </span>
-                <h2 id="modal-property-title" className="text-2xl font-medium text-forest sm:text-3xl">
+                <h2
+                  id="modal-property-title"
+                  className="truncate text-2xl font-medium text-forest sm:text-3xl"
+                >
                   {activeListing.name}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveListing(null)}
-                className="rounded-full border border-sand p-2 text-charcoal transition-colors hover:bg-sand-soft hover:text-forest"
+                className="shrink-0 rounded-full border border-sand p-2 text-charcoal transition-colors hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
                 aria-label="Close property details"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8">
+            {/* Inner Scroll Body */}
+            <div className="flex-1 overflow-y-auto p-5 sm:p-8">
               {/* Multi-Photo Gallery */}
               <div className="relative overflow-hidden rounded-xl border border-sand bg-sand-soft">
                 <img
+                  key={activeListing.images[galleryIndex].src}
                   src={activeListing.images[galleryIndex].src}
                   alt={activeListing.images[galleryIndex].caption}
-                  className="aspect-[16/9] max-h-[420px] w-full object-cover"
+                  width={1376}
+                  height={768}
+                  decoding="async"
+                  className="animate-fade-in aspect-[16/9] max-h-[380px] w-full object-cover"
                 />
                 {activeListing.images.length > 1 && (
                   <>
@@ -362,7 +440,7 @@ export default function PropertiesPage() {
                           prev === 0 ? activeListing.images.length - 1 : prev - 1,
                         )
                       }
-                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                       aria-label="Previous photo"
                     >
                       <ChevronLeft className="h-5 w-5" />
@@ -374,7 +452,7 @@ export default function PropertiesPage() {
                           prev === activeListing.images.length - 1 ? 0 : prev + 1,
                         )
                       }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
                       aria-label="Next photo"
                     >
                       <ChevronRight className="h-5 w-5" />
@@ -393,7 +471,8 @@ export default function PropertiesPage() {
                     key={img.src + idx}
                     type="button"
                     onClick={() => setGalleryIndex(idx)}
-                    className={`overflow-hidden rounded-lg border-2 transition-all ${
+                    aria-label={`View photo ${idx + 1}: ${img.caption}`}
+                    className={`shrink-0 overflow-hidden rounded-lg border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
                       idx === galleryIndex
                         ? 'border-forest opacity-100'
                         : 'border-transparent opacity-65 hover:opacity-95'
@@ -402,6 +481,9 @@ export default function PropertiesPage() {
                     <img
                       src={img.src}
                       alt={img.caption}
+                      width={96}
+                      height={56}
+                      loading="lazy"
                       className="h-14 w-24 object-cover"
                     />
                   </button>
@@ -415,68 +497,70 @@ export default function PropertiesPage() {
                   <div>
                     <h3 className="text-2xl font-medium text-forest">Property Specifications</h3>
                     <div className="mt-3 overflow-hidden rounded-xl border border-sand bg-ivory-card">
-                      <table className="w-full text-left text-sm">
+                      <table className="w-full text-left text-xs sm:text-sm">
                         <tbody className="divide-y divide-sand">
-                          <tr>
-                            <th className="w-2/5 bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:w-2/5 sm:py-3">
                               Property Type
                             </th>
-                            <td className="px-4 py-3 text-charcoal">
+                            <td className="px-4 py-2.5 text-charcoal sm:py-3">
                               {activeListing.propertyType}
                             </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
                               Land Area
                             </th>
-                            <td className="px-4 py-3 text-charcoal tabular-nums">
+                            <td className="px-4 py-2.5 text-charcoal tabular-nums sm:py-3">
                               {activeListing.landArea}
                             </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
                               Price
                             </th>
-                            <td className="px-4 py-3 font-medium text-forest">
+                            <td className="px-4 py-2.5 font-medium text-forest sm:py-3">
                               {activeListing.price}
                             </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
-                              <span className="inline-flex items-center gap-1.5">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
+                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <Route className="h-3.5 w-3.5 text-sage-deep" />
                                 Road Access
                               </span>
                             </th>
-                            <td className="px-4 py-3 text-charcoal">{activeListing.roadAccess}</td>
+                            <td className="px-4 py-2.5 text-charcoal sm:py-3">
+                              {activeListing.roadAccess}
+                            </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
-                              <span className="inline-flex items-center gap-1.5">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
+                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <Droplets className="h-3.5 w-3.5 text-sage-deep" />
                                 Water Availability
                               </span>
                             </th>
-                            <td className="px-4 py-3 text-charcoal">
+                            <td className="px-4 py-2.5 text-charcoal sm:py-3">
                               {activeListing.waterAvailability}
                             </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
-                              <span className="inline-flex items-center gap-1.5">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
+                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <Zap className="h-3.5 w-3.5 text-sage-deep" />
                                 Electricity
                               </span>
                             </th>
-                            <td className="px-4 py-3 text-charcoal">
+                            <td className="px-4 py-2.5 text-charcoal sm:py-3">
                               {activeListing.electricity}
                             </td>
                           </tr>
-                          <tr>
-                            <th className="bg-sand-soft/50 px-4 py-3 font-semibold text-forest">
+                          <tr className="flex flex-col sm:table-row">
+                            <th className="bg-sand-soft/50 px-4 py-2 font-semibold text-forest sm:py-3">
                               Documentation Status
                             </th>
-                            <td className="px-4 py-3 font-medium text-sage-deep">
+                            <td className="px-4 py-2.5 font-medium text-sage-deep sm:py-3">
                               {activeListing.documentationStatus}
                             </td>
                           </tr>
@@ -518,10 +602,10 @@ export default function PropertiesPage() {
                     <Link
                       to={`/contact?property=${encodeURIComponent(activeListing.name)}&location=${encodeURIComponent(activeListing.corridor)}&interest=${encodeURIComponent(activeListing.propertyType)}`}
                       onClick={() => setActiveListing(null)}
-                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-5 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:bg-sand-soft"
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-4 py-3 text-center text-xs font-semibold tracking-wider uppercase text-forest whitespace-nowrap transition-colors hover:bg-sand-soft"
                     >
-                      Enquire About This Property
-                      <ArrowRight className="h-4 w-4" />
+                      Enquire About Property
+                      <ArrowRight className="h-4 w-4 shrink-0" />
                     </Link>
                   </div>
                 </div>

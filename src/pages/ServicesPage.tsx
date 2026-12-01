@@ -1,16 +1,26 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import AreaConverter from '../components/AreaConverter';
+import Reveal from '../components/Reveal';
 import { servicesList } from '../data/content';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function ServicesPage() {
+  usePageMeta({
+    title: 'Our Services — Agricultural Land, Construction & Documentation | MONTERRA REALTY',
+    description:
+      'Explore MONTERRA REALTY services: agricultural land buying and selling, farmhouse plots, civil engineering and construction, second homes, and legal coordination around Karjat and Pali.',
+    canonicalPath: '/services',
+  });
+
   return (
     <div>
       {/* Page Hero */}
-      <section className="border-b border-sand bg-ivory pt-12 pb-14 lg:pt-16 lg:pb-20">
+      <section className="border-b border-sand bg-ivory pt-10 pb-12 lg:pt-14 lg:pb-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-sage-deep">
+              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sage-deep">
                 Our Services
               </span>
               <h1 className="mt-3 text-4xl leading-[1.08] font-normal text-forest sm:text-5xl">
@@ -31,24 +41,30 @@ export default function ServicesPage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                 <img
-                  src="/images/corridor-karjat.jpg"
+                  src="/images/corridor-karjat.webp"
                   alt="Verdant Sahyadri hills, calm emerald water, and countryside land across Karjat"
+                  width={1376}
+                  height={768}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>
             </div>
           </div>
 
-          {/* Quick Jump Index */}
-          <div className="mt-12 flex flex-wrap gap-2 border-t border-sand pt-6">
+          {/* Quick Jump Index — single-row horizontal scroll on mobile, clean wrap on tablet/desktop */}
+          <div className="mt-10 flex flex-nowrap gap-2 overflow-x-auto border-t border-sand pt-5 pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {servicesList.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-sand bg-ivory-card px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-forest hover:bg-sand-soft hover:text-forest"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sand bg-ivory-card px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-forest hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
               >
-                <span className="font-serif text-sm text-ochre tabular-nums">{service.number}</span>
-                <span>{service.title}</span>
+                <span className="font-serif text-sm font-semibold text-ochre-ink tabular-nums">
+                  {service.number}
+                </span>
+                <span className="whitespace-nowrap">{service.title}</span>
               </a>
             ))}
           </div>
@@ -60,84 +76,93 @@ export default function ServicesPage() {
         {servicesList.map((service, index) => {
           const isEven = index % 2 === 1;
           return (
-            <div
-              key={service.id}
-              id={service.id}
-              className="scroll-mt-24 py-14 lg:py-20"
-            >
+            <div key={service.id} id={service.id} className="scroll-mt-24 py-14 lg:py-20">
               <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                  {/* Photo Column */}
-                  <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-5`}>
-                    <div className="group overflow-hidden rounded-2xl border border-sand bg-sand-soft">
-                      <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        className="editorial-img aspect-[4/3] w-full object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Narrative Column */}
-                  <div className={`${isEven ? 'lg:order-1' : 'lg:order-2'} lg:col-span-7`}>
-                    <div className="flex items-center gap-3">
-                      <span className="font-serif text-3xl text-ochre tabular-nums">
-                        {service.number}
-                      </span>
-                      <span className="h-[1px] w-8 bg-sand" />
-                      <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
-                        {service.tagline}
-                      </span>
-                    </div>
-
-                    <h2 className="mt-3 text-3xl leading-[1.14] font-normal text-forest sm:text-4xl">
-                      {service.title}
-                    </h2>
-
-                    <p className="mt-4 text-[15px] leading-relaxed text-charcoal sm:text-base">
-                      {service.summary}
-                    </p>
-
-                    {service.details && (
-                      <p className="mt-3 text-sm leading-relaxed text-charcoal-muted">
-                        {service.details}
-                      </p>
-                    )}
-
-                    {service.deliverables && (
-                      <div className="mt-6 rounded-xl border border-sand bg-ivory-card p-5 sm:p-6">
-                        <p className="text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
-                          {service.deliverablesTitle}
-                        </p>
-                        <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-                          {service.deliverables.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2.5 text-sm leading-snug text-charcoal"
-                            >
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                <Reveal>
+                  <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                    {/* Photo Column */}
+                    <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-5`}>
+                      <div className="group overflow-hidden rounded-2xl border border-sand bg-sand-soft">
+                        <img
+                          src={service.image}
+                          alt={service.imageAlt}
+                          width={1200}
+                          height={896}
+                          loading="lazy"
+                          decoding="async"
+                          className="editorial-img aspect-[4/3] w-full object-cover"
+                        />
                       </div>
-                    )}
+                    </div>
 
-                    <div className="mt-6">
-                      <Link
-                        to={`/contact?service=${encodeURIComponent(service.title)}`}
-                        className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:text-sage-deep"
-                      >
-                        Discuss This Service
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                    {/* Narrative Column */}
+                    <div className={`${isEven ? 'lg:order-1' : 'lg:order-2'} lg:col-span-7`}>
+                      <div className="flex items-center gap-3">
+                        <span className="font-serif text-3xl font-semibold text-ochre-ink tabular-nums">
+                          {service.number}
+                        </span>
+                        <span className="h-[1px] w-8 bg-sand" />
+                        <span className="text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
+                          {service.tagline}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-3 text-3xl leading-[1.14] font-normal text-forest sm:text-4xl">
+                        {service.title}
+                      </h2>
+
+                      <p className="mt-4 text-[15px] leading-relaxed text-charcoal sm:text-base">
+                        {service.summary}
+                      </p>
+
+                      {service.details && (
+                        <p className="mt-3 text-sm leading-relaxed text-charcoal-muted">
+                          {service.details}
+                        </p>
+                      )}
+
+                      {service.deliverables && (
+                        <div className="mt-6 rounded-xl border border-sand bg-ivory-card p-5 sm:p-6">
+                          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
+                            {service.deliverablesTitle}
+                          </p>
+                          <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+                            {service.deliverables.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2.5 text-sm leading-snug text-charcoal"
+                              >
+                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="mt-6">
+                        <Link
+                          to={`/contact?service=${encodeURIComponent(service.title)}`}
+                          className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:text-sage-deep"
+                        >
+                          Discuss This Service
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               </div>
             </div>
           );
         })}
+      </section>
+
+      {/* Utility Strip: Maharashtra Land Area Quick Converter */}
+      <section className="border-t border-sand bg-sand-soft/50 py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <AreaConverter />
+        </div>
       </section>
 
       {/* Our Service Commitment Band */}
@@ -145,7 +170,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-sand">
+              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sand">
                 Our Service Commitment
               </span>
               <h2 className="mt-3 text-3xl leading-[1.14] font-normal text-ivory sm:text-4xl">

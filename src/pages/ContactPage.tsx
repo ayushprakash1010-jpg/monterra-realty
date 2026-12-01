@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import {
   Building2,
   Check,
+  ChevronDown,
   Clock,
   Copy,
   Mail,
@@ -14,6 +15,7 @@ import {
 import CorridorSchematic from '../components/CorridorSchematic';
 import type { CorridorLocation } from '../data/properties';
 import { siteConfig } from '../data/siteConfig';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const interestOptions = [
   'Agricultural Land',
@@ -106,6 +108,13 @@ function getInitialContactState(searchParams: URLSearchParams): {
 }
 
 export default function ContactPage() {
+  usePageMeta({
+    title: 'Contact Us — Schedule a Site Visit or Consultation | MONTERRA REALTY',
+    description:
+      'Connect with MONTERRA REALTY in Mumbai to explore verified agricultural land, farmhouse plots, construction, and weekend villas in Karjat and Pali.',
+    canonicalPath: '/contact',
+  });
+
   const [searchParams] = useSearchParams();
   return <ContactPageContent key={searchParams.toString()} searchParams={searchParams} />;
 }
@@ -205,13 +214,16 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   };
 
+  const inputBaseClass =
+    'mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-base sm:text-sm text-charcoal placeholder:text-charcoal-muted/55 focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30';
+
   return (
     <div>
       {/* Page Header */}
-      <section className="border-b border-sand bg-ivory pt-12 pb-12 lg:pt-16 lg:pb-14">
+      <section className="border-b border-sand bg-ivory pt-10 pb-10 lg:pt-14 lg:pb-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-sage-deep">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sage-deep">
               Contact Us
             </span>
             <h1 className="mt-3 text-4xl leading-[1.08] font-normal text-forest sm:text-5xl">
@@ -227,23 +239,23 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
       </section>
 
       {/* Main Contact Grid */}
-      <section className="py-12 lg:py-20">
+      <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Advisory Info & Map Context */}
-            <div className="space-y-8 lg:col-span-5">
+            <div className="space-y-6 lg:col-span-5">
               <div className="rounded-2xl border border-sand bg-ivory-card p-6 sm:p-8">
-                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
+                <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sage-deep">
                   Get in Touch
                 </span>
                 <h2 className="mt-2 text-3xl font-medium text-forest">{siteConfig.brandName}</h2>
 
-                <div className="mt-6 space-y-5 text-sm">
+                <div className="mt-6 space-y-4 text-sm">
                   <div className="flex items-start gap-3.5">
                     <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
                     <div>
-                      <p className="font-semibold text-forest">Company Location</p>
-                      <p className="text-charcoal-muted">{siteConfig.headquarters}</p>
+                      <p className="font-semibold text-forest">Headquarters</p>
+                      <p className="text-charcoal-muted">{siteConfig.officeAddress}</p>
                     </div>
                   </div>
 
@@ -262,7 +274,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       {siteConfig.phoneHref ? (
                         <a
                           href={siteConfig.phoneHref}
-                          className="text-charcoal-muted hover:text-forest"
+                          className="text-charcoal-muted underline-offset-4 hover:text-forest hover:underline"
                         >
                           {siteConfig.phoneDisplay}
                         </a>
@@ -282,14 +294,6 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       >
                         {siteConfig.email}
                       </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-                    <div>
-                      <p className="font-semibold text-forest">Office Address</p>
-                      <p className="text-charcoal-muted">{siteConfig.officeAddress}</p>
                     </div>
                   </div>
 
@@ -318,12 +322,12 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
             <div className="lg:col-span-7">
               <div className="rounded-2xl border border-sand bg-ivory-card p-6 sm:p-10">
                 {submittedSummary ? (
-                  <div className="space-y-6">
+                  <div className="animate-fade-in space-y-6">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest text-ivory">
                       <Check className="h-6 w-6" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
+                      <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sage-deep">
                         {formRecordedOnServer ? 'Enquiry Received' : 'Enquiry Prepared'}
                       </span>
                       <h2 className="mt-2 text-3xl font-medium text-forest">
@@ -434,7 +438,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                     <input type="hidden" name="bot-field" value="" />
                     <input type="hidden" name="interestedIn" value={form.interestedIn} />
                     <div>
-                      <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
+                      <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sage-deep">
                         Enquiry Form
                       </span>
                       <h2 className="mt-2 text-3xl font-medium text-forest">
@@ -453,20 +457,25 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           htmlFor="fullName"
                           className="block text-xs font-semibold tracking-wider uppercase text-forest"
                         >
-                          Full Name <span className="text-ochre">*</span>
+                          Full Name <span className="text-ochre-ink">*</span>
                         </label>
                         <input
                           id="fullName"
                           name="fullName"
                           type="text"
+                          autoComplete="name"
                           required
+                          aria-invalid={Boolean(errors.fullName)}
+                          aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                           value={form.fullName}
                           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                           placeholder="e.g., Rohan Kulkarni"
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/55 focus:border-forest focus:outline-none"
+                          className={inputBaseClass}
                         />
                         {errors.fullName && (
-                          <p className="mt-1 text-xs text-red-700">{errors.fullName}</p>
+                          <p id="fullName-error" className="mt-1 text-xs text-red-700">
+                            {errors.fullName}
+                          </p>
                         )}
                       </div>
 
@@ -476,20 +485,25 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           htmlFor="mobileNumber"
                           className="block text-xs font-semibold tracking-wider uppercase text-forest"
                         >
-                          Mobile Number <span className="text-ochre">*</span>
+                          Mobile Number <span className="text-ochre-ink">*</span>
                         </label>
                         <input
                           id="mobileNumber"
                           name="mobileNumber"
                           type="tel"
+                          autoComplete="tel"
                           required
+                          aria-invalid={Boolean(errors.mobileNumber)}
+                          aria-describedby={errors.mobileNumber ? 'mobileNumber-error' : undefined}
                           value={form.mobileNumber}
                           onChange={(e) => setForm({ ...form, mobileNumber: e.target.value })}
                           placeholder="+91 98XXX XXXXX"
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/55 focus:border-forest focus:outline-none"
+                          className={inputBaseClass}
                         />
                         {errors.mobileNumber && (
-                          <p className="mt-1 text-xs text-red-700">{errors.mobileNumber}</p>
+                          <p id="mobileNumber-error" className="mt-1 text-xs text-red-700">
+                            {errors.mobileNumber}
+                          </p>
                         )}
                       </div>
 
@@ -499,20 +513,25 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           htmlFor="email"
                           className="block text-xs font-semibold tracking-wider uppercase text-forest"
                         >
-                          Email Address <span className="text-ochre">*</span>
+                          Email Address <span className="text-ochre-ink">*</span>
                         </label>
                         <input
                           id="email"
                           name="email"
                           type="email"
+                          autoComplete="email"
                           required
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? 'email-error' : undefined}
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="you@domain.com"
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/55 focus:border-forest focus:outline-none"
+                          className={inputBaseClass}
                         />
                         {errors.email && (
-                          <p className="mt-1 text-xs text-red-700">{errors.email}</p>
+                          <p id="email-error" className="mt-1 text-xs text-red-700">
+                            {errors.email}
+                          </p>
                         )}
                       </div>
 
@@ -524,29 +543,35 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                         >
                           Preferred Property Location
                         </label>
-                        <select
-                          id="preferredLocation"
-                          name="preferredLocation"
-                          value={form.preferredLocation}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setForm({ ...form, preferredLocation: val });
-                            if (
-                              val === 'Karjat' ||
-                              val === 'Pali' ||
-                              val === 'Nearby Destinations'
-                            ) {
-                              setSelectedMapCorridor(val);
-                            }
-                          }}
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal focus:border-forest focus:outline-none"
-                        >
-                          {locationOptions.map((loc) => (
-                            <option key={loc} value={loc}>
-                              {loc}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="relative mt-2">
+                          <select
+                            id="preferredLocation"
+                            name="preferredLocation"
+                            value={form.preferredLocation}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setForm({ ...form, preferredLocation: val });
+                              if (
+                                val === 'Karjat' ||
+                                val === 'Pali' ||
+                                val === 'Nearby Destinations'
+                              ) {
+                                setSelectedMapCorridor(val);
+                              }
+                            }}
+                            className="w-full appearance-none rounded-lg border border-sand bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+                          >
+                            {locationOptions.map((loc) => (
+                              <option key={loc} value={loc}>
+                                {loc}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-muted"
+                          />
+                        </div>
                       </div>
 
                       {/* 6. Approximate Budget */}
@@ -557,19 +582,25 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                         >
                           Approximate Budget
                         </label>
-                        <select
-                          id="budget"
-                          name="budget"
-                          value={form.budget}
-                          onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal focus:border-forest focus:outline-none"
-                        >
-                          {budgetOptions.map((b) => (
-                            <option key={b} value={b}>
-                              {b}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="relative mt-2">
+                          <select
+                            id="budget"
+                            name="budget"
+                            value={form.budget}
+                            onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                            className="w-full appearance-none rounded-lg border border-sand bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+                          >
+                            {budgetOptions.map((b) => (
+                              <option key={b} value={b}>
+                                {b}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-muted"
+                          />
+                        </div>
                       </div>
 
                       {/* 5. Interested In */}
@@ -584,8 +615,9 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                               <button
                                 key={option}
                                 type="button"
+                                aria-pressed={active}
                                 onClick={() => setForm({ ...form, interestedIn: option })}
-                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
+                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                                   active
                                     ? 'border-forest bg-forest text-ivory'
                                     : 'border-sand bg-ivory text-charcoal hover:border-sage'
@@ -614,7 +646,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
                           placeholder="Share any preferred plot size, number of bedrooms, construction timeline, or questions..."
-                          className="mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-muted/55 focus:border-forest focus:outline-none"
+                          className={inputBaseClass}
                         />
                       </div>
                     </div>
@@ -622,7 +654,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid disabled:opacity-70 sm:w-auto"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 disabled:opacity-70 sm:w-auto"
                     >
                       {isSubmitting ? 'Submitting...' : 'Submit Your Enquiry'}
                       <Send className="h-3.5 w-3.5" />
@@ -638,7 +670,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
             <h2 className="text-3xl font-normal text-forest sm:text-4xl">
               Your Second Home Journey Begins Here.
             </h2>
-            <p className="mt-2 font-serif text-xl italic text-sage-deep">
+            <p className="mt-2 font-serif text-xl font-medium italic text-sage-deep">
               Let&apos;s explore the possibilities together.
             </p>
           </div>

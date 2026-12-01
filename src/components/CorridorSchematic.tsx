@@ -17,24 +17,24 @@ const corridorDetails: Record<
 > = {
   Karjat: {
     driveTime: '~1.5 to 2 hrs from Mumbai',
-    route: 'Via Atal Setu / Sion–Panvel Expressway → Chowk / Neral',
+    route: 'Via Atal Setu / Sion–Panvel Expressway → Neral / Chowk',
     character: 'Lush Sahyadri foothills, hill reservoirs & gated weekend homes',
-    x: 270,
-    y: 118,
+    x: 274,
+    y: 112,
   },
   Pali: {
     driveTime: '~2 to 2.5 hrs from Mumbai',
-    route: 'Via Mumbai–Pune Expressway → Khopoli–Pali Highway',
+    route: 'Via Atal Setu / Mumbai–Pune Expressway → Khopoli–Pali Highway',
     character: 'Expansive agricultural land, orchards & quiet Raigad valleys',
-    x: 225,
-    y: 228,
+    x: 230,
+    y: 224,
   },
   'Nearby Destinations': {
     driveTime: '~1 to 2.5 hrs across peripheral pockets',
     route: 'Panvel / Khalapur / Khopoli / Konkan transition belt',
     character: 'Selected land & residential corridors vetted for access and title',
-    x: 168,
-    y: 158,
+    x: 164,
+    y: 162,
   },
 };
 
@@ -46,11 +46,13 @@ export default function CorridorSchematic({
 
   return (
     <div className="rounded-xl border border-sand bg-ivory-card p-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sage-deep">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span className="text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
           Regional Corridor Context
         </span>
-        <span className="text-xs font-medium text-charcoal-muted">Maharashtra Countryside Belt</span>
+        <span className="text-xs font-medium text-charcoal-muted">
+          Maharashtra Countryside Belt
+        </span>
       </div>
 
       <div className="relative overflow-hidden rounded-lg border border-sand/80 bg-[#ECE7DC]">
@@ -82,52 +84,79 @@ export default function CorridorSchematic({
           />
 
           {/* Western Coastline subtle hint */}
-          <path
-            d="M0 0 L52 0 C65 75, 42 150, 56 275 L0 275 Z"
-            fill="#DCE2D8"
-            opacity="0.7"
-          />
+          <path d="M0 0 L48 0 C60 75, 40 150, 52 275 L0 275 Z" fill="#DCE2D8" opacity="0.7" />
+
+          {/* Minimalist North compass marker */}
+          <g transform="translate(348, 28)">
+            <circle r="11" fill="#F7F4ED" fillOpacity="0.85" stroke="#D8CCB8" strokeWidth="1" />
+            <text
+              x="0"
+              y="3.5"
+              textAnchor="middle"
+              fill="#4F6344"
+              fontSize="9"
+              fontWeight="700"
+              fontFamily="Plus Jakarta Sans, sans-serif"
+            >
+              N
+            </text>
+          </g>
 
           {/* Expressway & Arterial Lines */}
           <path
-            d="M54 96 C95 106, 130 132, 168 158 C205 168, 240 136, 270 118"
+            d="M54 96 C95 108, 128 136, 164 162 C204 168, 240 132, 274 112"
             fill="none"
             stroke="#7A8E6E"
             strokeWidth="2"
             strokeDasharray="5 4"
           />
           <path
-            d="M168 158 C186 190, 204 210, 225 228"
+            d="M164 162 C186 190, 206 208, 230 224"
             fill="none"
             stroke="#7A8E6E"
             strokeWidth="2"
             strokeDasharray="5 4"
           />
 
-          {/* Mumbai HQ Anchor */}
+          {/* Subtle highway pill */}
+          <text
+            x="104"
+            y="102"
+            fill="#4F6344"
+            fontSize="8.5"
+            fontWeight="600"
+            fontFamily="Plus Jakarta Sans, sans-serif"
+            style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '4px' }}
+          >
+            Atal Setu / Expy
+          </text>
+
+          {/* Mumbai HQ Anchor (labels placed above/left of spline to avoid line collisions) */}
           <g transform="translate(54, 96)">
             <circle r="7" fill="#1F2421" />
             <circle r="3" fill="#F7F4ED" />
             <text
-              x="14"
-              y="-7"
+              x="0"
+              y="-24"
+              textAnchor="middle"
               fill="#1F2421"
-              fontSize="11"
-              fontWeight="600"
+              fontSize="10.5"
+              fontWeight="700"
               fontFamily="Plus Jakarta Sans, sans-serif"
               style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '4px' }}
             >
               MUMBAI (HQ)
             </text>
             <text
-              x="14"
-              y="7"
+              x="0"
+              y="-13"
+              textAnchor="middle"
               fill="#4B524D"
-              fontSize="9"
+              fontSize="8.5"
               fontFamily="Plus Jakarta Sans, sans-serif"
-              style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '3px' }}
+              style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '4px' }}
             >
-              Advisory Office
+              Advisory Desk
             </text>
           </g>
 
@@ -161,17 +190,15 @@ export default function CorridorSchematic({
               >
                 {onSelectCorridor && (
                   <rect
-                    x={isNearby ? -42 : -18}
-                    y={isNearby ? -30 : -18}
-                    width={isNearby ? 84 : 76}
-                    height={isNearby ? 46 : 36}
+                    x={isNearby ? -44 : -18}
+                    y={isNearby ? -36 : -18}
+                    width={isNearby ? 88 : 80}
+                    height={isNearby ? 52 : 36}
                     rx="8"
                     fill="transparent"
                   />
                 )}
-                {isSelected && (
-                  <circle r="17" fill="#143822" opacity="0.14" />
-                )}
+                {isSelected && <circle r="17" fill="#143822" opacity="0.14" />}
                 <circle
                   r={isSelected ? '8.5' : '6'}
                   fill={isSelected ? '#143822' : '#FCFBF8'}
@@ -180,14 +207,14 @@ export default function CorridorSchematic({
                 />
                 {isSelected && <circle r="3" fill="#F7F4ED" />}
                 <text
-                  x={isNearby ? 0 : 14}
-                  y={isNearby ? -14 : 4}
+                  x={isNearby ? -4 : 14}
+                  y={isNearby ? -19 : 4}
                   textAnchor={isNearby ? 'middle' : 'start'}
                   fill={isSelected ? '#143822' : '#4B524D'}
                   fontSize={isSelected ? '11.5' : '10'}
                   fontWeight={isSelected ? '700' : '500'}
                   fontFamily="Plus Jakarta Sans, sans-serif"
-                  style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '4px' }}
+                  style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '5px' }}
                 >
                   {isNearby ? 'Nearby Belt' : key}
                 </text>

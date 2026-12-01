@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://monterra-realty.netlify.app/sitemap.xml

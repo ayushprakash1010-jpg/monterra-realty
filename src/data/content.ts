@@ -45,6 +45,12 @@ export interface ServiceItem {
   imageAlt: string;
 }
 
+export interface LandFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const lifestyleBenefits: LifestyleBenefit[] = [
   {
     number: '01',
@@ -139,7 +145,7 @@ export const focusLocations: FocusLocation[] = [
     description:
       'Known for lush hills, scenic reservoirs, and year-round countryside charm, Karjat remains a sought-after corridor for agricultural parcels, farmhouse plots, and weekend homes.',
     highlights: ['Agricultural Land & Farm Plots', 'Ready Weekend Villas', 'Misty Mountain Views'],
-    image: '/images/corridor-karjat.jpg',
+    image: '/images/corridor-karjat.webp',
     imageAlt: 'Panoramic morning view of green Sahyadri hills and emerald water near Karjat',
   },
   {
@@ -150,7 +156,7 @@ export const focusLocations: FocusLocation[] = [
     description:
       'Surrounded by unspoiled natural terrain and tranquil village settings, Pali offers spacious opportunities for land ownership, fertile plantations, and bespoke farmhouse living.',
     highlights: ['Expansive Acreage Opportunities', 'Orchard & Plantation Estates', 'Low-Density Calm'],
-    image: '/images/corridor-pali.jpg',
+    image: '/images/corridor-pali.webp',
     imageAlt: 'Expansive agricultural land bordered by dry stone walls and mango orchards in Pali, Raigad',
   },
   {
@@ -161,7 +167,7 @@ export const focusLocations: FocusLocation[] = [
     description:
       'Beyond Karjat and Pali, we evaluate select land and residential opportunities in neighbouring micro-markets based on road access, infrastructure, and buyer brief.',
     highlights: ['Verified Road Access', 'Clear Ownership Status', 'Permitted Land-Use Alignment'],
-    image: '/images/property-farm-plot.jpg',
+    image: '/images/property-farm-plot.webp',
     imageAlt: 'Manicured multi-acre estate plot with paved approach road and lush hills in Raigad district',
   },
 ];
@@ -246,7 +252,7 @@ export const servicesList: ServiceItem[] = [
       'Find suitable agricultural land and rural parcels across Karjat, Pali, and surrounding locations. We support both buyers and sellers with property discovery, guided site visits, fair negotiations, and transaction coordination.',
     details:
       'Our emphasis is on ensuring you clearly understand exact boundaries, ownership records, approach road access, and applicable agricultural land-use rules before taking the next step.',
-    image: '/images/corridor-pali.jpg',
+    image: '/images/corridor-pali.webp',
     imageAlt: 'Fertile agricultural land and stone walls framed by distant hills in Pali',
   },
   {
@@ -258,7 +264,7 @@ export const servicesList: ServiceItem[] = [
       'Looking for an open parcel to shape your future farmhouse? We help you evaluate plot options aligned with your location preference, budget, road connectivity, and ground feasibility.',
     details:
       'Before any construction concept is drawn up, our team guides you through applicable local permissions, setbacks, and land-use considerations specific to the plot.',
-    image: '/images/property-farm-plot.jpg',
+    image: '/images/property-farm-plot.webp',
     imageAlt: 'Elevated view of a manicured countryside farmhouse plot with stone wall and approach road',
   },
   {
@@ -277,7 +283,7 @@ export const servicesList: ServiceItem[] = [
       'Dedicated on-site supervision and quality control',
       'Interior, landscape, and finishing coordination',
     ],
-    image: '/images/service-construction.jpg',
+    image: '/images/service-construction.webp',
     imageAlt: 'Stone masonry and warm teakwood courtyard farmhouse carefully crafted around mature trees',
   },
   {
@@ -289,7 +295,7 @@ export const servicesList: ServiceItem[] = [
       'Step straight into countryside living without managing a build from scratch. Explore ready-to-own second homes, gated weekend villas, and tranquil holiday properties across Karjat, Pali, and nearby destinations.',
     details:
       'Whether your priority is family weekends, serene nature views, or long-term lifestyle comfort, we curate built options suited to your requirements and budget.',
-    image: '/images/property-pool-villa.jpg',
+    image: '/images/property-pool-villa.webp',
     imageAlt: 'Ready-to-own boutique weekend villa with basalt stone pool and mountain backdrop',
   },
   {
@@ -307,7 +313,7 @@ export const servicesList: ServiceItem[] = [
       'Construction scheduling and project management',
       'Finishing touches and final handover coordination',
     ],
-    image: '/images/modern-retreat.jpg',
+    image: '/images/modern-retreat.webp',
     imageAlt: 'Contemporary glass and lime-plaster courtyard holiday residence surrounded by lush green lawns',
   },
   {
@@ -326,7 +332,7 @@ export const servicesList: ServiceItem[] = [
       'Independent legal verification through qualified advocates',
       'Sale deed preparation and registration coordination',
     ],
-    image: '/images/engineering-planning.jpg',
+    image: '/images/engineering-planning.webp',
     imageAlt: 'Architectural contour plans, stone samples, and survey documents on a warm timber table',
   },
   {
@@ -338,8 +344,41 @@ export const servicesList: ServiceItem[] = [
       'Alongside our core focus on agricultural land, farmhouses, and weekend homes, MONTERRA REALTY also advises clients on select residential and commercial real estate opportunities.',
     details:
       'We support curated property sourcing, acquisition or divestment advisory, and development coordination aligned with client objectives.',
-    image: '/images/hero-estate.jpg',
+    image: '/images/hero-estate.webp',
     imageAlt: 'Warm stone and teak residential development nestled against lush foothills',
+  },
+];
+
+export const landFaqs: LandFaqItem[] = [
+  {
+    id: 'ownership-rules',
+    question: 'Who is eligible to buy agricultural land or a farmhouse plot in Maharashtra?',
+    answer:
+      'Agricultural land acquisition in Maharashtra is governed by state tenancy and land-use regulations. Eligibility depends on the land classification (Agricultural vs. Non-Agricultural / NA sanctioned plots) and buyer status under applicable law. MONTERRA REALTY helps clarify land classification upfront and coordinates legal verification through qualified advocates before you commit.',
+  },
+  {
+    id: 'documentation-checks',
+    question: 'What property and revenue records are reviewed before a transaction?',
+    answer:
+      'We coordinate relevant ownership chains, 7/12 extracts and mutation entries, encumbrance checks, boundary demarcation, legal road-access rights, and permitted land-use records—working alongside qualified legal professionals for independent title due diligence and sale-deed registration.',
+  },
+  {
+    id: 'why-engineers',
+    question: 'Why does MONTERRA REALTY involve civil engineers during property selection?',
+    answer:
+      'Countryside plots around Karjat and Pali vary widely in slope, monsoon runoff, soil bearing capacity, and utility feasibility. Our civil engineering team evaluates site topography, drainage, access road stability, and realistic build costs before purchase—reducing unexpected development hurdles later.',
+  },
+  {
+    id: 'ready-vs-custom',
+    question: 'Should I choose a ready-to-own weekend villa or build from the ground up?',
+    answer:
+      'Ready farmhouses and weekend villas offer immediate personal use without managing timelines. Buying a vetted plot and building with MONTERRA REALTY suits owners wanting tailored room layouts, outdoor verandas, and material choices around existing trees—with end-to-end architectural and site supervision.',
+  },
+  {
+    id: 'visit-scheduling',
+    question: 'How are site visits across Karjat and Pali arranged?',
+    answer:
+      'Once we understand your budget, preferred travel distance from Mumbai, and intended use via our enquiry form or consultation call, we curate a focused shortlist and schedule accompanied site visits—typically 1.5 to 2.5 hours from Mumbai via Atal Setu or the Expressway.',
   },
 ];
 

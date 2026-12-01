@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Menu, X, MapPin } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { ArrowUpRight, MapPin, Menu, MessageCircle, X } from 'lucide-react';
 import { footerExpertiseLinks } from '../data/content';
+import { siteConfig } from '../data/siteConfig';
 
 interface LayoutProps {
   children: ReactNode;
@@ -18,22 +18,50 @@ const navLinks = [
 export default function Layout({ children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const whatsappDirectUrl = siteConfig.whatsappDigits
+    ? `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(
+        'Hello MONTERRA REALTY team, I would like to learn more about agricultural land, farmhouses, or second homes in Karjat & Pali.',
+      )}`
+    : '/contact';
+
   return (
     <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
+      {/* Skip to Main Content (Accessibility) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-forest focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:tracking-wider focus:uppercase focus:text-ivory focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-sand bg-ivory/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
           <Link
             to="/"
-            className="flex items-center focus:outline-none"
+            className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
             aria-label="MONTERRA REALTY Home"
             onClick={() => setMobileOpen(false)}
           >
-            <img
-              src="/images/monterra-logo.png"
-              alt="MONTERRA REALTY"
-              className="h-9 w-auto object-contain sm:h-10"
-            />
+            <picture>
+              <source srcSet="/images/monterra-logo.webp" type="image/webp" />
+              <img
+                src="/images/monterra-logo.png"
+                alt="MONTERRA REALTY"
+                width={560}
+                height={115}
+                className="h-9 w-auto object-contain sm:h-10"
+              />
+            </picture>
           </Link>
 
           {/* Desktop Navigation */}
@@ -44,7 +72,7 @@ export default function Layout({ children }: LayoutProps) {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative py-1 text-sm font-medium tracking-wide transition-colors ${
+                  `relative rounded-sm py-1 text-sm font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                     isActive
                       ? 'text-forest after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:bg-forest'
                       : 'text-charcoal-muted hover:text-forest'
@@ -60,7 +88,7 @@ export default function Layout({ children }: LayoutProps) {
           <div className="hidden items-center gap-4 md:flex">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid"
+              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
             >
               Talk to Our Team
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -70,7 +98,7 @@ export default function Layout({ children }: LayoutProps) {
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-sand-soft md:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 md:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
@@ -79,9 +107,9 @@ export default function Layout({ children }: LayoutProps) {
           </button>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Overlay Mobile Drawer (no sudden layout jump) */}
         {mobileOpen && (
-          <div className="border-t border-sand bg-ivory px-5 pb-6 pt-4 md:hidden">
+          <div className="animate-fade-in fixed inset-x-0 top-[69px] z-40 border-b border-sand bg-ivory/98 px-5 pb-6 pt-4 shadow-xl backdrop-blur-md md:hidden">
             <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
               {navLinks.map((item) => (
                 <NavLink
@@ -118,20 +146,44 @@ export default function Layout({ children }: LayoutProps) {
       </header>
 
       {/* Main Route Content */}
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
 
-      {/* Editorial Footer (Section 10 Specification) */}
+      {/* Discreet Floating WhatsApp Concierge */}
+      <a
+        href={whatsappDirectUrl}
+        target={siteConfig.whatsappDigits ? '_blank' : undefined}
+        rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
+        aria-label="Chat with MONTERRA REALTY on WhatsApp"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
+      >
+        <MessageCircle className="h-4 w-4 text-sand-soft" />
+        <span className="hidden sm:inline">WhatsApp Advisory</span>
+      </a>
+
+      {/* Editorial Footer */}
       <footer className="border-t border-forest-mid bg-forest text-ivory">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Brand Summary */}
             <div className="lg:col-span-5">
-              <Link to="/" className="inline-block">
-                <img
-                  src="/images/monterra-logo-light.png"
-                  alt="MONTERRA REALTY"
-                  className="h-10 w-auto object-contain"
-                />
+              <Link
+                to="/"
+                className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+              >
+                <picture>
+                  <source srcSet="/images/monterra-logo-light.webp" type="image/webp" />
+                  <img
+                    src="/images/monterra-logo-light.png"
+                    alt="MONTERRA REALTY"
+                    width={560}
+                    height={115}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-10 w-auto object-contain"
+                  />
+                </picture>
               </Link>
               <p className="mt-5 font-serif text-2xl font-normal tracking-wide text-sand-soft">
                 {siteConfig.tagline}
@@ -156,7 +208,7 @@ export default function Layout({ children }: LayoutProps) {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-sand"
+                      className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
                     >
                       {item.label}
                     </Link>
@@ -173,7 +225,10 @@ export default function Layout({ children }: LayoutProps) {
               <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-ivory/85 sm:grid-cols-2 lg:grid-cols-1">
                 {footerExpertiseLinks.map((item) => (
                   <li key={item.label}>
-                    <Link to={item.to} className="transition-colors hover:text-sand">
+                    <Link
+                      to={item.to}
+                      className="rounded-sm transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+                    >
                       {item.label}
                     </Link>
                   </li>
@@ -182,10 +237,11 @@ export default function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-7 text-xs text-ivory/65 sm:flex-row sm:items-center">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-7 text-xs text-ivory/70 sm:flex-row sm:items-center">
             <p>© {siteConfig.copyrightYear} MONTERRA REALTY. All Rights Reserved.</p>
             <p>
-              Agricultural land &amp; countryside properties subject to applicable ownership and land-use regulations.
+              Agricultural land &amp; countryside properties subject to applicable ownership and
+              land-use regulations.
             </p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 /**
  * Central business configuration for MONTERRA REALTY.
- * Update official phone, WhatsApp, email, and office address here when ready for production.
+ * Testing details currently active; replace phoneDisplay, phoneHref, whatsappDigits,
+ * email, and officeAddress with final Mumbai office details when ready.
  */
 export const siteConfig = {
   brandName: 'MONTERRA REALTY',
@@ -12,7 +13,7 @@ export const siteConfig = {
   phoneHref: 'tel:+919560806582',
   whatsappDigits: '919560806582',
   email: 'growytvercel@gmail.com',
-  officeAddress: 'Mumbai, Maharashtra, India (Office Address To Be Updated)',
+  officeAddress: 'Mumbai, Maharashtra, India (Consultations by Appointment)',
   consultationHours: 'Monday – Saturday, 10:00 AM – 6:30 PM IST (Site Visits by Appointment)',
   copyrightYear: 2026,
 } as const;

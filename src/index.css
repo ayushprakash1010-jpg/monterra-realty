@@ -7,7 +7,9 @@
   --color-sage-deep: #4f6344;
   --color-sand: #d8ccb8;
   --color-sand-soft: #efe8dc;
+  /* Ochre on dark surfaces (#143822) passes AA at 4.57:1; Ochre-ink on light ivory/cards passes AA at 4.94:1+ */
   --color-ochre: #b59467;
+  --color-ochre-ink: #846133;
   --color-ivory: #f7f4ed;
   --color-ivory-card: #fcfbf8;
   --color-charcoal: #1f2421;
@@ -28,6 +30,7 @@
   h1,
   h2,
   h3,
+  h4,
   .font-display {
     font-family: var(--font-serif);
     letter-spacing: -0.015em;
@@ -38,11 +41,69 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural image reveal on hover without jarring bounce */
+/* Subtle architectural image reveal on hover */
 .editorial-img {
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .editorial-img {
   transform: scale(1.035);
+}
+
+/* Tactile fade-up reveal choreography */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-rise {
+  animation: modalRise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-img,
+  .reveal-base {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .animate-fade-in,
+  .animate-modal-rise {
+    animation: none !important;
+  }
 }
