@@ -150,13 +150,13 @@ export default function Layout({ children }: LayoutProps) {
         {children}
       </main>
 
-      {/* Discreet Floating WhatsApp Concierge */}
+      {/* Discreet Floating WhatsApp Concierge (bottom-left so it never collides with host badges) */}
       <a
         href={whatsappDirectUrl}
         target={siteConfig.whatsappDigits ? '_blank' : undefined}
         rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
-        aria-label="Chat with MONTERRA REALTY on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
+        aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
+        className="fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
       >
         <MessageCircle className="h-4 w-4 text-sand-soft" />
         <span className="hidden sm:inline">WhatsApp Advisory</span>
