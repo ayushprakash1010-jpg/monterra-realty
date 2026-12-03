@@ -301,7 +301,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" />
                     <div>
                       <p className="font-semibold text-forest">Consultation Hours</p>
-                      <p className="text-xs leading-relaxed text-charcoal-muted">
+                      <p className="text-[13px] leading-relaxed text-charcoal-muted">
                         {siteConfig.consultationHours}
                       </p>
                     </div>
@@ -320,7 +320,10 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
 
             {/* Right: Enquiry Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-sand bg-ivory-card p-6 sm:p-10">
+              <div
+                id="enquiry-form"
+                className="scroll-mt-24 rounded-2xl border border-sand bg-ivory-card p-6 sm:p-10"
+              >
                 {submittedSummary ? (
                   <div className="animate-fade-in space-y-6">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest text-ivory">
@@ -617,7 +620,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                                 type="button"
                                 aria-pressed={active}
                                 onClick={() => setForm({ ...form, interestedIn: option })}
-                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                                   active
                                     ? 'border-forest bg-forest text-ivory'
                                     : 'border-sand bg-ivory text-charcoal hover:border-sage'
@@ -651,14 +654,20 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       </div>
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 disabled:opacity-70 sm:w-auto"
-                    >
-                      {isSubmitting ? 'Submitting...' : 'Submit Your Enquiry'}
-                      <Send className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="space-y-3">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 disabled:opacity-70 sm:w-auto"
+                      >
+                        {isSubmitting ? 'Submitting...' : 'Submit Your Enquiry'}
+                        <Send className="h-3.5 w-3.5" />
+                      </button>
+                      <p className="text-[13px] leading-relaxed text-charcoal-muted">
+                        We review every enquiry confidentially and typically respond within one
+                        business day.
+                      </p>
+                    </div>
                   </form>
                 )}
               </div>

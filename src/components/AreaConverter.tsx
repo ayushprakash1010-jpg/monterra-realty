@@ -41,7 +41,7 @@ export default function AreaConverter() {
             <h2 className="font-serif text-xl font-medium text-forest sm:text-2xl">
               Maharashtra Land Area Quick Converter
             </h2>
-            <p className="text-xs text-charcoal-muted">
+            <p className="text-[13px] text-charcoal-muted">
               Standard Raigad &amp; Karjat–Pali conversion (1 Acre = 40 Gunthas = 43,560 sq. ft.)
             </p>
           </div>

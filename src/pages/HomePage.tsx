@@ -41,7 +41,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.95rem] xl:text-[3.1rem]">
                 Your Second Home. Your Own Piece of Nature.
               </h1>
 
@@ -166,19 +166,19 @@ export default function HomePage() {
                 <div className="mt-8 grid gap-5 border-t border-sand pt-7 sm:grid-cols-3">
                   <div>
                     <p className="font-serif text-2xl font-medium text-forest">Integrated</p>
-                    <p className="mt-1 text-xs leading-relaxed text-charcoal-muted">
+                    <p className="mt-1 text-[13px] leading-relaxed text-charcoal-muted">
                       Real estate discovery paired directly with civil engineering insight.
                     </p>
                   </div>
                   <div>
                     <p className="font-serif text-2xl font-medium text-forest">Regional Focus</p>
-                    <p className="mt-1 text-xs leading-relaxed text-charcoal-muted">
+                    <p className="mt-1 text-[13px] leading-relaxed text-charcoal-muted">
                       Deep ground familiarity across Karjat, Pali &amp; Raigad belts.
                     </p>
                   </div>
                   <div>
                     <p className="font-serif text-2xl font-medium text-forest">Built or Ready</p>
-                    <p className="mt-1 text-xs leading-relaxed text-charcoal-muted">
+                    <p className="mt-1 text-[13px] leading-relaxed text-charcoal-muted">
                       Guidance whether buying land, a ready villa, or building ground up.
                     </p>
                   </div>
@@ -260,7 +260,7 @@ export default function HomePage() {
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sand">
                   Market Perspective
                 </span>
-                <h2 className="mt-3 text-3xl leading-[1.12] font-normal text-ivory sm:text-4xl lg:text-[2.75rem]">
+                <h2 className="mt-3 text-3xl leading-[1.12] font-medium text-ivory sm:text-4xl lg:text-[2.75rem]">
                   The Growing Appeal of Second Homes in India
                 </h2>
                 <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ivory/80">
@@ -304,12 +304,12 @@ export default function HomePage() {
                           {fig.value}
                         </p>
                         <p className="mt-2 text-sm font-medium text-ivory">{fig.label}</p>
-                        <p className="mt-1 text-xs text-ivory/70">{fig.source}</p>
+                        <p className="mt-1 text-[13px] text-ivory/75">{fig.source}</p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-8 rounded-xl border border-ivory/15 bg-forest/70 p-4 text-xs leading-relaxed text-ivory/80">
+                  <div className="mt-8 rounded-xl border border-ivory/15 bg-forest/70 p-4 text-[13px] leading-relaxed text-ivory/85">
                     <strong className="font-semibold text-sand">Scope &amp; Disclosure:</strong>{' '}
                     Luxury second-home metrics reflect ANAROCK estimates reported by Financial
                     Express (January 2026) and broader residential figures from the Economic Survey
@@ -389,7 +389,7 @@ export default function HomePage() {
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-charcoal-muted">
                         {loc.description}
                       </p>
-                      <ul className="mt-5 space-y-1.5 border-t border-sand pt-4 text-xs font-medium text-forest">
+                      <ul className="mt-5 space-y-1.5 border-t border-sand pt-4 text-[13px] font-medium text-forest">
                         {loc.highlights.map((h) => (
                           <li key={h} className="flex items-center gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-ochre-ink" />
@@ -445,7 +445,7 @@ export default function HomePage() {
                   {lifecycleCapabilities.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 rounded-lg border border-sand bg-ivory-card/90 p-3 text-xs leading-relaxed font-medium text-charcoal"
+                      className="flex items-start gap-2.5 rounded-lg border border-sand bg-ivory-card/90 p-3 text-[13px] leading-relaxed font-medium text-charcoal"
                     >
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
                       <span>{item}</span>
@@ -571,7 +571,7 @@ export default function HomePage() {
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sand">
               Begin Your Search
             </span>
-            <h2 className="mt-3 text-4xl leading-[1.08] font-normal text-ivory sm:text-5xl">
+            <h2 className="mt-3 text-4xl leading-[1.08] font-medium text-ivory sm:text-5xl">
               Make Room for a Different Kind of Living.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ivory/85">

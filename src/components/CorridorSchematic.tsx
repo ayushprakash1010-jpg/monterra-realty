@@ -51,7 +51,7 @@ export default function CorridorSchematic({
           Regional Corridor Context
         </span>
         <span className="text-xs font-medium text-charcoal-muted">
-          Maharashtra Countryside Belt
+          {onSelectCorridor ? 'Click a corridor pin to pre-select' : 'Maharashtra Countryside Belt'}
         </span>
       </div>
 
@@ -224,13 +224,13 @@ export default function CorridorSchematic({
         </svg>
       </div>
 
-      <div className="mt-4 space-y-1.5 border-t border-sand/80 pt-3.5 text-xs">
+      <div className="mt-4 space-y-1.5 border-t border-sand/80 pt-3.5 text-[13px]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-semibold text-forest">{activeCorridor} Corridor</span>
           <span className="font-medium text-sage-deep">{active.driveTime}</span>
         </div>
         <p className="text-charcoal-muted">{active.route}</p>
-        <p className="text-[11px] text-charcoal-muted/90">{active.character}</p>
+        <p className="text-xs text-charcoal-muted/95">{active.character}</p>
       </div>
     </div>
   );

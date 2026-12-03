@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, MapPin, Menu, MessageCircle, X } from 'lucide-react';
 import { footerExpertiseLinks } from '../data/content';
 import { siteConfig } from '../data/siteConfig';
@@ -17,6 +17,22 @@ const navLinks = [
 
 export default function Layout({ children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolledPastFold, setScrolledPastFold] = useState(false);
+  const { pathname } = useLocation();
+  const isContactPage = pathname === '/contact';
+  const headerCta = isContactPage
+    ? { label: 'Explore Properties', to: '/properties' }
+    : { label: 'Talk to Our Team', to: '/contact#enquiry-form' };
+  const mobileCta = isContactPage
+    ? { label: 'Explore Properties', to: '/properties' }
+    : { label: 'Schedule a Consultation', to: '/contact#enquiry-form' };
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastFold(window.scrollY > 220);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -44,7 +60,11 @@ export default function Layout({ children }: LayoutProps) {
       </a>
 
       {/* Top Header */}
-      <header className="sticky top-0 z-40 border-b border-sand bg-ivory/95 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-50 border-b border-sand transition-colors ${
+          mobileOpen ? 'bg-sand-soft' : 'bg-sand-soft/95 backdrop-blur-md'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
           <Link
             to="/"
@@ -87,10 +107,10 @@ export default function Layout({ children }: LayoutProps) {
           {/* Header Action */}
           <div className="hidden items-center gap-4 md:flex">
             <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+              to={headerCta.to}
+              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
             >
-              Talk to Our Team
+              {headerCta.label}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -98,7 +118,7 @@ export default function Layout({ children }: LayoutProps) {
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-ivory/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 md:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
@@ -106,10 +126,17 @@ export default function Layout({ children }: LayoutProps) {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+      </header>
 
-        {/* Overlay Mobile Drawer (no sudden layout jump) */}
-        {mobileOpen && (
-          <div className="animate-fade-in fixed inset-x-0 top-[69px] z-40 border-b border-sand bg-ivory/98 px-5 pb-6 pt-4 shadow-xl backdrop-blur-md md:hidden">
+      {/* Overlay Mobile Drawer (rendered outside <header> so backdrop-blur-md does not trap fixed scrim) */}
+      {mobileOpen && (
+        <>
+          <div
+            className="fixed inset-0 top-[66px] z-40 bg-charcoal/35 backdrop-blur-[2px] md:hidden"
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="animate-fade-in fixed inset-x-0 top-[66px] z-50 border-b border-sand bg-sand-soft px-5 pb-6 pt-4 shadow-xl md:hidden">
             <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
               {navLinks.map((item) => (
                 <NavLink
@@ -119,7 +146,7 @@ export default function Layout({ children }: LayoutProps) {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                      isActive ? 'bg-sand-soft text-forest' : 'text-charcoal hover:bg-sand-soft/60'
+                      isActive ? 'bg-ivory text-forest' : 'text-charcoal hover:bg-ivory/60'
                     }`
                   }
                 >
@@ -129,11 +156,11 @@ export default function Layout({ children }: LayoutProps) {
             </nav>
             <div className="mt-5 border-t border-sand pt-4">
               <Link
-                to="/contact"
+                to={mobileCta.to}
                 onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold tracking-wider uppercase text-ivory"
               >
-                Schedule a Consultation
+                {mobileCta.label}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-charcoal-muted">
@@ -142,29 +169,31 @@ export default function Layout({ children }: LayoutProps) {
               </p>
             </div>
           </div>
-        )}
-      </header>
+        </>
+      )}
 
       {/* Main Route Content */}
       <main id="main-content" className="flex-1">
         {children}
       </main>
 
-      {/* Discreet Floating WhatsApp Concierge (bottom-left so it never collides with host badges) */}
-      <a
-        href={whatsappDirectUrl}
-        target={siteConfig.whatsappDigits ? '_blank' : undefined}
-        rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
-        aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
-        className="fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
-      >
-        <MessageCircle className="h-4 w-4 text-sand-soft" />
-        <span className="hidden sm:inline">WhatsApp Advisory</span>
-      </a>
+      {/* Discreet Floating WhatsApp Concierge (shown after scrolling past hero fold; hidden on /contact) */}
+      {!isContactPage && !mobileOpen && scrolledPastFold && (
+        <a
+          href={whatsappDirectUrl}
+          target={siteConfig.whatsappDigits ? '_blank' : undefined}
+          rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
+          aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
+          className="animate-fade-in fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
+        >
+          <MessageCircle className="h-4 w-4 text-sand-soft" />
+          <span className="hidden sm:inline">WhatsApp Advisory</span>
+        </a>
+      )}
 
       {/* Editorial Footer */}
       <footer className="border-t border-forest-mid bg-forest text-ivory">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 pt-14 pb-28 sm:px-8 lg:px-10 lg:pt-16 lg:pb-28">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Brand Summary */}
             <div className="lg:col-span-5">
@@ -179,7 +208,6 @@ export default function Layout({ children }: LayoutProps) {
                     alt="MONTERRA REALTY"
                     width={560}
                     height={115}
-                    loading="lazy"
                     decoding="async"
                     className="h-10 w-auto object-contain"
                   />

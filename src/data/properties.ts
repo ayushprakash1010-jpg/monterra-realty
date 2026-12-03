@@ -66,7 +66,7 @@ export const propertiesData: PropertyListing[] = [
     documentationStatus: 'Illustrative Showcase — Title, 7/12 & Permitted Use Verified Before Viewing',
     isIllustrative: true,
     highlights:
-      'Designed around mature mango trees with a stone-and-teak veranda framing unobstructed Sahyadri hill views, natural drainage grading, and gated perimeter boundary.',
+      'Built around mature mango trees with a stone-and-teak veranda, Sahyadri hill views, engineered drainage grading, and a gated boundary.',
     keyFeatures: [
       'Natural basalt masonry & Mangalore-tiled eaves',
       'Shaded courtyard veranda overlooking private orchard',
@@ -96,7 +96,7 @@ export const propertiesData: PropertyListing[] = [
     documentationStatus: 'Illustrative Showcase — Clear 7/12 Chain & Eligibility Rules Disclosed',
     isIllustrative: true,
     highlights:
-      'Expansive gentle-slope agricultural parcel framed by dry-stacked basalt walls, thriving chikoo and Alphonso mango trees, and uninterrupted rural vistas.',
+      'Gentle-slope agricultural acreage framed by dry-stacked basalt walls, mature chikoo and Alphonso mango trees, and serene valley vistas.',
     keyFeatures: [
       'Fertile red-loam terrain suited to horticulture',
       'Established stone boundary demarcation',
@@ -117,7 +117,7 @@ export const propertiesData: PropertyListing[] = [
     corridor: 'Karjat',
     category: 'Second Homes & Weekend Villas',
     propertyType: 'Second Home & Weekend Villa',
-    landArea: '24,000 sq. ft. Plot (~22 Gunthas)',
+    landArea: '24,000 sq. ft. (~22 Gunthas)',
     price: 'Upon Private Consultation',
     roadAccess: 'Paved internal estate road off state highway',
     waterAvailability: 'Dedicated borewell + filtration system',
@@ -125,7 +125,7 @@ export const propertiesData: PropertyListing[] = [
     documentationStatus: 'Illustrative Showcase — Approved NA & Occupancy Verification Format',
     isIllustrative: true,
     highlights:
-      'A ready-to-own contemporary weekend villa crafted with lime-plastered walls, a basalt plunge pool, and native tropical landscaping minutes from calm hill reservoirs.',
+      'Ready-to-own contemporary weekend villa with lime-plastered walls, a basalt plunge pool, and tropical gardens near tranquil reservoirs.',
     keyFeatures: [
       'Private basalt-lined plunge pool & timber deck',
       'Seamless indoor-outdoor pavilion architecture',
@@ -154,7 +154,7 @@ export const propertiesData: PropertyListing[] = [
     documentationStatus: 'Illustrative Showcase — Demarcation & Permitted Use Pre-Checked',
     isIllustrative: true,
     highlights:
-      'Engineered open estate parcels complete with stone boundary walls, avenue palms, and contour planning—ideal for buyers wanting MONTERRA REALTY to build a custom courtyard home.',
+      'Engineered estate parcels with stone boundary walls and contour planning—ready for MONTERRA REALTY to design your custom courtyard home.',
     keyFeatures: [
       'Ready for custom MONTERRA civil engineering & construction',
       'Gentle meadow grade minimizing heavy earthwork',
@@ -183,7 +183,7 @@ export const propertiesData: PropertyListing[] = [
     documentationStatus: 'Illustrative Showcase — NA Sanctioned Layout Verification Format',
     isIllustrative: true,
     highlights:
-      'Level residential plots positioned between expressway connectivity and Sahyadri greenery, suited to compact custom holiday cottages or permanent semi-rural homes.',
+      'Level residential plots linking fast expressway access with Sahyadri greenery, ideal for compact holiday cottages or calm semi-rural homes.',
     keyFeatures: [
       'Practical footprint for low-maintenance weekend homes',
       'Strong year-round highway connectivity toward Mumbai & Pune',
@@ -204,15 +204,15 @@ export const propertiesData: PropertyListing[] = [
     corridor: 'Nearby Destinations',
     category: 'Selected Residential & Commercial Properties',
     propertyType: 'Residential / Commercial Mandate',
-    landArea: 'Requirement-Matched Mandate',
-    price: 'Mandate-Specific Advisory',
+    landArea: 'Client-Brief Matched',
+    price: 'Mandate-Specific',
     roadAccess: 'Urban / arterial highway access verified per asset',
     waterAvailability: 'Municipal / MIDC utility verified per site',
     electricity: 'Commercial or residential load verified',
     documentationStatus: 'Title, Approvals & Compliance Verified Per Transaction',
     isIllustrative: true,
     highlights:
-      'Select residential apartments, plotted investments, and commercial spaces sourced around Mumbai and emerging Navi Mumbai growth corridors on an advisory mandate basis.',
+      'Curated apartments, plotted investments, and commercial spaces sourced across Mumbai and Navi Mumbai corridors under dedicated mandates.',
     keyFeatures: [
       'Bespoke property sourcing aligned to client brief',
       'Technical quality inspection by civil engineers',

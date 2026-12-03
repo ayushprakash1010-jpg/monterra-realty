@@ -1,7 +1,6 @@
 /**
  * Central business configuration for MONTERRA REALTY.
- * Testing details currently active; replace phoneDisplay, phoneHref, whatsappDigits,
- * email, and officeAddress with final Mumbai office details when ready.
+ * Official phone and email updated; update officeAddress when street address is finalised.
  */
 export const siteConfig = {
   brandName: 'MONTERRA REALTY',
@@ -9,10 +8,10 @@ export const siteConfig = {
   shortTagline: 'Your space beyond the city.',
   headquarters: 'Mumbai, Maharashtra, India',
   primaryLocations: 'Karjat, Pali and surrounding destinations',
-  phoneDisplay: '+91 95608 06582',
-  phoneHref: 'tel:+919560806582',
-  whatsappDigits: '919560806582',
-  email: 'growytvercel@gmail.com',
+  phoneDisplay: '+91 81042 83257',
+  phoneHref: 'tel:+918104283257',
+  whatsappDigits: '918104283257',
+  email: 'enquiry.monterra@gmail.com',
   officeAddress: 'Mumbai, Maharashtra, India (Consultations by Appointment)',
   consultationHours: 'Monday – Saturday, 10:00 AM – 6:30 PM IST (Site Visits by Appointment)',
   copyrightYear: 2026,

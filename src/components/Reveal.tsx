@@ -16,18 +16,42 @@ export default function Reveal({ children, className = '', delayMs = 0 }: Reveal
       return;
     }
 
+    const revealIfReached = () => {
+      if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfReached()) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           setVisible(true);
           observer.disconnect();
+          window.removeEventListener('scroll', onScroll);
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' },
     );
 
+    const onScroll = () => {
+      if (revealIfReached()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (

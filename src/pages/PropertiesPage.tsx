@@ -124,7 +124,7 @@ export default function PropertiesPage() {
           </div>
 
           {/* Compliance / Illustrative Sample Notice */}
-          <div className="mt-6 flex items-start gap-3 rounded-xl border border-sand bg-sand-soft/75 p-4 text-xs leading-relaxed text-charcoal">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-sand bg-sand-soft/75 p-4 text-[13px] leading-relaxed text-charcoal">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
             <p>
               <strong className="font-semibold text-forest">
@@ -139,10 +139,13 @@ export default function PropertiesPage() {
           {/* Interactive Filters — horizontally scrollable on narrow mobile so cards appear near the fold */}
           <div className="mt-7 space-y-3.5">
             <div
-              className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
               role="tablist"
               aria-label="Property Categories"
             >
+              <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
+                Category:
+              </span>
               <button
                 type="button"
                 role="tab"
@@ -179,7 +182,7 @@ export default function PropertiesPage() {
 
             {/* Consistent Bordered Location Filter Chips */}
             <div
-              className="flex flex-nowrap items-center gap-2 overflow-x-auto pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
               role="group"
               aria-label="Filter by location corridor"
             >
@@ -301,12 +304,12 @@ export default function PropertiesPage() {
                       {property.name}
                     </h2>
 
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-charcoal-muted">
+                    <p className="mt-2.5 line-clamp-4 text-sm leading-relaxed text-charcoal-muted">
                       {property.highlights}
                     </p>
 
                     {/* Valid <dl> Specification Summary */}
-                    <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-sand pt-4 text-xs">
+                    <dl className="mt-5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-3 gap-y-3 border-t border-sand pt-4 text-[13px]">
                       <div>
                         <dt className="text-[11px] uppercase tracking-wider text-charcoal-muted">
                           Land Area
@@ -323,7 +326,7 @@ export default function PropertiesPage() {
                       </div>
                     </dl>
 
-                    <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-charcoal-muted">
+                    <p className="mt-3 flex items-start gap-1.5 text-[13px] leading-relaxed text-charcoal-muted">
                       <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage-deep" />
                       <span>{property.documentationStatus}</span>
                     </p>
@@ -396,14 +399,14 @@ export default function PropertiesPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-sand bg-ivory px-5 py-4 sm:px-7">
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-sand bg-ivory px-5 py-4 sm:items-center sm:px-7">
               <div className="min-w-0">
-                <span className="block truncate text-xs font-semibold tracking-[0.16em] uppercase text-sage-deep">
+                <span className="block text-xs font-semibold leading-snug tracking-[0.14em] uppercase text-sage-deep">
                   {activeListing.category} • {activeListing.locationLabel}
                 </span>
                 <h2
                   id="modal-property-title"
-                  className="truncate text-2xl font-medium text-forest sm:text-3xl"
+                  className="mt-0.5 text-2xl font-medium text-forest sm:text-3xl"
                 >
                   {activeListing.name}
                 </h2>
@@ -578,7 +581,7 @@ export default function PropertiesPage() {
                       {activeListing.keyFeatures.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-charcoal"
+                          className="flex items-start gap-2 text-[13px] leading-relaxed text-charcoal"
                         >
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
                           <span>{feat}</span>
@@ -604,7 +607,7 @@ export default function PropertiesPage() {
                       onClick={() => setActiveListing(null)}
                       className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-4 py-3 text-center text-xs font-semibold tracking-wider uppercase text-forest whitespace-nowrap transition-colors hover:bg-sand-soft"
                     >
-                      Enquire About Property
+                      Enquire About This Property
                       <ArrowRight className="h-4 w-4 shrink-0" />
                     </Link>
                   </div>
