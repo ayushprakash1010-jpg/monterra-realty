@@ -265,8 +265,16 @@ export default function Layout({ children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-7 text-xs text-ivory/70 sm:flex-row sm:items-center">
-            <p>© {siteConfig.copyrightYear} MONTERRA REALTY. All Rights Reserved.</p>
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-ivory/15 pt-7 text-xs text-ivory/75 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p>© {siteConfig.copyrightYear} MONTERRA REALTY. All Rights Reserved.</p>
+              <Link
+                to="/privacy"
+                className="underline decoration-ivory/35 underline-offset-4 transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+              >
+                Privacy &amp; Terms
+              </Link>
+            </div>
             <p>
               Agricultural land &amp; countryside properties subject to applicable ownership and
               land-use regulations.

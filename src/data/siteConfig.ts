@@ -7,7 +7,7 @@ export const siteConfig = {
   tagline: 'Your Second Home. Your Own Piece of Nature.',
   shortTagline: 'Your space beyond the city.',
   headquarters: 'Mumbai, Maharashtra, India',
-  primaryLocations: 'Karjat, Pali and surrounding destinations',
+  primaryLocations: 'Karjat, Pali (Raigad) and surrounding destinations',
   phoneDisplay: '+91 81042 83257',
   phoneHref: 'tel:+918104283257',
   whatsappDigits: '918104283257',

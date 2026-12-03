@@ -121,18 +121,13 @@ export const demandDrivers: DemandDriver[] = [
 export const marketFigures = [
   {
     value: '$3B+',
-    label: "Estimated value of India's luxury second-home market",
+    label: "Estimated value of India's luxury second-home segment",
     source: 'ANAROCK estimates via Financial Express, Jan 2026',
   },
   {
     value: '20%+',
     label: 'Reported annual growth across the luxury second-home segment',
-    source: 'Segment benchmark, not specific to Karjat–Pali land',
-  },
-  {
-    value: '4.1 Lakh',
-    label: "Residential units sold across India's top 8 cities in 2023 (+33% YoY)",
-    source: 'Economic Survey 2023–24',
+    source: 'Industry benchmark, not specific to Karjat–Pali (Raigad) land',
   },
 ];
 
@@ -150,11 +145,11 @@ export const focusLocations: FocusLocation[] = [
   },
   {
     id: 'pali',
-    name: 'Pali',
+    name: 'Pali, Raigad',
     subtitle: 'Raigad Countryside & Orchard Belt',
     distanceHint: 'Connected via Mumbai–Pune & Konkan corridors',
     description:
-      'Surrounded by unspoiled natural terrain and tranquil village settings, Pali offers spacious opportunities for land ownership, fertile plantations, and bespoke farmhouse living.',
+      'Surrounded by unspoiled natural terrain and tranquil village settings, Pali (Raigad) offers spacious opportunities for land ownership, fertile plantations, and bespoke farmhouse living.',
     highlights: ['Expansive Acreage Opportunities', 'Orchard & Plantation Estates', 'Low-Density Calm'],
     image: '/images/corridor-pali.webp',
     imageAlt: 'Expansive agricultural land bordered by dry stone walls and mango orchards in Pali, Raigad',
@@ -165,8 +160,8 @@ export const focusLocations: FocusLocation[] = [
     subtitle: 'Curated Peripheral Corridors',
     distanceHint: 'Evaluated per project suitability',
     description:
-      'Beyond Karjat and Pali, we evaluate select land and residential opportunities in neighbouring micro-markets based on road access, infrastructure, and buyer brief.',
-    highlights: ['Verified Road Access', 'Clear Ownership Status', 'Permitted Land-Use Alignment'],
+      'Beyond Karjat and Pali (Raigad), we evaluate select land and residential opportunities in neighbouring micro-markets based on road access, infrastructure, and buyer brief.',
+    highlights: ['Approach Road Assessment', 'Clear Ownership Checks', 'Permitted Land-Use Alignment'],
     image: '/images/property-farm-plot.webp',
     imageAlt: 'Manicured multi-acre estate plot with paved approach road and lush hills in Raigad district',
   },
@@ -181,7 +176,7 @@ export const monterraAdvantages: AdvantageItem[] = [
   {
     title: 'Location-Focused Solutions',
     description:
-      'Dedicated ground knowledge across Karjat, Pali, and nearby countryside destinations rather than scattered urban listings.',
+      'Dedicated ground knowledge across Karjat, Pali (Raigad), and nearby countryside destinations rather than scattered urban listings.',
   },
   {
     title: 'Documentation Coordination',
@@ -191,7 +186,7 @@ export const monterraAdvantages: AdvantageItem[] = [
   {
     title: 'Construction Capabilities',
     description:
-      'In-house planning across architectural layout, civil engineering, material sourcing, and on-site farmhouse execution.',
+      'Integrated assistance across architectural layout, civil engineering guidance, material planning, and farmhouse execution coordination.',
   },
   {
     title: 'End-to-End Continuity',
@@ -206,12 +201,12 @@ export const monterraAdvantages: AdvantageItem[] = [
 ];
 
 export const lifecycleCapabilities: string[] = [
-  'Identifying verified land and countryside property opportunities',
+  'Identifying suitable land and countryside property opportunities',
   'Evaluating site topography, road access, and development feasibility',
   'Architectural layout and space planning tailored to the terrain',
-  'Civil engineering, structural design, and site supervision',
-  'Land record verification and sale-deed registration coordination',
-  'Turnkey farmhouse and custom second-home handover',
+  'Civil engineering, structural planning, and execution coordination',
+  'Land record due diligence and sale-deed registration coordination',
+  'End-to-end farmhouse and second-home handover support',
 ];
 
 export const processSteps: ProcessStep[] = [
@@ -238,7 +233,7 @@ export const processSteps: ProcessStep[] = [
   {
     step: '05',
     title: 'Build & Handover',
-    description: 'Complete registration formalities, oversee civil construction, and hand over your countryside home.',
+    description: 'Coordinate registration formalities, civil construction execution, and countryside home handover.',
   },
 ];
 
@@ -247,13 +242,13 @@ export const servicesList: ServiceItem[] = [
     id: 'agricultural-land',
     number: '01',
     title: 'Agricultural Land Buying & Selling',
-    tagline: 'Verified Acreage & Rural Land Advisory',
+    tagline: 'Agricultural Parcels & Rural Land Advisory',
     summary:
-      'Find suitable agricultural land and rural parcels across Karjat, Pali, and surrounding locations. We support both buyers and sellers with property discovery, guided site visits, fair negotiations, and transaction coordination.',
+      'Find suitable agricultural land and rural parcels across Karjat, Pali (Raigad), and surrounding locations. We assist both buyers and sellers with property discovery, guided site visits, negotiation support, and transaction coordination.',
     details:
       'Our emphasis is on ensuring you clearly understand exact boundaries, ownership records, approach road access, and applicable agricultural land-use rules before taking the next step.',
     image: '/images/corridor-pali.webp',
-    imageAlt: 'Fertile agricultural land and stone walls framed by distant hills in Pali',
+    imageAlt: 'Fertile agricultural land and stone walls framed by distant hills in Pali, Raigad',
   },
   {
     id: 'farmhouse-plots',
@@ -271,16 +266,16 @@ export const servicesList: ServiceItem[] = [
     id: 'farmhouse-construction',
     number: '03',
     title: 'Farmhouse Construction & Development',
-    tagline: 'Civil Engineering & Turnkey Site Execution',
+    tagline: 'Civil Engineering & Development Coordination',
     summary:
-      'Turn raw land into a thoughtfully engineered countryside sanctuary. Backed by experienced civil engineers and project managers, we coordinate the complete build lifecycle.',
+      'Turn raw land into a thoughtfully engineered countryside sanctuary. Backed by experienced civil engineers and project managers, we coordinate the complete development lifecycle.',
     deliverablesTitle: 'Scope of Development Assistance',
     deliverables: [
       'Architectural planning and site-responsive design',
       'Topographical assessment and development planning',
       'Civil and structural construction execution',
       'Material sourcing and vendor coordination',
-      'Dedicated on-site supervision and quality control',
+      'Construction supervision and execution coordination',
       'Interior, landscape, and finishing coordination',
     ],
     image: '/images/service-construction.webp',
@@ -366,19 +361,19 @@ export const landFaqs: LandFaqItem[] = [
     id: 'why-engineers',
     question: 'Why does MONTERRA REALTY involve civil engineers during property selection?',
     answer:
-      'Countryside plots around Karjat and Pali vary widely in slope, monsoon runoff, soil bearing capacity, and utility feasibility. Our civil engineering team evaluates site topography, drainage, access road stability, and realistic build costs before purchase—reducing unexpected development hurdles later.',
+      'Countryside plots around Karjat and Pali (Raigad) vary widely in slope, monsoon runoff, soil stability, and utility access. Consulting civil engineers on topography, drainage, approach roads, and indicative build costs upfront helps buyers assess feasibility before committing.',
   },
   {
     id: 'ready-vs-custom',
     question: 'Should I choose a ready-to-own weekend villa or build from the ground up?',
     answer:
-      'Ready farmhouses and weekend villas offer immediate personal use without managing timelines. Buying a vetted plot and building with MONTERRA REALTY suits owners wanting tailored room layouts, outdoor verandas, and material choices around existing trees—with end-to-end architectural and site supervision.',
+      'Ready farmhouses and weekend villas offer immediate personal use without managing build timelines. Buying a suitable plot and developing with MONTERRA REALTY suits owners wanting tailored room layouts, outdoor verandas, and material choices coordinated alongside architectural and engineering specialists.',
   },
   {
     id: 'visit-scheduling',
     question: 'How are site visits across Karjat and Pali arranged?',
     answer:
-      'Once we understand your budget, preferred travel distance from Mumbai, and intended use via our enquiry form or consultation call, we curate a focused shortlist and schedule accompanied site visits—typically 1.5 to 2.5 hours from Mumbai via Atal Setu or the Expressway.',
+      'Once we understand your budget, preferred travel distance from Mumbai, and intended use via our enquiry form or consultation call, we curate a focused shortlist and schedule accompanied site visits—typically 1.5 to 2.5 hours from Mumbai via Atal Setu or the Expressway (traffic permitting).',
   },
 ];
 

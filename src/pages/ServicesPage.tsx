@@ -28,8 +28,8 @@ export default function ServicesPage() {
               </h1>
               <p className="mt-5 text-base leading-relaxed text-charcoal-muted">
                 MONTERRA REALTY offers integrated real estate advisory, land acquisition, civil
-                engineering, and construction services tailored for agricultural land, farmhouses,
-                and second homes around Karjat, Pali, and nearby corridors.
+                engineering, and construction coordination tailored for agricultural land,
+                farmhouses, and second homes around Karjat, Pali (Raigad), and nearby corridors.
               </p>
               <p className="mt-3 text-[15px] leading-relaxed text-charcoal-muted">
                 Every mandate is structured to support you smoothly—from evaluating site

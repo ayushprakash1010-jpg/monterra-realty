@@ -37,7 +37,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2.5 border-b border-sand pb-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-sage-deep" />
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sage-deep">
-                  Mumbai • Karjat • Pali
+                  Mumbai • Karjat • Pali, Raigad
                 </span>
               </div>
 
@@ -48,7 +48,7 @@ export default function HomePage() {
               <p className="mt-4 text-[15px] leading-relaxed text-charcoal sm:text-[17px]">
                 A Mumbai-based real estate advisory uniting property discovery, civil engineering,
                 and documentation coordination for agricultural land, farmhouses, and second homes
-                around Karjat, Pali, and nearby destinations.
+                around Karjat, Pali (Raigad), and nearby destinations.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -105,7 +105,7 @@ export default function HomePage() {
             <div className="flex items-baseline gap-3 sm:border-l sm:border-sand sm:pl-6">
               <span className="font-serif text-lg font-medium text-ochre-ink tabular-nums">02</span>
               <span className="font-medium text-forest">
-                In-House Civil Engineering &amp; Construction
+                Civil Engineering &amp; Development Guidance
               </span>
             </div>
             <div className="flex items-baseline gap-3 sm:border-l sm:border-sand sm:pl-6">
@@ -158,8 +158,8 @@ export default function HomePage() {
                     discovery and verification through architectural execution and handover.
                   </p>
                   <p>
-                    With a primary focus on Karjat, Pali, and surrounding destinations, we make
-                    second-home ownership more accessible, organised, and transparent.
+                    With a primary focus on Karjat, Pali (Raigad), and surrounding destinations, we
+                    make second-home ownership more accessible, organised, and transparent.
                   </p>
                 </div>
 
@@ -173,7 +173,7 @@ export default function HomePage() {
                   <div>
                     <p className="font-serif text-2xl font-medium text-forest">Regional Focus</p>
                     <p className="mt-1 text-[13px] leading-relaxed text-charcoal-muted">
-                      Deep ground familiarity across Karjat, Pali &amp; Raigad belts.
+                      Ground familiarity across Karjat, Pali (Raigad) &amp; coastal transition belts.
                     </p>
                   </div>
                   <div>
@@ -250,80 +250,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: WHY SECOND HOMES ARE GAINING ATTENTION (DARK FOREST EDITORIAL BAND) */}
-      <section className="bg-forest py-16 text-ivory lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <Reveal>
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              {/* Demand Drivers Column */}
-              <div className="lg:col-span-7">
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sand">
-                  Market Perspective
-                </span>
-                <h2 className="mt-3 text-3xl leading-[1.12] font-medium text-ivory sm:text-4xl lg:text-[2.75rem]">
-                  The Growing Appeal of Second Homes in India
-                </h2>
-                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ivory/80">
-                  Changing work patterns and a desire for greener, lower-density environments have
-                  shifted second homes from an occasional luxury into a thoughtful lifestyle choice
-                  and long-term holding consideration.
-                </p>
-
-                <div className="mt-9 divide-y divide-ivory/15 border-y border-ivory/15">
-                  {demandDrivers.map((driver) => (
-                    <div key={driver.number} className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-4">
-                      <div className="sm:col-span-1">
-                        <span className="font-serif text-xl font-medium text-ochre tabular-nums">
-                          {driver.number}
-                        </span>
-                      </div>
-                      <div className="sm:col-span-11">
-                        <h3 className="text-xl font-medium tracking-normal text-ivory">
-                          {driver.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-ivory/80">
-                          {driver.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Market Figures Ledger */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-ivory/20 bg-forest-mid/75 p-6 sm:p-8">
-                  <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sand">
-                    Industry Context
-                  </span>
-
-                  <div className="mt-6 space-y-6 divide-y divide-ivory/15">
-                    {marketFigures.map((fig) => (
-                      <div key={fig.value} className="pt-6 first:pt-0">
-                        <p className="font-serif text-4xl font-normal text-sand-soft tabular-nums sm:text-5xl">
-                          {fig.value}
-                        </p>
-                        <p className="mt-2 text-sm font-medium text-ivory">{fig.label}</p>
-                        <p className="mt-1 text-[13px] text-ivory/75">{fig.source}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 rounded-xl border border-ivory/15 bg-forest/70 p-4 text-[13px] leading-relaxed text-ivory/85">
-                    <strong className="font-semibold text-sand">Scope &amp; Disclosure:</strong>{' '}
-                    Luxury second-home metrics reflect ANAROCK estimates reported by Financial
-                    Express (January 2026) and broader residential figures from the Economic Survey
-                    2023–24. They are industry benchmarks—not specific to agricultural land or the
-                    Karjat–Pali belt—and do not guarantee future appreciation or investment returns.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* SECTION 5: FOCUS LOCATIONS */}
+      {/* SECTION 4: FOCUS LOCATIONS (Lead with destination & engineering trust before macro stats) */}
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -337,8 +264,8 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-charcoal-muted">
                   Headquartered in Mumbai, MONTERRA REALTY concentrates on property opportunities
-                  around Karjat, Pali, and neighbouring countryside belts—giving you an accessible
-                  escape while staying connected to the metropolitan region.
+                  around Karjat, Pali (Raigad), and neighbouring countryside belts—giving you an
+                  accessible escape while staying connected to the metropolitan region.
                 </p>
                 <p className="mt-6 border-l-2 border-ochre-ink pl-4 text-sm italic text-charcoal-muted">
                   Every property is evaluated on its individual location, ownership status, road
@@ -358,9 +285,9 @@ export default function HomePage() {
             <div className="mt-12 grid gap-8 lg:grid-cols-3">
               {focusLocations.map((loc) => {
                 const corridorQuery =
-                  loc.name === 'Karjat'
+                  loc.id === 'karjat'
                     ? 'Karjat'
-                    : loc.name === 'Pali'
+                    : loc.id === 'pali'
                       ? 'Pali'
                       : 'Nearby Destinations';
                 return (
@@ -410,7 +337,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: COMBINED ADVANTAGE & ENGINEERING EXPERTISE */}
+      {/* SECTION 5: COMBINED ADVANTAGE & ENGINEERING EXPERTISE */}
       <section className="border-y border-sand bg-sand-soft/55 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -480,7 +407,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7: OUR 5-STEP PROCESS */}
+      {/* SECTION 6: OUR 5-STEP PROCESS */}
       <section className="py-16 lg:py-22">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -518,6 +445,79 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* SECTION 7: WHY SECOND HOMES ARE GAINING ATTENTION (DARK FOREST EDITORIAL BAND) */}
+      <section className="bg-forest py-16 text-ivory lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              {/* Demand Drivers Column */}
+              <div className="lg:col-span-7">
+                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sand">
+                  Market Perspective
+                </span>
+                <h2 className="mt-3 text-3xl leading-[1.12] font-medium text-ivory sm:text-4xl lg:text-[2.75rem]">
+                  The Growing Appeal of Second Homes in India
+                </h2>
+                <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ivory/80">
+                  Changing work patterns and a desire for greener, lower-density environments have
+                  shifted second homes from an occasional luxury into a thoughtful lifestyle choice
+                  and long-term holding consideration.
+                </p>
+
+                <div className="mt-9 divide-y divide-ivory/15 border-y border-ivory/15">
+                  {demandDrivers.map((driver) => (
+                    <div key={driver.number} className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-4">
+                      <div className="sm:col-span-1">
+                        <span className="font-serif text-xl font-medium text-ochre tabular-nums">
+                          {driver.number}
+                        </span>
+                      </div>
+                      <div className="sm:col-span-11">
+                        <h3 className="text-xl font-medium tracking-normal text-ivory">
+                          {driver.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-ivory/80">
+                          {driver.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Market Figures Ledger (Second-home segment benchmarks only; stale 2023 residential volume omitted) */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl border border-ivory/20 bg-forest-mid/75 p-6 sm:p-8">
+                  <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sand">
+                    Industry Context
+                  </span>
+
+                  <div className="mt-6 space-y-6 divide-y divide-ivory/15">
+                    {marketFigures.map((fig) => (
+                      <div key={fig.value} className="pt-6 first:pt-0">
+                        <p className="font-serif text-4xl font-normal text-sand-soft tabular-nums sm:text-5xl">
+                          {fig.value}
+                        </p>
+                        <p className="mt-2 text-sm font-medium text-ivory">{fig.label}</p>
+                        <p className="mt-1 text-[13px] text-ivory/75">{fig.source}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 rounded-xl border border-ivory/15 bg-forest/70 p-4 text-[13px] leading-relaxed text-ivory/85">
+                    <strong className="font-semibold text-sand">Scope &amp; Disclosure:</strong>{' '}
+                    Figures reflect external ANAROCK estimates reported by Financial Express
+                    (January 2026) for the national luxury second-home segment. They are not
+                    specific to agricultural land or the Karjat–Pali (Raigad) market, and do not
+                    guarantee future appreciation or investment returns.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* SECTION 8: LAND BUYER'S DUE DILIGENCE & FAQ */}
       <section className="border-t border-sand bg-sand-soft/40 py-16 lg:py-22">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -533,7 +533,7 @@ export default function HomePage() {
                 <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">
                   Clear information upfront prevents complications later. Explore how MONTERRA
                   REALTY approaches eligibility, 7/12 records, and civil feasibility across Karjat
-                  and Pali.
+                  and Pali (Raigad).
                 </p>
                 <div className="mt-6">
                   <Link

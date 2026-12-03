@@ -118,8 +118,8 @@ export default function PropertiesPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-charcoal-muted">
               Browse curated agricultural land, farmhouse plots, ready farmhouses, and second-home
-              opportunities across Karjat, Pali, and surrounding destinations—aligned with your
-              lifestyle, space requirements, and budget.
+              opportunities across Karjat, Pali (Raigad), and surrounding destinations—aligned with
+              your lifestyle, space requirements, and budget.
             </p>
           </div>
 
@@ -279,12 +279,20 @@ export default function PropertiesPage() {
                     </button>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-3.5 right-16 top-3.5 flex flex-wrap gap-1.5"
+                      className="pointer-events-none absolute left-3.5 right-3.5 top-3.5 flex items-start justify-start"
                     >
-                      <span className="max-w-full truncate rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
+                      <span className="max-w-full rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
                         {property.category}
                       </span>
                     </div>
+                    {property.isIllustrative && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-sand/70 bg-sand-soft/95 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-ochre-ink backdrop-blur-sm"
+                      >
+                        Sample Format
+                      </span>
+                    )}
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
@@ -498,7 +506,21 @@ export default function PropertiesPage() {
                 {/* Left 7 Cols: Specification Table + Highlights */}
                 <div className="space-y-7 lg:col-span-7">
                   <div>
-                    <h3 className="text-2xl font-medium text-forest">Property Specifications</h3>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-2xl font-medium text-forest">Property Specifications</h3>
+                      {activeListing.isIllustrative && (
+                        <span className="rounded-full border border-ochre-ink/30 bg-sand-soft px-3 py-0.5 text-[11px] font-semibold tracking-wider uppercase text-ochre-ink">
+                          Illustrative Format Preview
+                        </span>
+                      )}
+                    </div>
+                    {activeListing.isIllustrative && (
+                      <p className="mt-2 rounded-lg border border-sand bg-sand-soft/60 px-3.5 py-2.5 text-xs leading-relaxed text-charcoal-muted">
+                        Sample layout demonstrating MONTERRA REALTY&apos;s verification structure.
+                        Live site specs, approach-road dimensions, utilities, and INR pricing are
+                        shared per verified client mandate.
+                      </p>
+                    )}
                     <div className="mt-3 overflow-hidden rounded-xl border border-sand bg-ivory-card">
                       <table className="w-full text-left text-xs sm:text-sm">
                         <tbody className="divide-y divide-sand">

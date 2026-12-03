@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Building2,
   Check,
@@ -664,8 +664,15 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                         <Send className="h-3.5 w-3.5" />
                       </button>
                       <p className="text-[13px] leading-relaxed text-charcoal-muted">
-                        We review every enquiry confidentially and typically respond within one
-                        business day.
+                        By submitting this enquiry, you consent to MONTERRA REALTY contacting you
+                        regarding your request in line with our{' '}
+                        <Link
+                          to="/privacy"
+                          className="font-medium text-forest underline underline-offset-4 hover:text-sage-deep"
+                        >
+                          Privacy &amp; Terms
+                        </Link>
+                        . All enquiries are reviewed confidentially within one business day.
                       </p>
                     </div>
                   </form>
