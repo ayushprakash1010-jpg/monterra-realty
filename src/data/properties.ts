@@ -192,7 +192,7 @@ export const propertiesData: PropertyListing[] = [
     ],
     connectivityNote: 'Expressway Peripheral Pocket — ~1.5 hrs via Khalapur & Khopoli exits',
     images: [
-      { src: '/images/modern-retreat.webp', caption: 'Architectural concept suited to compact residential plots' },
+      { src: '/images/residential-plot.webp', caption: 'Demarcated level residential plots along paved estate road' },
       { src: '/images/corridor-karjat.webp', caption: 'Surrounding Sahyadri backdrop' },
       { src: '/images/engineering-planning.webp', caption: 'Site layout and civil feasibility planning' },
     ],
