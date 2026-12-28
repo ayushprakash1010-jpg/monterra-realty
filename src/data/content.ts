@@ -311,8 +311,8 @@ export const servicesList: ServiceItem[] = [
       'Independent legal verification through qualified advocates',
       'Sale deed preparation and registration coordination',
     ],
-    image: '/images/engineering-planning.webp',
-    imageAlt: 'Architectural contour plans, stone samples, and survey documents on a warm timber table',
+    image: '/images/documentation-dossier-diagram.svg',
+    imageAlt: 'Illustrative diagram showing the four-stage title and 7/12 review checklist format',
   },
   {
     id: 'residential-commercial',
@@ -323,8 +323,8 @@ export const servicesList: ServiceItem[] = [
       'Alongside our core focus on agricultural land, farmhouses, and weekend homes, MONTERRA REALTY also advises clients on select residential and commercial real estate opportunities.',
     details:
       'We support curated property sourcing, acquisition or divestment advisory, and development coordination aligned with client objectives.',
-    image: '/images/hero-estate.webp',
-    imageAlt: 'Warm stone and teak residential development nestled against lush foothills',
+    image: '/images/advisory-portfolio-diagram.svg',
+    imageAlt: 'Illustrative advisory diagram covering residential assets, plotted mandates, and commercial spaces',
   },
 ];
 

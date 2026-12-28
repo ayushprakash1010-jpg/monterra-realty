@@ -4,6 +4,7 @@ import AreaConverter from '../components/AreaConverter';
 import Reveal from '../components/Reveal';
 import { servicesList } from '../data/content';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { responsiveImgProps } from '../utils/responsiveImage';
 
 export default function ServicesPage() {
   usePageMeta({
@@ -42,6 +43,7 @@ export default function ServicesPage() {
               <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                 <img
                   src="/images/services-hero.webp"
+                  {...responsiveImgProps('/images/services-hero.webp', '(max-width: 1023px) 100vw, 50vw')}
                   alt="Illustrative teak and basalt estate pavilion overlooking misty hills"
                   width={1376}
                   height={768}
@@ -93,13 +95,20 @@ export default function ServicesPage() {
                       <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                         <img
                           src={service.image}
+                          {...responsiveImgProps(service.image, '(max-width: 1023px) 100vw, 42vw')}
                           alt={service.imageAlt}
                           width={1200}
                           height={896}
                           loading="lazy"
                           decoding="async"
-                          className={`w-full object-cover ${
-                            service.deliverables ? 'aspect-square' : 'aspect-[4/3]'
+                          className={`w-full ${
+                            service.image.endsWith('.svg')
+                              ? service.image.includes('advisory-portfolio')
+                                ? 'aspect-[16/9] bg-forest object-contain'
+                                : 'aspect-square bg-sand-soft object-contain'
+                              : service.deliverables
+                                ? 'aspect-square object-cover'
+                                : 'aspect-[4/3] object-cover'
                           }`}
                         />
                       </div>

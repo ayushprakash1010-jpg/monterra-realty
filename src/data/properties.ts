@@ -77,8 +77,8 @@ export const propertiesData: PropertyListing[] = [
       'Karjat Valley Belt — exact travel route and timing shared with site-visit schedule',
     images: [
       {
-        src: '/images/hero-estate.webp',
-        caption: 'Illustrative visual — example stone-and-teak farmhouse veranda style',
+        src: '/images/modern-retreat.webp',
+        caption: 'Illustrative visual — example stone-and-timber farmhouse bungalow setting',
       },
     ],
   },
@@ -201,8 +201,8 @@ export const propertiesData: PropertyListing[] = [
       'Expressway Peripheral Pocket — exact route and timing shared with site-visit schedule',
     images: [
       {
-        src: '/images/residential-plot.webp',
-        caption: 'Illustrative visual — example demarcated residential plot layout',
+        src: '/images/plot-layout-diagram.svg',
+        caption: 'Illustrative layout diagram — example contours, setbacks & approach road concept',
       },
     ],
   },
@@ -232,8 +232,8 @@ export const propertiesData: PropertyListing[] = [
       'Mumbai Metropolitan & Raigad Belt — site meetings scheduled by appointment',
     images: [
       {
-        src: '/images/engineering-planning.webp',
-        caption: 'Illustrative visual — technical due diligence and planning concept',
+        src: '/images/advisory-portfolio-diagram.svg',
+        caption: 'Illustrative advisory diagram — residential, plotted & commercial mandates',
       },
     ],
   },

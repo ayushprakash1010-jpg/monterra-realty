@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" fill="none" role="img" aria-label="Illustrative diagram of a 4-stage property documentation and 7/12 verification checklist">
+  <rect width="1080" height="1080" fill="#EFE8DC"/>
+  <!-- Subtle topographic background lines -->
+  <path d="M-40 160 C220 90, 420 210, 680 130 C860 75, 980 140, 1140 90" stroke="#D8CCB8" stroke-width="2" fill="none"/>
+  <path d="M-40 260 C260 180, 480 310, 740 220 C910 160, 1000 220, 1140 190" stroke="#D8CCB8" stroke-width="1.5" stroke-dasharray="7 7" fill="none"/>
+  <path d="M-40 890 C230 810, 450 960, 760 870 C920 825, 1020 880, 1140 850" stroke="#D8CCB8" stroke-width="2" fill="none"/>
+  <path d="M-40 970 C280 900, 520 1020, 820 940 C960 905, 1050 950, 1140 930" stroke="#D8CCB8" stroke-width="1.5" fill="none"/>
+
+  <!-- Folio shadow plate -->
+  <rect x="112" y="108" width="880" height="880" rx="22" fill="#143822" opacity="0.06"/>
+  <!-- Main folio card -->
+  <rect x="96" y="92" width="888" height="896" rx="20" fill="#FCFBF8" stroke="#D8CCB8" stroke-width="2"/>
+
+  <!-- Header band -->
+  <rect x="96" y="92" width="888" height="132" rx="20" fill="#143822"/>
+  <rect x="96" y="190" width="888" height="34" fill="#143822"/>
+  <text x="152" y="148" fill="#D8CCB8" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="3.2">VERIFICATION FOLIO · SAMPLE FORMAT</text>
+  <text x="152" y="194" fill="#F7F4ED" font-family="Cormorant Garamond, Georgia, serif" font-size="40" font-weight="500">Title &amp; 7/12 Review Checklist</text>
+
+  <!-- Corner seal mark -->
+  <circle cx="892" cy="158" r="34" fill="none" stroke="#B59467" stroke-width="1.5" opacity="0.8"/>
+  <path d="M876 168 L884 148 L892 160 L900 148 L908 168" stroke="#F7F4ED" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+  <path d="M874 174 C885 168, 899 168, 910 174" stroke="#B59467" stroke-width="1.5" fill="none"/>
+
+  <!-- Row 1 -->
+  <g transform="translate(152, 274)">
+    <rect width="776" height="122" rx="14" fill="#F7F4ED" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="32" y="54" fill="#846133" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600">01</text>
+    <line x1="94" y1="26" x2="94" y2="96" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="122" y="52" fill="#143822" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="600">Ownership Chain &amp; 7/12 Extract</text>
+    <text x="122" y="84" fill="#4B524D" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="16">Historical title continuity, holder names &amp; land area reconciliation</text>
+    <circle cx="728" cy="61" r="18" fill="#143822"/>
+    <path d="M720 61 L726 67 L737 55" stroke="#F7F4ED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(152, 418)">
+    <rect width="776" height="122" rx="14" fill="#F7F4ED" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="32" y="54" fill="#846133" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600">02</text>
+    <line x1="94" y1="26" x2="94" y2="96" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="122" y="52" fill="#143822" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="600">Mutation &amp; Encumbrance Checks</text>
+    <text x="122" y="84" fill="#4B524D" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="16">Ferfar entries, pending charges, loans &amp; third-party claims review</text>
+    <circle cx="728" cy="61" r="18" fill="#143822"/>
+    <path d="M720 61 L726 67 L737 55" stroke="#F7F4ED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(152, 562)">
+    <rect width="776" height="122" rx="14" fill="#F7F4ED" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="32" y="54" fill="#846133" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600">03</text>
+    <line x1="94" y1="26" x2="94" y2="96" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="122" y="52" fill="#143822" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="600">Boundary &amp; Approach-Road Rights</text>
+    <text x="122" y="84" fill="#4B524D" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="16">Demarcation sketch, survey numbers &amp; documented access confirmation</text>
+    <circle cx="728" cy="61" r="18" fill="#4F6344"/>
+    <path d="M720 61 L726 67 L737 55" stroke="#F7F4ED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Row 4 -->
+  <g transform="translate(152, 706)">
+    <rect width="776" height="122" rx="14" fill="#F7F4ED" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="32" y="54" fill="#846133" font-family="Cormorant Garamond, Georgia, serif" font-size="38" font-weight="600">04</text>
+    <line x1="94" y1="26" x2="94" y2="96" stroke="#D8CCB8" stroke-width="1.5"/>
+    <text x="122" y="52" fill="#143822" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="22" font-weight="600">Land-Use Rules &amp; Sale Deed</text>
+    <text x="122" y="84" fill="#4B524D" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="16">Agri / NA eligibility, advocate sign-off &amp; registration coordination</text>
+    <circle cx="728" cy="61" r="18" fill="#846133"/>
+    <path d="M720 61 L726 67 L737 55" stroke="#F7F4ED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Footer disclaimer bar -->
+  <line x1="152" y1="882" x2="928" y2="882" stroke="#D8CCB8" stroke-width="1.5"/>
+  <text x="152" y="924" fill="#4F6344" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="2">ILLUSTRATIVE DIAGRAM · NOT A LEGAL DOCUMENT</text>
+  <text x="928" y="924" text-anchor="end" fill="#4B524D" font-family="Plus Jakarta Sans, -apple-system, sans-serif" font-size="15">Independent advocate review advised</text>
+</svg>

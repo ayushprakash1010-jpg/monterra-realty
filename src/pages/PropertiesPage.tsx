@@ -26,6 +26,7 @@ import {
   type PropertyListing,
 } from '../data/properties';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { responsiveImgProps } from '../utils/responsiveImage';
 
 export default function PropertiesPage() {
   usePageMeta({
@@ -88,6 +89,16 @@ export default function PropertiesPage() {
     });
   }, [selectedCategory, selectedCorridor]);
 
+  const applySearchParams = (next: URLSearchParams) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (!prefersReduced && typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(() => setSearchParams(next, { replace: true }));
+      return;
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   const handleCategoryChange = (cat: 'All' | PropertyCategory) => {
     const next = new URLSearchParams(searchParams);
     if (cat === 'All') {
@@ -95,7 +106,7 @@ export default function PropertiesPage() {
     } else {
       next.set('category', cat);
     }
-    setSearchParams(next, { replace: true });
+    applySearchParams(next);
   };
 
   const handleCorridorChange = (corridor: 'All' | CorridorLocation) => {
@@ -105,11 +116,11 @@ export default function PropertiesPage() {
     } else {
       next.set('corridor', corridor);
     }
-    setSearchParams(next, { replace: true });
+    applySearchParams(next);
   };
 
   const handleResetFilters = () => {
-    setSearchParams({}, { replace: true });
+    applySearchParams(new URLSearchParams());
   };
 
   const openListingModal = (listing: PropertyListing) => {
@@ -316,12 +327,22 @@ export default function PropertiesPage() {
                     >
                       <img
                         src={property.images[0].src}
+                        {...responsiveImgProps(
+                          property.images[0].src,
+                          '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
+                        )}
                         alt={property.images[0].caption}
                         width={1376}
                         height={768}
                         loading="lazy"
                         decoding="async"
-                        className="editorial-img aspect-[16/10] w-full object-cover"
+                        className={`editorial-img aspect-[16/10] w-full ${
+                          property.images[0].src.endsWith('.svg')
+                            ? property.images[0].src.includes('advisory-portfolio')
+                              ? 'bg-forest object-contain'
+                              : 'bg-sand-soft object-contain'
+                            : 'object-cover'
+                        }`}
                       />
                     </button>
                     <div
@@ -489,11 +510,21 @@ export default function PropertiesPage() {
                 <img
                   key={activeListing.images[galleryIndex].src}
                   src={activeListing.images[galleryIndex].src}
+                  {...responsiveImgProps(
+                    activeListing.images[galleryIndex].src,
+                    '(max-width: 1023px) 100vw, 960px',
+                  )}
                   alt={activeListing.images[galleryIndex].caption}
                   width={1376}
                   height={768}
                   decoding="async"
-                  className="animate-fade-in aspect-[16/9] max-h-[380px] w-full object-cover"
+                  className={`animate-fade-in aspect-[16/9] max-h-[380px] w-full ${
+                    activeListing.images[galleryIndex].src.endsWith('.svg')
+                      ? activeListing.images[galleryIndex].src.includes('advisory-portfolio')
+                        ? 'bg-forest object-contain'
+                        : 'bg-sand-soft object-contain'
+                      : 'object-cover'
+                  }`}
                 />
                 {activeListing.images.length > 1 && (
                   <>

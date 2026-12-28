@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, MapPin, Menu, MessageCircle, X } from 'lucide-react';
 import { footerExpertiseLinks } from '../data/content';
@@ -18,6 +18,7 @@ const navLinks = [
 export default function Layout({ children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolledPastFold, setScrolledPastFold] = useState(false);
+  const mobileDialogRef = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
   const isContactPage = pathname === '/contact';
   const headerCta = isContactPage
@@ -35,13 +36,30 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    const dialog = mobileDialogRef.current;
+    if (!dialog) return;
+
+    if (mobileOpen) {
+      if (!dialog.open) dialog.showModal();
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    } else if (dialog.open) {
+      dialog.close();
+    }
   }, [mobileOpen]);
+
+  // Close drawer automatically if user switches to desktop breakpoint
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const whatsappDirectUrl = siteConfig.whatsappDigits
     ? `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(
@@ -60,14 +78,11 @@ export default function Layout({ children }: LayoutProps) {
       </a>
 
       {/* Top Header */}
-      <header
-        className={`sticky top-0 z-50 border-b border-sand transition-colors ${
-          mobileOpen ? 'bg-sand-soft' : 'bg-sand-soft/95 backdrop-blur-md'
-        }`}
-      >
+      <header className="site-header sticky top-0 z-50 border-b border-sand bg-sand-soft/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
           <Link
             to="/"
+            viewTransition
             className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
             aria-label="MONTERRA REALTY Home"
             onClick={() => setMobileOpen(false)}
@@ -90,6 +105,7 @@ export default function Layout({ children }: LayoutProps) {
               <NavLink
                 key={item.to}
                 to={item.to}
+                viewTransition
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   `relative rounded-sm py-1 text-sm font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
@@ -108,6 +124,7 @@ export default function Layout({ children }: LayoutProps) {
           <div className="hidden items-center gap-4 lg:flex">
             <Link
               to={headerCta.to}
+              viewTransition
               className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
             >
               {headerCta.label}
@@ -128,49 +145,86 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </header>
 
-      {/* Overlay Mobile Drawer (rendered outside <header> so backdrop-blur-md does not trap fixed scrim) */}
-      {mobileOpen && (
-        <>
-          <div
-            className="fixed inset-0 top-[66px] z-40 bg-charcoal/35 backdrop-blur-[2px] lg:hidden"
-            aria-hidden="true"
+      {/* Native <dialog> Mobile & Tablet Navigation Drawer (focus trap, Escape & exit animation) */}
+      <dialog
+        ref={mobileDialogRef}
+        aria-label="Mobile navigation menu"
+        onCancel={(e) => {
+          e.preventDefault();
+          setMobileOpen(false);
+        }}
+        onClick={(e) => {
+          if (e.target === mobileDialogRef.current) {
+            setMobileOpen(false);
+          }
+        }}
+        className="mobile-nav-dialog border-0 border-b border-sand bg-sand-soft p-0 text-charcoal shadow-2xl lg:hidden"
+      >
+        <div className="flex items-center justify-between border-b border-sand px-5 py-3.5 sm:px-8">
+          <Link
+            to="/"
+            viewTransition
+            className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
+            aria-label="MONTERRA REALTY Home"
             onClick={() => setMobileOpen(false)}
-          />
-          <div className="animate-fade-in fixed inset-x-0 top-[66px] z-50 border-b border-sand bg-sand-soft px-5 pb-6 pt-4 shadow-xl lg:hidden">
-            <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
-              {navLinks.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                      isActive ? 'bg-ivory text-forest' : 'text-charcoal hover:bg-ivory/60'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-            <div className="mt-5 border-t border-sand pt-4">
-              <Link
-                to={mobileCta.to}
+          >
+            <picture>
+              <source srcSet="/images/monterra-logo.webp" type="image/webp" />
+              <img
+                src="/images/monterra-logo.png"
+                alt="MONTERRA REALTY"
+                width={640}
+                height={123}
+                className="h-9 w-auto object-contain sm:h-10"
+              />
+            </picture>
+          </Link>
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-ivory/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="px-5 pb-6 pt-4 sm:px-8">
+          <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                viewTransition
+                end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold tracking-wider uppercase text-ivory"
+                className={({ isActive }) =>
+                  `rounded-lg px-3 py-2.5 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
+                    isActive ? 'bg-ivory text-forest' : 'text-charcoal hover:bg-ivory/60'
+                  }`
+                }
               >
-                {mobileCta.label}
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-charcoal-muted">
-                <MapPin className="h-3.5 w-3.5 text-sage-deep" />
-                {siteConfig.headquarters} • Karjat &amp; Pali
-              </p>
-            </div>
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="mt-5 border-t border-sand pt-4">
+            <Link
+              to={mobileCta.to}
+              viewTransition
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold tracking-wider uppercase text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80"
+            >
+              {mobileCta.label}
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-charcoal-muted">
+              <MapPin className="h-3.5 w-3.5 text-sage-deep" />
+              {siteConfig.headquarters} • Karjat &amp; Pali
+            </p>
           </div>
-        </>
-      )}
+        </div>
+      </dialog>
 
       {/* Main Route Content */}
       <main id="main-content" className="flex-1">
@@ -236,6 +290,7 @@ export default function Layout({ children }: LayoutProps) {
                   <li key={item.to}>
                     <Link
                       to={item.to}
+                      viewTransition
                       className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
                     >
                       {item.label}
@@ -255,6 +310,7 @@ export default function Layout({ children }: LayoutProps) {
                   <li key={item.label}>
                     <Link
                       to={item.to}
+                      viewTransition
                       className="rounded-sm transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
                     >
                       {item.label}

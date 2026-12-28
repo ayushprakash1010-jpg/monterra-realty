@@ -15,6 +15,7 @@ import {
 } from '../data/content';
 import type { CorridorLocation } from '../data/properties';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { responsiveImgProps } from '../utils/responsiveImage';
 
 export default function HomePage() {
   usePageMeta({
@@ -64,6 +65,7 @@ export default function HomePage() {
               >
                 <Link
                   to="/properties"
+                  viewTransition
                   className="inline-flex items-center gap-2 rounded-full border border-transparent bg-forest px-6 py-3 text-xs font-semibold tracking-wider uppercase text-ivory transition-all hover:bg-forest-mid active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                 >
                   Explore Our Properties
@@ -71,6 +73,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/contact#enquiry-form"
+                  viewTransition
                   className="inline-flex items-center gap-2 rounded-full border border-forest/55 bg-transparent px-6 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-all hover:border-forest hover:bg-sand-soft active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                 >
                   Talk to Our Team
@@ -90,6 +93,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-2xl border border-sand bg-sand-soft shadow-[0_24px_60px_-18px_rgba(20,56,34,0.18)]">
                 <img
                   src="/images/hero-estate.webp"
+                  {...responsiveImgProps('/images/hero-estate.webp', '(max-width: 1023px) 100vw, 58vw')}
                   alt="Illustrative contemporary stone and teak farmhouse veranda overlooking misty Sahyadri hills"
                   width={1376}
                   height={768}
@@ -140,6 +144,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                   <img
                     src="/images/lifestyle-garden.webp"
+                    {...responsiveImgProps('/images/lifestyle-garden.webp', '(max-width: 1023px) 100vw, 42vw')}
                     alt="Morning coffee on a shaded teakwood veranda looking out into a private mango orchard"
                     width={896}
                     height={1200}
@@ -229,6 +234,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/modern-retreat.webp"
+                    {...responsiveImgProps('/images/modern-retreat.webp', '(max-width: 1023px) 100vw, 50vw')}
                     alt="Sunlit courtyard holiday residence with frangipani trees and Sahyadri hill backdrop"
                     width={1200}
                     height={896}
@@ -312,6 +318,7 @@ export default function HomePage() {
                     <div className="overflow-hidden">
                       <img
                         src={loc.image}
+                        {...responsiveImgProps(loc.image, '(max-width: 1023px) 100vw, 33vw')}
                         alt={loc.imageAlt}
                         width={1376}
                         height={768}
@@ -359,6 +366,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/engineering-planning.webp"
+                    {...responsiveImgProps('/images/engineering-planning.webp', '(max-width: 1023px) 100vw, 50vw')}
                     alt="Architectural contour site survey plans with stone and timber swatches on a pavilion desk"
                     width={1200}
                     height={896}
@@ -573,6 +581,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-charcoal text-ivory">
         <img
           src="/images/closing-dusk.webp"
+          {...responsiveImgProps('/images/closing-dusk.webp', '100vw')}
           alt="Illustrative lantern-lit countryside farmhouse porch overlooking hills at dusk"
           width={1376}
           height={768}
