@@ -90,7 +90,7 @@ export default function ServicesPage() {
                   <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
                     {/* Photo Column */}
                     <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-5`}>
-                      <div className="group overflow-hidden rounded-2xl border border-sand bg-sand-soft">
+                      <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                         <img
                           src={service.image}
                           alt={service.imageAlt}
@@ -98,7 +98,7 @@ export default function ServicesPage() {
                           height={896}
                           loading="lazy"
                           decoding="async"
-                          className={`editorial-img w-full object-cover ${
+                          className={`w-full object-cover ${
                             service.deliverables ? 'aspect-square' : 'aspect-[4/3]'
                           }`}
                         />

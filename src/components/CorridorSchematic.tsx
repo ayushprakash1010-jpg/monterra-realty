@@ -198,12 +198,18 @@ export default function CorridorSchematic({
                     fill="transparent"
                   />
                 )}
-                {isSelected && <circle r="17" fill="#143822" opacity="0.14" />}
+                <circle
+                  r={isSelected ? '17' : '0'}
+                  fill="#143822"
+                  opacity={isSelected ? '0.14' : '0'}
+                  className="transition-all duration-300"
+                />
                 <circle
                   r={isSelected ? '8.5' : '6'}
                   fill={isSelected ? '#143822' : '#FCFBF8'}
                   stroke="#143822"
                   strokeWidth="2"
+                  className="transition-all duration-300"
                 />
                 {isSelected && <circle r="3" fill="#F7F4ED" />}
                 <text

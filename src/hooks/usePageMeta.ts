@@ -13,30 +13,24 @@ export function usePageMeta({ title, description, canonicalPath }: PageMetaOptio
   useEffect(() => {
     document.title = title;
 
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) {
-      descMeta.setAttribute('content', description);
-    }
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', title);
-    }
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute('content', description);
-    }
-
-    const canonicalUrl = `${BASE_URL}${canonicalPath}`;
+    const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath;
+    const canonicalUrl = `${BASE_URL}${normalizedPath}`;
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
       canonical.setAttribute('href', canonicalUrl);
     }
 
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', canonicalUrl);
-    }
+    setMeta('meta[property="og:url"]', canonicalUrl);
   }, [title, description, canonicalPath]);
 }

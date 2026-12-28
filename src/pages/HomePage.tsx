@@ -34,48 +34,60 @@ export default function HomePage() {
           <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
             {/* Editorial Copy Column */}
             <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2.5 border-b border-sand pb-1.5">
+              <div className="hero-rise inline-flex items-center gap-2.5 border-b border-sand pb-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-sage-deep" />
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-sage-deep">
                   Mumbai • Karjat • Pali, Raigad
                 </span>
               </div>
 
-              <h1 className="mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]">
+              <h1
+                style={{ animationDelay: '70ms' }}
+                className="hero-rise mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]"
+              >
                 Your Second Home.
                 <br className="hidden sm:inline" /> Your Own Piece of Nature.
               </h1>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-charcoal sm:text-[17px]">
+              <p
+                style={{ animationDelay: '140ms' }}
+                className="hero-rise mt-4 text-[15px] leading-relaxed text-charcoal sm:text-[17px]"
+              >
                 A Mumbai-based real estate advisory uniting property discovery, civil engineering,
                 and documentation coordination for agricultural land, farmhouses, and second homes
                 around Karjat, Pali (Raigad), and nearby destinations.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div
+                style={{ animationDelay: '210ms' }}
+                className="hero-rise mt-6 flex flex-wrap items-center gap-3"
+              >
                 <Link
                   to="/properties"
-                  className="inline-flex items-center gap-2 rounded-full border border-transparent bg-forest px-6 py-3 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                  className="inline-flex items-center gap-2 rounded-full border border-transparent bg-forest px-6 py-3 text-xs font-semibold tracking-wider uppercase text-ivory transition-all hover:bg-forest-mid active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                 >
                   Explore Our Properties
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-full border border-forest/55 bg-transparent px-6 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                  className="inline-flex items-center gap-2 rounded-full border border-forest/55 bg-transparent px-6 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-all hover:border-forest hover:bg-sand-soft active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                 >
                   Talk to Our Team
                 </Link>
               </div>
 
-              <p className="mt-5 font-serif text-lg font-medium italic text-sage-deep">
+              <p
+                style={{ animationDelay: '280ms' }}
+                className="hero-rise mt-5 font-serif text-lg font-medium italic text-sage-deep"
+              >
                 Your space beyond the city.
               </p>
             </div>
 
             {/* Framed Architectural Hero Photograph */}
             <div className="lg:col-span-7">
-              <div className="group relative overflow-hidden rounded-2xl border border-sand bg-sand-soft shadow-[0_24px_60px_-18px_rgba(20,56,34,0.18)]">
+              <div className="relative overflow-hidden rounded-2xl border border-sand bg-sand-soft shadow-[0_24px_60px_-18px_rgba(20,56,34,0.18)]">
                 <img
                   src="/images/hero-estate.webp"
                   alt="Illustrative contemporary stone and teak farmhouse veranda overlooking misty Sahyadri hills"
@@ -83,7 +95,7 @@ export default function HomePage() {
                   height={768}
                   fetchPriority="high"
                   decoding="async"
-                  className="editorial-img aspect-[16/10] w-full object-cover"
+                  className="hero-img-settle aspect-[16/10] w-full object-cover"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sand bg-ivory-card/95 px-5 py-2.5 text-xs text-charcoal-muted">
                   <span className="font-medium text-forest">
@@ -125,7 +137,7 @@ export default function HomePage() {
           <Reveal>
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="order-2 lg:order-1 lg:col-span-5">
-                <div className="group overflow-hidden rounded-2xl border border-sand bg-sand-soft">
+                <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                   <img
                     src="/images/lifestyle-garden.webp"
                     alt="Morning coffee on a shaded teakwood veranda looking out into a private mango orchard"
@@ -133,7 +145,7 @@ export default function HomePage() {
                     height={1200}
                     loading="lazy"
                     decoding="async"
-                    className="editorial-img aspect-[4/5] w-full object-cover"
+                    className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
               </div>
@@ -214,7 +226,7 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="group overflow-hidden rounded-2xl border border-sand bg-ivory-card">
+                <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/modern-retreat.webp"
                     alt="Sunlit courtyard holiday residence with frangipani trees and Sahyadri hill backdrop"
@@ -222,7 +234,7 @@ export default function HomePage() {
                     height={896}
                     loading="lazy"
                     decoding="async"
-                    className="editorial-img aspect-[16/10] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
               </div>
@@ -344,7 +356,7 @@ export default function HomePage() {
           <Reveal>
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-6">
-                <div className="group overflow-hidden rounded-2xl border border-sand bg-ivory-card">
+                <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/engineering-planning.webp"
                     alt="Architectural contour site survey plans with stone and timber swatches on a pavilion desk"
@@ -352,7 +364,7 @@ export default function HomePage() {
                     height={896}
                     loading="lazy"
                     decoding="async"
-                    className="editorial-img aspect-[4/3] w-full object-cover"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
               </div>
@@ -566,7 +578,7 @@ export default function HomePage() {
           height={768}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-80"
+          className="closing-parallax absolute inset-0 h-full w-full object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/50 to-charcoal/15" />
 
