@@ -154,7 +154,9 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     const coreTen = digits.length > 10 ? digits.slice(-10) : digits;
     const isRepeatedDigits = /^(\d)\1+$/.test(coreTen);
     const isSequentialFake =
-      coreTen === '0123456789' || coreTen === '1234567890' || coreTen === '9876543210';
+      '01234567890'.includes(coreTen) ||
+      '9876543210'.includes(coreTen) ||
+      coreTen === '0987654321';
     if (
       !rawPhone ||
       /[a-zA-Z]/.test(rawPhone) ||

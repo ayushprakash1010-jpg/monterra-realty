@@ -140,20 +140,28 @@ export default function EditorialDiagram({
 
           {/* Elevation contours bleeding past viewBox edges */}
           <g stroke="#B8AC96" strokeWidth="1.5" fill="none">
-            <path d="M-60 72 C140 104, 290 28, 490 82 C650 124, 760 54, 860 92" />
+            <path d="M-60 96 C140 120, 290 78, 490 108 C650 132, 760 88, 860 112" />
             <path
-              d="M-60 132 C160 162, 320 84, 520 144 C680 192, 780 118, 860 156"
+              d="M-60 156 C160 182, 320 120, 520 164 C680 202, 780 144, 860 172"
               strokeDasharray="6 6"
             />
-            <path d="M-60 202 C180 232, 350 164, 560 220 C700 262, 790 198, 860 228" />
+            <path d="M-60 220 C180 244, 350 188, 560 232 C700 264, 790 214, 860 240" />
             <path
-              d="M-60 278 C180 302, 370 250, 580 302 C710 332, 790 278, 860 302"
+              d="M-60 288 C180 308, 370 266, 580 308 C710 332, 790 288, 860 308"
               strokeDasharray="6 6"
             />
           </g>
 
           {/* Full-bleed approach road */}
-          <rect x="-40" y="348" width="880" height="54" fill="#DDD4C3" stroke="#8D8475" strokeWidth="1.5" />
+          <rect
+            x="-40"
+            y="348"
+            width="880"
+            height="54"
+            fill="#DDD4C3"
+            stroke="#8D8475"
+            strokeWidth="1.5"
+          />
           <line
             x1="-40"
             y1="375"
@@ -164,9 +172,9 @@ export default function EditorialDiagram({
             strokeDasharray="16 12"
           />
 
-          {/* Plot parcels */}
+          {/* Plot parcels (kept below header band) */}
           <polygon
-            points="72,126 276,112 276,348 72,348"
+            points="72,148 276,136 276,348 72,348"
             fill="#FCFBF8"
             fillOpacity="0.72"
             stroke="#143822"
@@ -174,9 +182,9 @@ export default function EditorialDiagram({
           />
           <rect
             x="98"
-            y="162"
+            y="180"
             width="152"
-            height="156"
+            height="140"
             rx="4"
             fill="#7A8E6E"
             fillOpacity="0.14"
@@ -186,7 +194,7 @@ export default function EditorialDiagram({
           />
 
           <polygon
-            points="296,110 510,122 510,348 296,348"
+            points="296,134 510,144 510,348 296,348"
             fill="#FCFBF8"
             fillOpacity="0.92"
             stroke="#143822"
@@ -194,9 +202,9 @@ export default function EditorialDiagram({
           />
           <rect
             x="324"
-            y="152"
+            y="170"
             width="158"
-            height="168"
+            height="152"
             rx="4"
             fill="#143822"
             fillOpacity="0.08"
@@ -206,9 +214,9 @@ export default function EditorialDiagram({
           />
           <rect
             x="356"
-            y="196"
+            y="210"
             width="94"
-            height="72"
+            height="64"
             rx="4"
             fill="#143822"
             fillOpacity="0.16"
@@ -217,7 +225,7 @@ export default function EditorialDiagram({
           />
 
           <polygon
-            points="530,124 728,140 728,348 530,348"
+            points="530,146 728,160 728,348 530,348"
             fill="#FCFBF8"
             fillOpacity="0.72"
             stroke="#143822"
@@ -225,9 +233,9 @@ export default function EditorialDiagram({
           />
           <rect
             x="556"
-            y="166"
+            y="184"
             width="146"
-            height="152"
+            height="136"
             rx="4"
             fill="#7A8E6E"
             fillOpacity="0.14"
@@ -238,45 +246,40 @@ export default function EditorialDiagram({
 
           {/* Tree canopy markers */}
           <g fill="#7A8E6E" fillOpacity="0.35" stroke="#4F6344" strokeWidth="1.4">
-            <circle cx="108" cy="144" r="14" />
-            <circle cx="244" cy="326" r="14" />
-            <circle cx="560" cy="326" r="12" />
-            <circle cx="696" cy="164" r="16" />
-            <circle cx="332" cy="326" r="11" />
+            <circle cx="108" cy="164" r="12" />
+            <circle cx="244" cy="326" r="12" />
+            <circle cx="560" cy="326" r="11" />
+            <circle cx="696" cy="180" r="14" />
+            <circle cx="332" cy="326" r="10" />
           </g>
         </svg>
 
-        {/* Crisp HTML labels using real loaded page fonts */}
-        <div className="pointer-events-none relative flex h-full flex-col justify-between p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div className="rounded-lg bg-forest px-3.5 py-2 text-ivory shadow-sm">
-              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-sand">
-                Plot Concept
-              </p>
-              <p className="font-serif text-base leading-tight font-medium sm:text-lg">
-                Contours, Setbacks &amp; Road
+        {/* Crisp HTML labels — slim top bar above parcels & compact centered chips inside each parcel */}
+        <div className="pointer-events-none relative flex h-full flex-col justify-between">
+          <div className="flex items-center justify-between gap-2 bg-forest px-3.5 py-2 text-ivory">
+            <div className="min-w-0">
+              <p className="truncate font-serif text-sm leading-tight font-medium sm:text-base">
+                Contours, Setbacks &amp; Road Access
               </p>
             </div>
-            <span className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-full border border-forest/40 bg-ivory-card text-[11px] leading-none font-bold text-forest shadow-sm">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sand/60 bg-forest-mid text-[11px] leading-none font-bold text-sand-soft">
               N
             </span>
           </div>
 
-          <div className="flex items-end justify-between gap-2">
-            <div className="grid flex-1 grid-cols-3 gap-2 text-center">
-              <span className="rounded bg-ivory-card/90 px-2 py-1 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
-                Plot A
-              </span>
-              <span className="rounded border border-ochre-ink/40 bg-ivory-card px-2 py-1 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
-                Plot B · Setback
-              </span>
-              <span className="rounded bg-ivory-card/90 px-2 py-1 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
-                Plot C
-              </span>
-            </div>
+          <div className="mx-auto flex w-full max-w-[780px] items-center justify-around px-6 pb-2 sm:px-10">
+            <span className="rounded bg-ivory-card/95 px-2.5 py-0.5 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
+              Plot A
+            </span>
+            <span className="rounded border border-ochre-ink/45 bg-ivory-card px-2.5 py-0.5 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
+              Plot B · Setback
+            </span>
+            <span className="rounded bg-ivory-card/95 px-2.5 py-0.5 font-serif text-xs font-semibold text-forest shadow-sm sm:text-sm">
+              Plot C
+            </span>
           </div>
 
-          <div className="flex items-center justify-between gap-2 rounded-md bg-ivory-card/95 px-3 py-1.5 text-[11px] font-medium text-charcoal shadow-sm">
+          <div className="flex items-center justify-between gap-2 bg-ivory-card/95 px-3.5 py-1.5 text-[11px] font-medium text-charcoal">
             <span className="text-forest">Approach road checked on site</span>
             <span className="hidden text-charcoal-muted sm:inline">Illustrative layout</span>
           </div>
@@ -285,7 +288,35 @@ export default function EditorialDiagram({
     );
   }
 
-  // Advisory scope matrix (replaces slide-like SVG with calm typographic card)
+  // Advisory scope matrix — compact in card grid to match sibling 16:10 height cleanly
+  if (variant === 'card') {
+    return (
+      <div
+        role="region"
+        aria-label="Illustrative advisory scope covering residential assets, plotted mandates, and commercial spaces across Mumbai, Navi Mumbai, and Raigad"
+        className="flex aspect-[16/10] w-full flex-col justify-between bg-forest p-4 text-ivory"
+      >
+        <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-sand">
+          Mumbai · Navi Mumbai · Raigad
+        </p>
+        <div className="my-auto divide-y divide-ivory/15 border-y border-ivory/15">
+          {advisoryPillars.map(({ num, title, Icon }) => (
+            <div key={num} className="flex items-center gap-3 py-2.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-forest-mid text-ochre ring-1 ring-ivory/15">
+                <Icon aria-hidden="true" className="h-3.5 w-3.5" />
+              </span>
+              <p className="min-w-0 flex-1 truncate font-serif text-lg leading-none font-medium text-ivory">
+                {title}
+              </p>
+              <span className="font-serif text-xs font-medium text-ochre tabular-nums">{num}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] font-medium text-sand/85">Dedicated client briefs</p>
+      </div>
+    );
+  }
+
   return (
     <div
       role="region"

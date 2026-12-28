@@ -18,6 +18,6 @@ export default function ScrollToTop() {
     return () => cancelAnimationFrame(raf);
   }, [hash, navigationType]);
 
-  // Keep scroll position when only query params (e.g. ?listing=...) change; restore exact scroll on Back/Forward
-  return <ScrollRestoration getKey={(location) => location.pathname} />;
+  // Default location.key restoration: nav links open at top, Back/Forward restores exact scroll
+  return <ScrollRestoration />;
 }

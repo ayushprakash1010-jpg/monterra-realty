@@ -44,7 +44,7 @@ export default function HomePage() {
 
               <h1
                 style={{ animationDelay: '70ms' }}
-                className="hero-rise mt-4 text-[2rem] leading-[1.08] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]"
+                className="hero-rise mt-4 text-[1.85rem] leading-[1.08] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]"
               >
                 Your Second Home.
                 <br /> Your Own Piece of Nature.

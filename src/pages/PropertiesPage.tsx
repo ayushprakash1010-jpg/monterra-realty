@@ -100,10 +100,12 @@ export default function PropertiesPage() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
     if (!prefersReduced && typeof doc.startViewTransition === 'function') {
-      doc.startViewTransition(() => setSearchParams(next, { replace: true }));
+      doc.startViewTransition(() =>
+        setSearchParams(next, { replace: true, preventScrollReset: true }),
+      );
       return;
     }
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
 
   const handleCategoryChange = (cat: 'All' | PropertyCategory) => {
@@ -134,14 +136,14 @@ export default function PropertiesPage() {
     setGalleryIndex(0);
     const next = new URLSearchParams(searchParams);
     next.set('listing', listing.id);
-    setSearchParams(next);
+    setSearchParams(next, { preventScrollReset: true });
   };
 
   const closeListingModal = () => {
     if (!searchParams.has('listing')) return;
     const next = new URLSearchParams(searchParams);
     next.delete('listing');
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
 
   return (
@@ -324,16 +326,14 @@ export default function PropertiesPage() {
                   key={property.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-ivory-card transition-shadow hover:shadow-[0_22px_48px_-20px_rgba(20,56,34,0.22)]"
                 >
-                  {/* Thumbnail with isolated accessible trigger + visual overlay pills (kept off diagram cards) */}
+                  {/* Thumbnail: photo button on photo cards; clean click surface on diagram cards (avoids label-content mismatch — "View Details & Map" provides keyboard trigger) */}
                   {property.diagramType ? (
-                    <button
-                      type="button"
+                    <div
                       onClick={() => openListingModal(property)}
-                      className="block w-full overflow-hidden border-b border-sand text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
-                      aria-label={`Open details for ${property.name}`}
+                      className="cursor-pointer overflow-hidden border-b border-sand"
                     >
                       <EditorialDiagram type={property.diagramType} variant="card" />
-                    </button>
+                    </div>
                   ) : (
                     <div className="relative overflow-hidden">
                       <button
@@ -525,8 +525,8 @@ export default function PropertiesPage() {
               </button>
             </div>
 
-            {/* Inner Scroll Body */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-8">
+            {/* Inner Scroll Body (key resets scroll to top when opening another listing) */}
+            <div key={renderedListing.id} className="flex-1 overflow-y-auto p-5 sm:p-8">
               {/* Multi-Photo Gallery or Editorial Diagram */}
               <div className="relative overflow-hidden rounded-xl border border-sand bg-sand-soft">
                 {renderedListing.diagramType ? (

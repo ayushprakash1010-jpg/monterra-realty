@@ -40,7 +40,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
