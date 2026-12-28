@@ -77,8 +77,8 @@ export default function Layout({ children }: LayoutProps) {
               <img
                 src="/images/monterra-logo.png"
                 alt="MONTERRA REALTY"
-                width={560}
-                height={115}
+                width={640}
+                height={123}
                 className="h-9 w-auto object-contain sm:h-10"
               />
             </picture>
@@ -206,8 +206,8 @@ export default function Layout({ children }: LayoutProps) {
                   <img
                     src="/images/monterra-logo-light.png"
                     alt="MONTERRA REALTY"
-                    width={560}
-                    height={115}
+                    width={640}
+                    height={123}
                     decoding="async"
                     className="h-10 w-auto object-contain"
                   />
