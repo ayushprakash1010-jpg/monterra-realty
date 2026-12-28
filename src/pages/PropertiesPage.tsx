@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import AreaConverter from '../components/AreaConverter';
 import CorridorSchematic from '../components/CorridorSchematic';
+import EditorialDiagram from '../components/EditorialDiagrams';
 import Reveal from '../components/Reveal';
 import {
   corridorLocations,
@@ -57,7 +58,13 @@ export default function PropertiesPage() {
   }, [paramListing]);
 
   const [galleryIndex, setGalleryIndex] = useState(0);
+  // Keep last active listing mounted inside <dialog> so exit fade/slide doesn't collapse to a 2px line
+  const [renderedListing, setRenderedListing] = useState<PropertyListing | null>(activeListing);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  if (activeListing && renderedListing?.id !== activeListing.id) {
+    setRenderedListing(activeListing);
+  }
 
   // Sync native <dialog> with URL ?listing=... so focus trapping, Escape, and Back button all work
   useEffect(() => {
@@ -317,62 +324,77 @@ export default function PropertiesPage() {
                   key={property.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-ivory-card transition-shadow hover:shadow-[0_22px_48px_-20px_rgba(20,56,34,0.22)]"
                 >
-                  {/* Thumbnail with isolated accessible trigger + visual overlay pills */}
-                  <div className="relative overflow-hidden">
+                  {/* Thumbnail with isolated accessible trigger + visual overlay pills (kept off diagram cards) */}
+                  {property.diagramType ? (
                     <button
                       type="button"
                       onClick={() => openListingModal(property)}
-                      className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
-                      aria-label={`Open photo gallery and details for ${property.name}`}
+                      className="block w-full overflow-hidden border-b border-sand text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                      aria-label={`Open details for ${property.name}`}
                     >
-                      <img
-                        src={property.images[0].src}
-                        {...responsiveImgProps(
-                          property.images[0].src,
-                          '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
-                        )}
-                        alt={property.images[0].caption}
-                        width={1376}
-                        height={768}
-                        loading="lazy"
-                        decoding="async"
-                        className={`editorial-img aspect-[16/10] w-full ${
-                          property.images[0].src.endsWith('.svg')
-                            ? property.images[0].src.includes('advisory-portfolio')
-                              ? 'bg-forest object-contain'
-                              : 'bg-sand-soft object-contain'
-                            : 'object-cover'
-                        }`}
-                      />
+                      <EditorialDiagram type={property.diagramType} variant="card" />
                     </button>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-3.5 right-3.5 top-3.5 flex items-start justify-start"
-                    >
-                      <span className="max-w-full rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
-                        {property.category}
-                      </span>
+                  ) : (
+                    <div className="relative overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => openListingModal(property)}
+                        className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"
+                        aria-label={`Open photo gallery and details for ${property.name}`}
+                      >
+                        <img
+                          src={property.images[0].src}
+                          {...responsiveImgProps(
+                            property.images[0].src,
+                            '(max-width: 639px) 320px, (max-width: 1023px) 45vw, 33vw',
+                          )}
+                          alt={property.images[0].caption}
+                          width={1376}
+                          height={768}
+                          loading="lazy"
+                          decoding="async"
+                          className="editorial-img aspect-[16/10] w-full object-cover"
+                        />
+                      </button>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-3.5 right-3.5 top-3.5 flex items-start justify-start"
+                      >
+                        <span className="max-w-full rounded-full bg-ivory/95 px-3 py-1 text-[11px] font-semibold text-forest shadow-sm">
+                          {property.category}
+                        </span>
+                      </div>
+                      {property.isIllustrative && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-sand/80 bg-sand-soft/95 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ochre-ink backdrop-blur-sm"
+                        >
+                          Illustrative Visual
+                        </span>
+                      )}
+                      {!property.isIllustrative && property.images.length > 1 && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
+                        >
+                          {property.images.length} Photos
+                        </span>
+                      )}
                     </div>
-                    {property.isIllustrative && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-sand/80 bg-sand-soft/95 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ochre-ink backdrop-blur-sm"
-                      >
-                        Illustrative Visual
-                      </span>
-                    )}
-                    {!property.isIllustrative && property.images.length > 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
-                      >
-                        {property.images.length} Photos
-                      </span>
-                    )}
-                  </div>
+                  )}
 
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col p-6">
+                    {property.diagramType && (
+                      <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-sand-soft px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+                          {property.category}
+                        </span>
+                        <span className="text-[11px] font-semibold tracking-wide text-ochre-ink">
+                          Illustrative Diagram
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-center gap-1.5 text-xs font-medium text-sage-deep">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       <span>{property.locationLabel}</span>
@@ -463,10 +485,10 @@ export default function PropertiesPage() {
         </div>
       </section>
 
-      {/* Native <dialog> Property Detail Modal (built-in focus trap, Escape & Back button) */}
+      {/* Native <dialog> Property Detail Modal (built-in focus trap, Escape, Back button & smooth exit) */}
       <dialog
         ref={dialogRef}
-        aria-labelledby={activeListing ? 'modal-property-title' : undefined}
+        aria-labelledby={renderedListing ? 'modal-property-title' : undefined}
         onCancel={(e) => {
           e.preventDefault();
           closeListingModal();
@@ -478,19 +500,19 @@ export default function PropertiesPage() {
         }}
         className="m-auto max-h-[92vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-hidden rounded-2xl border border-sand bg-ivory p-0 text-charcoal shadow-2xl open:flex open:flex-col sm:w-[calc(100%-3rem)]"
       >
-        {activeListing && (
+        {renderedListing && (
           <>
             {/* Modal Header */}
             <div className="flex shrink-0 items-start justify-between gap-4 border-b border-sand bg-ivory px-5 py-4 sm:items-center sm:px-7">
               <div className="min-w-0">
                 <span className="block text-xs font-semibold leading-snug tracking-[0.14em] uppercase text-sage-deep">
-                  {activeListing.category} • {activeListing.locationLabel}
+                  {renderedListing.category} • {renderedListing.locationLabel}
                 </span>
                 <h2
                   id="modal-property-title"
                   className="mt-0.5 text-2xl font-medium text-forest sm:text-3xl"
                 >
-                  {activeListing.name}
+                  {renderedListing.name}
                 </h2>
               </div>
               <button
@@ -505,34 +527,35 @@ export default function PropertiesPage() {
 
             {/* Inner Scroll Body */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-8">
-              {/* Multi-Photo Gallery */}
+              {/* Multi-Photo Gallery or Editorial Diagram */}
               <div className="relative overflow-hidden rounded-xl border border-sand bg-sand-soft">
-                <img
-                  key={activeListing.images[galleryIndex].src}
-                  src={activeListing.images[galleryIndex].src}
-                  {...responsiveImgProps(
-                    activeListing.images[galleryIndex].src,
-                    '(max-width: 1023px) 100vw, 960px',
-                  )}
-                  alt={activeListing.images[galleryIndex].caption}
-                  width={1376}
-                  height={768}
-                  decoding="async"
-                  className={`animate-fade-in aspect-[16/9] max-h-[380px] w-full ${
-                    activeListing.images[galleryIndex].src.endsWith('.svg')
-                      ? activeListing.images[galleryIndex].src.includes('advisory-portfolio')
-                        ? 'bg-forest object-contain'
-                        : 'bg-sand-soft object-contain'
-                      : 'object-cover'
-                  }`}
-                />
-                {activeListing.images.length > 1 && (
+                {renderedListing.diagramType ? (
+                  <EditorialDiagram type={renderedListing.diagramType} variant="modal" />
+                ) : (
+                  <img
+                    key={renderedListing.images[galleryIndex]?.src ?? renderedListing.images[0].src}
+                    src={renderedListing.images[galleryIndex]?.src ?? renderedListing.images[0].src}
+                    {...responsiveImgProps(
+                      renderedListing.images[galleryIndex]?.src ?? renderedListing.images[0].src,
+                      '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 960px',
+                    )}
+                    alt={
+                      renderedListing.images[galleryIndex]?.caption ??
+                      renderedListing.images[0].caption
+                    }
+                    width={1376}
+                    height={768}
+                    decoding="async"
+                    className="animate-fade-in aspect-[16/9] max-h-[380px] w-full object-cover"
+                  />
+                )}
+                {!renderedListing.diagramType && renderedListing.images.length > 1 && (
                   <>
                     <button
                       type="button"
                       onClick={() =>
                         setGalleryIndex((prev) =>
-                          prev === 0 ? activeListing.images.length - 1 : prev - 1,
+                          prev === 0 ? renderedListing.images.length - 1 : prev - 1,
                         )
                       }
                       className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
@@ -544,7 +567,7 @@ export default function PropertiesPage() {
                       type="button"
                       onClick={() =>
                         setGalleryIndex((prev) =>
-                          prev === activeListing.images.length - 1 ? 0 : prev + 1,
+                          prev === renderedListing.images.length - 1 ? 0 : prev + 1,
                         )
                       }
                       className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ivory/90 p-2 text-forest shadow transition-colors hover:bg-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
@@ -555,14 +578,15 @@ export default function PropertiesPage() {
                   </>
                 )}
                 <div className="border-t border-sand bg-ivory-card px-4 py-2.5 text-xs text-charcoal-muted">
-                  {activeListing.images[galleryIndex].caption}
+                  {renderedListing.images[galleryIndex]?.caption ??
+                    renderedListing.images[0].caption}
                 </div>
               </div>
 
               {/* Thumbnail Selector (only shown when multiple photos exist) */}
-              {activeListing.images.length > 1 && (
+              {!renderedListing.diagramType && renderedListing.images.length > 1 && (
                 <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
-                  {activeListing.images.map((img, idx) => (
+                  {renderedListing.images.map((img, idx) => (
                     <button
                       key={img.src + idx}
                       type="button"
@@ -594,13 +618,13 @@ export default function PropertiesPage() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-2xl font-medium text-forest">Property Specifications</h3>
-                      {activeListing.isIllustrative && (
+                      {renderedListing.isIllustrative && (
                         <span className="rounded-full border border-ochre-ink/30 bg-sand-soft px-3 py-0.5 text-[11px] font-semibold tracking-wider uppercase text-ochre-ink">
                           Illustrative Format Preview
                         </span>
                       )}
                     </div>
-                    {activeListing.isIllustrative && (
+                    {renderedListing.isIllustrative && (
                       <p className="mt-2 rounded-lg border border-sand bg-sand-soft/60 px-3.5 py-2.5 text-xs leading-relaxed text-charcoal-muted">
                         Sample layout demonstrating MONTERRA REALTY&apos;s verification structure.
                         Live site specs, approach-road dimensions, utilities, and INR pricing are
@@ -615,7 +639,7 @@ export default function PropertiesPage() {
                               Property Type
                             </th>
                             <td className="px-4 py-2.5 text-charcoal sm:py-3">
-                              {activeListing.propertyType}
+                              {renderedListing.propertyType}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -623,7 +647,7 @@ export default function PropertiesPage() {
                               Land Area
                             </th>
                             <td className="px-4 py-2.5 text-charcoal tabular-nums sm:py-3">
-                              {activeListing.landArea}
+                              {renderedListing.landArea}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -631,7 +655,7 @@ export default function PropertiesPage() {
                               Price
                             </th>
                             <td className="px-4 py-2.5 font-medium text-forest sm:py-3">
-                              {activeListing.price}
+                              {renderedListing.price}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -642,7 +666,7 @@ export default function PropertiesPage() {
                               </span>
                             </th>
                             <td className="px-4 py-2.5 text-charcoal sm:py-3">
-                              {activeListing.roadAccess}
+                              {renderedListing.roadAccess}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -653,7 +677,7 @@ export default function PropertiesPage() {
                               </span>
                             </th>
                             <td className="px-4 py-2.5 text-charcoal sm:py-3">
-                              {activeListing.waterAvailability}
+                              {renderedListing.waterAvailability}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -664,7 +688,7 @@ export default function PropertiesPage() {
                               </span>
                             </th>
                             <td className="px-4 py-2.5 text-charcoal sm:py-3">
-                              {activeListing.electricity}
+                              {renderedListing.electricity}
                             </td>
                           </tr>
                           <tr className="flex flex-col sm:table-row">
@@ -672,7 +696,7 @@ export default function PropertiesPage() {
                               Documentation Status
                             </th>
                             <td className="px-4 py-2.5 font-medium text-sage-deep sm:py-3">
-                              {activeListing.documentationStatus}
+                              {renderedListing.documentationStatus}
                             </td>
                           </tr>
                         </tbody>
@@ -683,10 +707,10 @@ export default function PropertiesPage() {
                   <div>
                     <h3 className="text-2xl font-medium text-forest">Property Highlights</h3>
                     <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
-                      {activeListing.highlights}
+                      {renderedListing.highlights}
                     </p>
                     <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                      {activeListing.keyFeatures.map((feat) => (
+                      {renderedListing.keyFeatures.map((feat) => (
                         <li
                           key={feat}
                           className="flex items-start gap-2 text-[13px] leading-relaxed text-charcoal"
@@ -701,17 +725,17 @@ export default function PropertiesPage() {
 
                 {/* Right 5 Cols: Corridor Map & Direct Enquiry */}
                 <div className="space-y-5 lg:col-span-5">
-                  <CorridorSchematic activeCorridor={activeListing.corridor} />
+                  <CorridorSchematic activeCorridor={renderedListing.corridor} />
 
                   <div className="rounded-xl border border-sand bg-forest p-5 text-ivory">
                     <p className="text-xs font-semibold tracking-widest uppercase text-sand">
                       Private Site Visit &amp; Dossier
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-ivory/85">
-                      {activeListing.connectivityNote}
+                      {renderedListing.connectivityNote}
                     </p>
                     <Link
-                      to={`/contact?property=${encodeURIComponent(activeListing.name)}&location=${encodeURIComponent(activeListing.corridor)}&interest=${encodeURIComponent(activeListing.propertyType)}#enquiry-form`}
+                      to={`/contact?property=${encodeURIComponent(renderedListing.name)}&location=${encodeURIComponent(renderedListing.corridor)}&interest=${encodeURIComponent(renderedListing.propertyType)}#enquiry-form`}
                       className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-4 py-3 text-center text-xs font-semibold tracking-wider uppercase text-forest whitespace-nowrap transition-colors hover:bg-sand-soft"
                     >
                       Enquire About This Property

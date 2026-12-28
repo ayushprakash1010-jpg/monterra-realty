@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import AreaConverter from '../components/AreaConverter';
+import EditorialDiagram from '../components/EditorialDiagrams';
 import Reveal from '../components/Reveal';
 import { servicesList } from '../data/content';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -43,7 +44,7 @@ export default function ServicesPage() {
               <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                 <img
                   src="/images/services-hero.webp"
-                  {...responsiveImgProps('/images/services-hero.webp', '(max-width: 1023px) 100vw, 50vw')}
+                  {...responsiveImgProps('/images/services-hero.webp', '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 50vw')}
                   alt="Illustrative teak and basalt estate pavilion overlooking misty hills"
                   width={1376}
                   height={768}
@@ -90,27 +91,28 @@ export default function ServicesPage() {
               <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                 <Reveal>
                   <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                    {/* Photo Column */}
+                    {/* Photo or Editorial Diagram Column */}
                     <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-5`}>
                       <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
-                        <img
-                          src={service.image}
-                          {...responsiveImgProps(service.image, '(max-width: 1023px) 100vw, 42vw')}
-                          alt={service.imageAlt}
-                          width={1200}
-                          height={896}
-                          loading="lazy"
-                          decoding="async"
-                          className={`w-full ${
-                            service.image.endsWith('.svg')
-                              ? service.image.includes('advisory-portfolio')
-                                ? 'aspect-[16/9] bg-forest object-contain'
-                                : 'aspect-square bg-sand-soft object-contain'
-                              : service.deliverables
-                                ? 'aspect-square object-cover'
-                                : 'aspect-[4/3] object-cover'
-                          }`}
-                        />
+                        {service.diagramType ? (
+                          <EditorialDiagram type={service.diagramType} variant="service" />
+                        ) : (
+                          <img
+                            src={service.image}
+                            {...responsiveImgProps(
+                              service.image,
+                              '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 42vw',
+                            )}
+                            alt={service.imageAlt}
+                            width={1200}
+                            height={896}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-full object-cover ${
+                              service.deliverables ? 'aspect-square' : 'aspect-[4/3]'
+                            }`}
+                          />
+                        )}
                       </div>
                     </div>
 

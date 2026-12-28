@@ -22,6 +22,7 @@ export interface PropertyListing {
   electricity: string;
   documentationStatus: string;
   isIllustrative: boolean;
+  diagramType?: 'documentation' | 'plot-layout' | 'advisory';
   highlights: string;
   keyFeatures: string[];
   connectivityNote: string;
@@ -189,6 +190,7 @@ export const propertiesData: PropertyListing[] = [
     electricity: 'Individual meter feasibility noted on site sheet',
     documentationStatus: 'Checklist Format — NA layout papers reviewed independently',
     isIllustrative: true,
+    diagramType: 'plot-layout',
     highlights:
       'Example listing format for compact residential plots combining highway access with green surroundings for weekend cottages or calm living.',
     keyFeatures: [
@@ -201,7 +203,7 @@ export const propertiesData: PropertyListing[] = [
       'Expressway Peripheral Pocket — exact route and timing shared with site-visit schedule',
     images: [
       {
-        src: '/images/plot-layout-diagram.svg',
+        src: '',
         caption: 'Illustrative layout diagram — example contours, setbacks & approach road concept',
       },
     ],
@@ -220,6 +222,7 @@ export const propertiesData: PropertyListing[] = [
     electricity: 'Residential or commercial load confirmed per site',
     documentationStatus: 'Checklist Format — Title, approvals & compliance reviewed per mandate',
     isIllustrative: true,
+    diagramType: 'advisory',
     highlights:
       'Bespoke sourcing of apartments, plotted investments, and commercial spaces across Mumbai and Navi Mumbai under dedicated client briefs.',
     keyFeatures: [
@@ -232,8 +235,8 @@ export const propertiesData: PropertyListing[] = [
       'Mumbai Metropolitan & Raigad Belt — site meetings scheduled by appointment',
     images: [
       {
-        src: '/images/advisory-portfolio-diagram.svg',
-        caption: 'Illustrative advisory diagram — residential, plotted & commercial mandates',
+        src: '',
+        caption: 'Illustrative advisory matrix — residential, plotted & commercial mandates',
       },
     ],
   },

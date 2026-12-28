@@ -44,10 +44,10 @@ export default function HomePage() {
 
               <h1
                 style={{ animationDelay: '70ms' }}
-                className="hero-rise mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]"
+                className="hero-rise mt-4 text-[2rem] leading-[1.08] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]"
               >
                 Your Second Home.
-                <br className="hidden sm:inline" /> Your Own Piece of Nature.
+                <br /> Your Own Piece of Nature.
               </h1>
 
               <p
@@ -93,7 +93,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-2xl border border-sand bg-sand-soft shadow-[0_24px_60px_-18px_rgba(20,56,34,0.18)]">
                 <img
                   src="/images/hero-estate.webp"
-                  {...responsiveImgProps('/images/hero-estate.webp', '(max-width: 1023px) 100vw, 58vw')}
+                  {...responsiveImgProps('/images/hero-estate.webp', '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 58vw')}
                   alt="Illustrative contemporary stone and teak farmhouse veranda overlooking misty Sahyadri hills"
                   width={1376}
                   height={768}
@@ -144,7 +144,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                   <img
                     src="/images/lifestyle-garden.webp"
-                    {...responsiveImgProps('/images/lifestyle-garden.webp', '(max-width: 1023px) 100vw, 42vw')}
+                    {...responsiveImgProps('/images/lifestyle-garden.webp', '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 42vw')}
                     alt="Morning coffee on a shaded teakwood veranda looking out into a private mango orchard"
                     width={896}
                     height={1200}
@@ -234,7 +234,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/modern-retreat.webp"
-                    {...responsiveImgProps('/images/modern-retreat.webp', '(max-width: 1023px) 100vw, 50vw')}
+                    {...responsiveImgProps('/images/modern-retreat.webp', '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 50vw')}
                     alt="Sunlit courtyard holiday residence with frangipani trees and Sahyadri hill backdrop"
                     width={1200}
                     height={896}
@@ -318,7 +318,7 @@ export default function HomePage() {
                     <div className="overflow-hidden">
                       <img
                         src={loc.image}
-                        {...responsiveImgProps(loc.image, '(max-width: 1023px) 100vw, 33vw')}
+                        {...responsiveImgProps(loc.image, '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 33vw')}
                         alt={loc.imageAlt}
                         width={1376}
                         height={768}
@@ -366,7 +366,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border border-sand bg-ivory-card">
                   <img
                     src="/images/engineering-planning.webp"
-                    {...responsiveImgProps('/images/engineering-planning.webp', '(max-width: 1023px) 100vw, 50vw')}
+                    {...responsiveImgProps('/images/engineering-planning.webp', '(max-width: 639px) 320px, (max-width: 1023px) 90vw, 50vw')}
                     alt="Architectural contour site survey plans with stone and timber swatches on a pavilion desk"
                     width={1200}
                     height={896}
@@ -581,7 +581,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-charcoal text-ivory">
         <img
           src="/images/closing-dusk.webp"
-          {...responsiveImgProps('/images/closing-dusk.webp', '100vw')}
+          {...responsiveImgProps('/images/closing-dusk.webp', '(max-width: 639px) 320px, 100vw')}
           alt="Illustrative lantern-lit countryside farmhouse porch overlooking hills at dusk"
           width={1376}
           height={768}

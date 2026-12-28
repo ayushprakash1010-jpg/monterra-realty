@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { CorridorLocation } from '../data/properties';
 
 interface CorridorSchematicProps {
-  activeCorridor?: CorridorLocation;
+  activeCorridor?: CorridorLocation | '';
   onSelectCorridor?: (corridor: CorridorLocation) => void;
 }
 
@@ -43,7 +43,7 @@ export default function CorridorSchematic({
   activeCorridor = 'Karjat',
   onSelectCorridor,
 }: CorridorSchematicProps) {
-  const active = corridorDetails[activeCorridor];
+  const active = activeCorridor ? corridorDetails[activeCorridor] : null;
   const rawMaskId = useId();
   const maskId = `corridor-route-mask-${rawMaskId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -219,18 +219,19 @@ export default function CorridorSchematic({
           <g className="corridor-pin-group">
             {(Object.keys(corridorDetails) as CorridorLocation[]).map((key) => {
               const pt = corridorDetails[key];
-              const isSelected = key === activeCorridor;
+              const isSelected = Boolean(activeCorridor) && key === activeCorridor;
               const isNearby = key === 'Nearby Destinations';
+              const displayLabel = isNearby ? 'Nearby Belt' : key;
               return (
                 <g
                   key={key}
                   transform={`translate(${pt.x}, ${pt.y})`}
                   className={
-                    onSelectCorridor ? 'cursor-pointer focus:outline-none' : undefined
+                    onSelectCorridor ? 'group cursor-pointer focus:outline-none' : undefined
                   }
                   role={onSelectCorridor ? 'button' : undefined}
                   tabIndex={onSelectCorridor ? 0 : undefined}
-                  aria-label={onSelectCorridor ? `Select ${key} corridor` : undefined}
+                  aria-label={onSelectCorridor ? `Select ${displayLabel}` : undefined}
                   aria-pressed={onSelectCorridor ? isSelected : undefined}
                   onClick={() => onSelectCorridor?.(key)}
                   onKeyDown={
@@ -246,14 +247,22 @@ export default function CorridorSchematic({
                 >
                   {onSelectCorridor && (
                     <rect
-                      x={isNearby ? -52 : -18}
-                      y={isNearby ? -38 : -20}
-                      width={isNearby ? 104 : 96}
-                      height={isNearby ? 54 : 40}
+                      x={isNearby ? -78 : -18}
+                      y={isNearby ? -20 : -20}
+                      width={isNearby ? 98 : 96}
+                      height={isNearby ? 52 : 40}
                       rx="8"
                       fill="transparent"
                     />
                   )}
+                  <circle
+                    r="14"
+                    fill="none"
+                    stroke="#143822"
+                    strokeWidth="2.5"
+                    strokeDasharray="3 2.5"
+                    className="opacity-0 transition-opacity duration-150 group-focus-visible:opacity-100"
+                  />
                   <circle
                     r={isSelected ? '17.5' : '0'}
                     fill="#143822"
@@ -269,16 +278,16 @@ export default function CorridorSchematic({
                   />
                   {isSelected && <circle r="3" fill="#F7F4ED" />}
                   <text
-                    x={isNearby ? -4 : 15}
-                    y={isNearby ? -18 : 4.5}
-                    textAnchor={isNearby ? 'middle' : 'start'}
+                    x={isNearby ? -10 : 15}
+                    y={isNearby ? 27 : 4.5}
+                    textAnchor={isNearby ? 'end' : 'start'}
                     fill={isSelected ? '#143822' : '#4B524D'}
-                    fontSize={isSelected ? '13' : '11.5'}
+                    fontSize={isSelected ? '13.5' : '12'}
                     fontWeight={isSelected ? '700' : '600'}
                     fontFamily="Plus Jakarta Sans, sans-serif"
                     style={{ paintOrder: 'stroke', stroke: '#ECE7DC', strokeWidth: '5px' }}
                   >
-                    {isNearby ? 'Nearby Belt' : key}
+                    {displayLabel}
                   </text>
                 </g>
               );
@@ -288,12 +297,21 @@ export default function CorridorSchematic({
       </div>
 
       <div className="mt-4 space-y-1.5 border-t border-sand/80 pt-3.5 text-[13px]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-forest">{activeCorridor} Corridor</span>
-          <span className="font-medium text-sage-deep">{active.driveTime}</span>
-        </div>
-        <p className="text-charcoal-muted">{active.route}</p>
-        <p className="text-xs text-charcoal-muted/95">{active.character}</p>
+        {active ? (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-forest">{activeCorridor} Corridor</span>
+              <span className="font-medium text-sage-deep">{active.driveTime}</span>
+            </div>
+            <p className="text-charcoal-muted">{active.route}</p>
+            <p className="text-xs text-charcoal-muted/95">{active.character}</p>
+          </>
+        ) : (
+          <p className="text-charcoal-muted">
+            Select a pin above (optional) to pre-fill your preferred location and view typical
+            route context from Mumbai.
+          </p>
+        )}
       </div>
     </div>
   );

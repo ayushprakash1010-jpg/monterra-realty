@@ -51,7 +51,7 @@ interface FormState {
 
 function getInitialContactState(searchParams: URLSearchParams): {
   form: FormState;
-  corridor: CorridorLocation;
+  corridor: CorridorLocation | '';
 } {
   const property = searchParams.get('property');
   const location = searchParams.get('location');
@@ -67,7 +67,7 @@ function getInitialContactState(searchParams: URLSearchParams): {
     budget: 'Discuss During Consultation',
     message: '',
   };
-  let corridor: CorridorLocation = 'Karjat';
+  let corridor: CorridorLocation | '' = '';
 
   if (location && locationOptions.includes(location)) {
     form.preferredLocation = location;
@@ -123,7 +123,7 @@ export default function ContactPage() {
 
 function ContactPageContent({ searchParams }: { searchParams: URLSearchParams }) {
   const initial = getInitialContactState(searchParams);
-  const [selectedMapCorridor, setSelectedMapCorridor] = useState<CorridorLocation>(
+  const [selectedMapCorridor, setSelectedMapCorridor] = useState<CorridorLocation | ''>(
     initial.corridor,
   );
   const [form, setForm] = useState<FormState>(initial.form);
@@ -151,8 +151,20 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     }
     const rawPhone = data.mobileNumber.trim();
     const digits = rawPhone.replace(/\D/g, '');
-    if (!rawPhone || /[a-zA-Z]/.test(rawPhone) || digits.length < 10 || digits.length > 13) {
-      newErrors.mobileNumber = 'Please enter a valid 10-digit mobile number (numbers only, optional +91).';
+    const coreTen = digits.length > 10 ? digits.slice(-10) : digits;
+    const isRepeatedDigits = /^(\d)\1+$/.test(coreTen);
+    const isSequentialFake =
+      coreTen === '0123456789' || coreTen === '1234567890' || coreTen === '9876543210';
+    if (
+      !rawPhone ||
+      /[a-zA-Z]/.test(rawPhone) ||
+      digits.length < 10 ||
+      digits.length > 13 ||
+      isRepeatedDigits ||
+      isSequentialFake
+    ) {
+      newErrors.mobileNumber =
+        'Please enter a valid 10-digit mobile number (numbers only, optional +91).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       newErrors.email = 'Please enter a valid email address.';
@@ -667,6 +679,8 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                                 val === 'Nearby Destinations'
                               ) {
                                 setSelectedMapCorridor(val);
+                              } else {
+                                setSelectedMapCorridor('');
                               }
                             }}
                             className="w-full appearance-none rounded-lg border border-border-strong bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 sm:text-sm"

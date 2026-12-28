@@ -20,7 +20,7 @@ export default function Layout({ children }: LayoutProps) {
   const [scrolledPastFold, setScrolledPastFold] = useState(false);
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
-  const isContactPage = pathname === '/contact';
+  const isContactPage = pathname.replace(/\/+$/, '') === '/contact';
   const headerCta = isContactPage
     ? { label: 'Explore Properties', to: '/properties' }
     : { label: 'Talk to Our Team', to: '/contact#enquiry-form' };
@@ -231,18 +231,20 @@ export default function Layout({ children }: LayoutProps) {
         {children}
       </main>
 
-      {/* Discreet Floating WhatsApp Concierge (shown after scrolling past hero fold; hidden on /contact) */}
+      {/* Discreet Floating WhatsApp Concierge (inside <aside> landmark; hidden on /contact & /contact/) */}
       {!isContactPage && !mobileOpen && scrolledPastFold && (
-        <a
-          href={whatsappDirectUrl}
-          target={siteConfig.whatsappDigits ? '_blank' : undefined}
-          rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
-          aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
-          className="animate-fade-in fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest p-3 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 sm:right-5 sm:bottom-5 sm:px-4 sm:py-2.5"
-        >
-          <MessageCircle className="h-4 w-4 text-sand-soft" />
-          <span className="hidden sm:inline">WhatsApp Advisory</span>
-        </a>
+        <aside aria-label="Quick WhatsApp contact">
+          <a
+            href={whatsappDirectUrl}
+            target={siteConfig.whatsappDigits ? '_blank' : undefined}
+            rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
+            aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
+            className="animate-fade-in fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest p-3 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 sm:right-5 sm:bottom-5 sm:px-4 sm:py-2.5"
+          >
+            <MessageCircle className="h-4 w-4 text-sand-soft" />
+            <span className="hidden sm:inline">WhatsApp Advisory</span>
+          </a>
+        </aside>
       )}
 
       {/* Editorial Footer */}

@@ -42,6 +42,7 @@ export interface ServiceItem {
   deliverables?: string[];
   image: string;
   imageAlt: string;
+  diagramType?: 'documentation' | 'plot-layout' | 'advisory';
 }
 
 export interface LandFaqItem {
@@ -311,8 +312,9 @@ export const servicesList: ServiceItem[] = [
       'Independent legal verification through qualified advocates',
       'Sale deed preparation and registration coordination',
     ],
-    image: '/images/documentation-dossier-diagram.svg',
+    image: '',
     imageAlt: 'Illustrative diagram showing the four-stage title and 7/12 review checklist format',
+    diagramType: 'documentation',
   },
   {
     id: 'residential-commercial',
@@ -323,8 +325,9 @@ export const servicesList: ServiceItem[] = [
       'Alongside our core focus on agricultural land, farmhouses, and weekend homes, MONTERRA REALTY also advises clients on select residential and commercial real estate opportunities.',
     details:
       'We support curated property sourcing, acquisition or divestment advisory, and development coordination aligned with client objectives.',
-    image: '/images/advisory-portfolio-diagram.svg',
-    imageAlt: 'Illustrative advisory diagram covering residential assets, plotted mandates, and commercial spaces',
+    image: '',
+    imageAlt: 'Illustrative advisory matrix covering residential assets, plotted mandates, and commercial spaces',
+    diagramType: 'advisory',
   },
 ];
 

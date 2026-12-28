@@ -1,20 +1,23 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom';
 
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { hash } = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
+    if (!hash || navigationType === 'POP') return;
+    const id = hash.replace('#', '');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const raf = requestAnimationFrame(() => {
+      const target = document.getElementById(id);
       if (target) {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-        return;
       }
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname, hash]);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [hash, navigationType]);
 
-  return null;
+  // Keep scroll position when only query params (e.g. ?listing=...) change; restore exact scroll on Back/Forward
+  return <ScrollRestoration getKey={(location) => location.pathname} />;
 }
