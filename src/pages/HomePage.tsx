@@ -307,7 +307,7 @@ export default function HomePage() {
                   <Link
                     key={loc.id}
                     to={`/properties?corridor=${encodeURIComponent(corridorQuery)}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-ivory-card transition-all hover:-translate-y-0.5 hover:border-sage hover:shadow-[0_20px_40px_-20px_rgba(20,56,34,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-sand bg-ivory-card transition-all hover:-translate-y-0.5 hover:border-sage hover:shadow-[0_20px_40px_-20px_rgba(20,56,34,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
                   >
                     <div className="overflow-hidden">
                       <img
@@ -522,10 +522,10 @@ export default function HomePage() {
 
                   <div className="mt-8 rounded-xl border border-ivory/15 bg-forest/70 p-4 text-[13px] leading-relaxed text-ivory/85">
                     <strong className="font-semibold text-sand">Scope &amp; Disclosure:</strong>{' '}
-                    Figures reflect external ANAROCK estimates reported by Financial Express
-                    (January 2026) for the national luxury second-home segment. They are not
-                    specific to agricultural land or the Karjat–Pali (Raigad) market, and do not
-                    guarantee future appreciation or investment returns.
+                    Figures reflect external ANAROCK estimates cited by Outlook Money for the
+                    national luxury second-home segment. They are not specific to agricultural land
+                    or the Karjat–Pali (Raigad) market, and do not guarantee future appreciation or
+                    investment returns.
                   </div>
                 </div>
               </div>

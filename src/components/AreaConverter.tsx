@@ -58,7 +58,7 @@ export default function AreaConverter() {
             step="any"
             value={valueStr}
             onChange={(e) => setValueStr(e.target.value)}
-            className="w-28 rounded-lg border border-sand bg-ivory px-3 py-2 text-base font-semibold text-forest tabular-nums focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+            className="w-28 rounded-lg border border-border-strong bg-ivory px-3 py-2 text-base font-semibold text-forest tabular-nums focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 sm:text-sm"
           />
           <label htmlFor="area-converter-unit" className="sr-only">
             Land area unit
@@ -67,7 +67,7 @@ export default function AreaConverter() {
             id="area-converter-unit"
             value={unit}
             onChange={(e) => setUnit(e.target.value as UnitKey)}
-            className="rounded-lg border border-sand bg-ivory px-3 py-2 text-base font-medium text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+            className="rounded-lg border border-border-strong bg-ivory px-3 py-2 text-base font-medium text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 sm:text-sm"
           >
             <option value="acres">Acres</option>
             <option value="gunthas">Gunthas</option>

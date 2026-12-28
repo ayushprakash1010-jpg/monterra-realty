@@ -99,21 +99,9 @@ export const demandDrivers: DemandDriver[] = [
   },
   {
     number: '03',
-    title: 'Growing Interest in Land Ownership',
+    title: 'Drivable Weekend Living & Land Ownership',
     description:
-      'Agricultural parcels and farmhouse estates draw buyers seeking tangible space and personal use, subject to eligibility and applicable laws.',
-  },
-  {
-    number: '04',
-    title: 'Weekend and Holiday Living',
-    description:
-      'Drivable countryside destinations near Mumbai offer spontaneous escapes without flights or complex travel logistics.',
-  },
-  {
-    number: '05',
-    title: 'Evolving Property Investment Preferences',
-    description:
-      'Buyers evaluate real estate not solely on price, but equally on lifestyle utility, infrastructure access, and practical future use.',
+      'Accessible countryside destinations near Mumbai draw buyers seeking tangible space, weekend retreats, and long-term personal use, subject to eligibility and applicable laws.',
   },
 ];
 
@@ -121,7 +109,7 @@ export const marketFigures = [
   {
     value: '$3B+',
     label: "Estimated value of India's luxury second-home segment",
-    source: 'ANAROCK estimates via Financial Express, Jan 2026',
+    source: 'ANAROCK estimates cited by Outlook Money',
   },
   {
     value: '20%+',
@@ -167,7 +155,7 @@ export const monterraAdvantages: AdvantageItem[] = [
   {
     title: 'Engineering-Led Approach',
     description:
-      'Civil engineers and construction specialists evaluate terrain, drainage, soil stability, and structural feasibility before you commit.',
+      'Civil engineers and construction specialists evaluate terrain, drainage, ground conditions, and structural feasibility before you commit.',
   },
   {
     title: 'Location-Focused Solutions',
@@ -300,7 +288,7 @@ export const servicesList: ServiceItem[] = [
     deliverables: [
       'Concept and bespoke architectural design',
       'Functional space planning and indoor-outdoor layout',
-      'Civil engineering and structural compliance',
+      'Civil engineering and structural planning',
       'Construction scheduling and project management',
       'Finishing touches and final handover coordination',
     ],
@@ -318,7 +306,7 @@ export const servicesList: ServiceItem[] = [
     deliverables: [
       'Relevant ownership chains and historical title records',
       'Revenue document coordination (including land extracts)',
-      'Encumbrance and statutory due diligence checks',
+      'Encumbrance and regulatory record checks',
       'Applicable land-use classification and permission checks',
       'Independent legal verification through qualified advocates',
       'Sale deed preparation and registration coordination',
@@ -345,7 +333,7 @@ export const landFaqs: LandFaqItem[] = [
     id: 'ownership-rules',
     question: 'Who is eligible to buy agricultural land or a farmhouse plot in Maharashtra?',
     answer:
-      'Agricultural land acquisition in Maharashtra is governed by state tenancy and land-use regulations. Eligibility depends on the land classification (Agricultural vs. Non-Agricultural / NA sanctioned plots) and buyer status under applicable law. MONTERRA REALTY helps clarify land classification upfront and coordinates legal verification through qualified advocates before you commit.',
+      'In Maharashtra, non-agriculturists generally cannot buy agricultural land directly without qualifying as an agriculturist, obtaining required permission, or falling under a specific legal exemption. Non-Agricultural (NA) sanctioned plots and ready homes are open to all buyers. Eligibility depends on each parcel’s classification and should always be confirmed independently by a qualified advocate before you commit.',
   },
   {
     id: 'documentation-checks',
@@ -357,7 +345,7 @@ export const landFaqs: LandFaqItem[] = [
     id: 'why-engineers',
     question: 'Why does MONTERRA REALTY involve civil engineers during property selection?',
     answer:
-      'Countryside plots around Karjat and Pali (Raigad) vary widely in slope, monsoon runoff, soil stability, and utility access. Consulting civil engineers on topography, drainage, approach roads, and indicative build costs upfront helps buyers assess feasibility before committing.',
+      'Countryside plots around Karjat and Pali (Raigad) vary widely in slope, monsoon runoff, ground conditions, and utility access. Consulting civil engineers on topography, drainage, approach roads, and indicative build costs upfront helps buyers assess feasibility before committing.',
   },
   {
     id: 'ready-vs-custom',

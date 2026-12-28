@@ -77,6 +77,9 @@ export default function PropertiesPage() {
     }
   }, [activeListing]);
 
+  const showFullFilters = propertiesData.length >= 10;
+  const hasActiveFilter = selectedCategory !== 'All' || selectedCorridor !== 'All';
+
   const filteredProperties = useMemo(() => {
     return propertiesData.filter((item) => {
       const catMatch = selectedCategory === 'All' || item.category === selectedCategory;
@@ -155,89 +158,116 @@ export default function PropertiesPage() {
             </p>
           </div>
 
-          {/* Interactive Filters — horizontally scrollable on narrow mobile so cards appear near the fold */}
-          <div className="mt-7 space-y-3.5">
-            <div
-              className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
-              role="group"
-              aria-label="Filter by property category"
-            >
-              <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
-                Category:
-              </span>
-              <button
-                type="button"
-                aria-pressed={selectedCategory === 'All'}
-                onClick={() => handleCategoryChange('All')}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
-                  selectedCategory === 'All'
-                    ? 'bg-forest text-ivory'
-                    : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
-                }`}
+          {/* Full filters appear automatically once 10+ live listings exist; active URL filters remain clearable */}
+          {showFullFilters ? (
+            <div className="mt-7 space-y-3.5">
+              <div
+                className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
+                role="group"
+                aria-label="Filter by property category"
               >
-                All Categories
-              </button>
-              {propertyCategories.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleCategoryChange(cat)}
-                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
-                      isSelected
-                        ? 'bg-forest text-ivory'
-                        : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
+                <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
+                  Category:
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={selectedCategory === 'All'}
+                  onClick={() => handleCategoryChange('All')}
+                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
+                    selectedCategory === 'All'
+                      ? 'bg-forest text-ivory'
+                      : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
+                  }`}
+                >
+                  All Categories
+                </button>
+                {propertyCategories.map((cat) => {
+                  const isSelected = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => handleCategoryChange(cat)}
+                      className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
+                        isSelected
+                          ? 'bg-forest text-ivory'
+                          : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
 
-            {/* Consistent Bordered Location Filter Chips */}
-            <div
-              className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
-              role="group"
-              aria-label="Filter by location corridor"
-            >
-              <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
-                Location:
-              </span>
-              <button
-                type="button"
-                aria-pressed={selectedCorridor === 'All'}
-                onClick={() => handleCorridorChange('All')}
-                className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
-                  selectedCorridor === 'All'
-                    ? 'border-forest/35 bg-sand text-forest'
-                    : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
-                }`}
+              {/* Consistent Bordered Location Filter Chips */}
+              <div
+                className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
+                role="group"
+                aria-label="Filter by location corridor"
               >
-                All Destinations
-              </button>
-              {corridorLocations.map((loc) => {
-                const isSelected = selectedCorridor === loc;
-                return (
-                  <button
-                    key={loc}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleCorridorChange(loc)}
-                    className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
-                      isSelected
-                        ? 'border-forest/35 bg-sand text-forest'
-                        : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
-                    }`}
-                  >
-                    {loc}
-                  </button>
-                );
-              })}
+                <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
+                  Location:
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={selectedCorridor === 'All'}
+                  onClick={() => handleCorridorChange('All')}
+                  className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
+                    selectedCorridor === 'All'
+                      ? 'border-forest/35 bg-sand text-forest'
+                      : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
+                  }`}
+                >
+                  All Destinations
+                </button>
+                {corridorLocations.map((loc) => {
+                  const isSelected = selectedCorridor === loc;
+                  return (
+                    <button
+                      key={loc}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => handleCorridorChange(loc)}
+                      className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
+                        isSelected
+                          ? 'border-forest/35 bg-sand text-forest'
+                          : 'border-sand bg-ivory-card text-charcoal-muted hover:border-sage hover:bg-sand-soft'
+                      }`}
+                    >
+                      {loc}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : (
+            hasActiveFilter && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="text-xs font-semibold tracking-[0.12em] uppercase text-sage-deep">
+                  Filtered by:
+                </span>
+                {selectedCategory !== 'All' && (
+                  <span className="rounded-full bg-forest px-3.5 py-1 text-xs font-semibold text-ivory">
+                    {selectedCategory}
+                  </span>
+                )}
+                {selectedCorridor !== 'All' && (
+                  <span className="rounded-md border border-forest/35 bg-sand px-3 py-1 text-xs font-medium text-forest">
+                    {selectedCorridor}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="text-xs font-semibold text-forest underline underline-offset-4 hover:text-sage-deep focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
+                >
+                  Show All Categories
+                </button>
+              </div>
+            )
+          )}
         </div>
       </section>
 
@@ -257,7 +287,7 @@ export default function PropertiesPage() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="rounded-full border border-forest px-5 py-2.5 text-xs font-semibold uppercase text-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+                  className="rounded-full border border-forest px-5 py-2.5 text-xs font-semibold uppercase text-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
                 >
                   Show All Properties
                 </button>
@@ -363,7 +393,7 @@ export default function PropertiesPage() {
                       <button
                         type="button"
                         onClick={() => openListingModal(property)}
-                        className="flex-1 rounded-full bg-forest px-4 py-2.5 text-center text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+                        className="flex-1 rounded-full bg-forest px-4 py-2.5 text-center text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80"
                       >
                         View Details &amp; Map
                       </button>

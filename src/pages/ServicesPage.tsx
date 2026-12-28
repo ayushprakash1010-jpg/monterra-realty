@@ -66,7 +66,7 @@ export default function ServicesPage() {
                 <a
                   key={service.id}
                   href={`#${service.id}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sand bg-ivory-card px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-forest hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sand bg-ivory-card px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-forest hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
                 >
                   <span className="font-serif text-sm font-semibold text-ochre-ink tabular-nums">
                     {service.number}

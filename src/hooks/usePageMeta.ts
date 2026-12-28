@@ -24,7 +24,10 @@ export function usePageMeta({ title, description, canonicalPath }: PageMetaOptio
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
 
-    const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath;
+    const normalizedPath =
+      canonicalPath === '/' || canonicalPath === '/404' || canonicalPath.endsWith('/')
+        ? canonicalPath
+        : `${canonicalPath}/`;
     const canonicalUrl = `${BASE_URL}${normalizedPath}`;
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {

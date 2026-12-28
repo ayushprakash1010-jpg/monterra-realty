@@ -68,7 +68,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-10">
           <Link
             to="/"
-            className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
+            className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
             aria-label="MONTERRA REALTY Home"
             onClick={() => setMobileOpen(false)}
           >
@@ -92,7 +92,7 @@ export default function Layout({ children }: LayoutProps) {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative rounded-sm py-1 text-sm font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                  `relative rounded-sm py-1 text-sm font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
                     isActive
                       ? 'text-forest after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:bg-forest'
                       : 'text-charcoal-muted hover:text-forest'
@@ -108,7 +108,7 @@ export default function Layout({ children }: LayoutProps) {
           <div className="hidden items-center gap-4 lg:flex">
             <Link
               to={headerCta.to}
-              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
+              className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
             >
               {headerCta.label}
               <ArrowUpRight className="h-3.5 w-3.5" />

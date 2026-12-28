@@ -10,28 +10,28 @@ const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
 
 const routes = [
   {
-    path: '/services',
+    path: '/services/',
     out: 'services/index.html',
     title: 'Our Services — Agricultural Land, Construction & Documentation | MONTERRA REALTY',
     description:
       'Explore MONTERRA REALTY services: agricultural land buying and selling, farmhouse plots, civil engineering and construction, second homes, and legal coordination around Karjat and Pali (Raigad).',
   },
   {
-    path: '/properties',
+    path: '/properties/',
     out: 'properties/index.html',
     title: 'Our Properties — Agricultural Land, Farmhouses & Villas | MONTERRA REALTY',
     description:
       'Explore curated agricultural land, farmhouse plots, ready farmhouses, and weekend villas across Karjat, Pali (Raigad), and nearby Maharashtra destinations.',
   },
   {
-    path: '/contact',
+    path: '/contact/',
     out: 'contact/index.html',
     title: 'Contact Us — Schedule a Site Visit or Consultation | MONTERRA REALTY',
     description:
       'Connect with MONTERRA REALTY in Mumbai to explore agricultural land, farmhouse plots, construction, and weekend villas in Karjat and Pali (Raigad).',
   },
   {
-    path: '/privacy',
+    path: '/privacy/',
     out: 'privacy/index.html',
     title: 'Privacy Policy & Terms of Use | MONTERRA REALTY',
     description:

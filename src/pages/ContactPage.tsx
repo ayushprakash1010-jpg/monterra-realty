@@ -766,7 +766,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 disabled:opacity-70 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-card disabled:opacity-70 sm:w-auto"
                       >
                         {isSubmitting ? 'Submitting...' : 'Submit Your Enquiry'}
                         <Send className="h-3.5 w-3.5" />

@@ -1,3 +1,5 @@
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -6,11 +8,15 @@
   RewriteCond %{HTTP_HOST} ^www\.monterrareality\.com$ [NC]
   RewriteRule ^(.*)$ https://monterrareality.com/$1 [R=301,L]
 
-  # SPA fallback (prerendered route directories are served directly)
+  # Allow existing files and directories (including prerendered route directories)
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^404\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule . - [L]
+
+  # Return real HTTP 404 for unknown paths (serves prerendered 404.html with React UI)
+  RewriteRule . - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
