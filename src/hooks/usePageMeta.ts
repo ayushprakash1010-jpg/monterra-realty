@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { siteConfig } from '../data/siteConfig';
 
 interface PageMetaOptions {
   title: string;
@@ -6,7 +7,7 @@ interface PageMetaOptions {
   canonicalPath: string;
 }
 
-const BASE_URL = 'https://monterra-realty.netlify.app';
+const BASE_URL = siteConfig.siteUrl;
 
 export function usePageMeta({ title, description, canonicalPath }: PageMetaOptions) {
   useEffect(() => {

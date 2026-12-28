@@ -4,6 +4,7 @@
  */
 export const siteConfig = {
   brandName: 'MONTERRA REALTY',
+  siteUrl: 'https://monterrareality.com',
   tagline: 'Your Second Home. Your Own Piece of Nature.',
   shortTagline: 'Your space beyond the city.',
   headquarters: 'Mumbai, Maharashtra, India',

@@ -125,6 +125,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     initial.corridor,
   );
   const [form, setForm] = useState<FormState>(initial.form);
+  const [honey, setHoney] = useState('');
 
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -155,23 +156,34 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     setIsSubmitting(true);
     let recorded = false;
     try {
-      const payload = new URLSearchParams({
-        'form-name': 'monterra-enquiry',
-        'bot-field': '',
-        fullName: form.fullName,
-        mobileNumber: form.mobileNumber,
-        email: form.email,
-        preferredLocation: form.preferredLocation,
-        interestedIn: form.interestedIn,
-        budget: form.budget,
-        message: form.message,
-      });
-      const res = await fetch('/__forms.html', {
+      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload.toString(),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          'Full Name': form.fullName.trim(),
+          'Mobile Number': form.mobileNumber.trim(),
+          'Email Address': form.email.trim(),
+          'Preferred Location': form.preferredLocation,
+          'Interested In': form.interestedIn,
+          'Approximate Budget': form.budget,
+          Message: form.message.trim() || 'N/A',
+          _subject: `New Enquiry — ${form.interestedIn} (${form.fullName.trim()})`,
+          _replyto: form.email.trim(),
+          _template: 'table',
+          _honey: honey,
+        }),
       });
-      recorded = res.ok;
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+      recorded = res.ok && (data?.success === true || data?.success === 'true');
+      if (!recorded && data?.message) {
+        console.warn('Form submission not delivered:', data.message);
+      }
     } catch {
       recorded = false;
     } finally {
@@ -338,7 +350,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
                         {formRecordedOnServer
-                          ? 'Your enquiry has been logged with our advisory desk. You can also connect right away via WhatsApp or email below.'
+                          ? 'Your enquiry has been sent to our advisory desk. You can also connect right away via WhatsApp or email below.'
                           : 'Your consultation brief has been captured and formatted. Use any quick channel below to send it directly to our Mumbai advisory desk or retain a copy for your records.'}
                       </p>
                     </div>
@@ -431,14 +443,21 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                   </div>
                 ) : (
                   <form
-                    name="monterra-enquiry"
                     method="POST"
                     onSubmit={handleSubmit}
                     noValidate
                     className="space-y-6"
                   >
-                    <input type="hidden" name="form-name" value="monterra-enquiry" />
-                    <input type="hidden" name="bot-field" value="" />
+                    <input
+                      type="text"
+                      name="_honey"
+                      value={honey}
+                      onChange={(e) => setHoney(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <input type="hidden" name="interestedIn" value={form.interestedIn} />
                     <div>
                       <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sage-deep">

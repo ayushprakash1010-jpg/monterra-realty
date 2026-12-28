@@ -6,8 +6,8 @@ Static web platform for **MONTERRA REALTY**, a Mumbai-based real estate and prop
 
 - **React 19 + TypeScript + Vite 8**
 - **Tailwind CSS v4** (`Cormorant Garamond` display serif + `Plus Jakarta Sans` UI/body)
-- **React Router DOM** (`/`, `/services`, `/properties`, `/contact`)
-- **Netlify Forms + SPA Routing** (`netlify.toml`, `public/__forms.html`, `public/_redirects`, `public/.htaccess`)
+- **React Router DOM** (`/`, `/services`, `/properties`, `/contact`, `/privacy`)
+- **Hostinger Static Hosting + FormSubmit Email Delivery** (`public/.htaccess`, `public/robots.txt`, `public/sitemap.xml`)
 
 ## Key Configuration Files
 

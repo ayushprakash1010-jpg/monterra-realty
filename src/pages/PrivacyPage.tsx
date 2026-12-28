@@ -54,8 +54,8 @@ export default function PrivacyPage() {
               By submitting an enquiry, you consent to {siteConfig.brandName} contacting you by
               phone, WhatsApp, or email regarding your specific property or development brief. We
               treat client enquiries confidentially and do not sell, rent, or trade your personal
-              contact details to unrelated third parties. Enquiry form submissions hosted via
-              Netlify Forms are processed only to deliver your brief to our advisory desk.
+              contact details to unrelated third parties. Enquiry form submissions are processed
+              only to deliver your brief to our advisory desk.
             </p>
           </article>
 
