@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
+  AlertCircle,
   Building2,
   Check,
   ChevronDown,
@@ -8,6 +9,7 @@ import {
   Copy,
   Mail,
   MapPin,
+  MessageCircle,
   MessageSquare,
   Phone,
   Send,
@@ -60,8 +62,8 @@ function getInitialContactState(searchParams: URLSearchParams): {
     fullName: '',
     mobileNumber: '',
     email: '',
-    preferredLocation: 'Karjat',
-    interestedIn: 'Second Home',
+    preferredLocation: '',
+    interestedIn: '',
     budget: 'Discuss During Consultation',
     message: '',
   };
@@ -132,25 +134,36 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
   const [formRecordedOnServer, setFormRecordedOnServer] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState<FormState | null>(null);
   const [copied, setCopied] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
-  const validate = (data: FormState): boolean => {
+  // Move focus & scroll smoothly into view when submission result appears (critical on mobile)
+  useEffect(() => {
+    if (!submittedSummary || !resultRef.current) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultRef.current.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    resultRef.current.focus({ preventScroll: true });
+  }, [submittedSummary]);
+
+  const validate = (data: FormState): Partial<Record<keyof FormState, string>> => {
     const newErrors: Partial<Record<keyof FormState, string>> = {};
     if (!data.fullName.trim()) {
       newErrors.fullName = 'Please enter your full name.';
     }
-    const cleanPhone = data.mobileNumber.replace(/\D/g, '');
-    if (cleanPhone.length < 10) {
-      newErrors.mobileNumber = 'Please enter a valid 10-digit mobile number.';
+    const rawPhone = data.mobileNumber.trim();
+    const digits = rawPhone.replace(/\D/g, '');
+    if (!rawPhone || /[a-zA-Z]/.test(rawPhone) || digits.length < 10 || digits.length > 13) {
+      newErrors.mobileNumber = 'Please enter a valid 10-digit mobile number (numbers only, optional +91).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       newErrors.email = 'Please enter a valid email address.';
     }
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const fd = new FormData(e.currentTarget);
     const snapshot: FormState = {
       fullName: String(fd.get('fullName') ?? form.fullName),
@@ -163,11 +176,25 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     };
     const honeyValue = String(fd.get('_honey') ?? honey);
 
-    if (!validate(snapshot) || isSubmitting) return;
+    const validationErrors = validate(snapshot);
+    const firstErrorField = (['fullName', 'mobileNumber', 'email'] as const).find(
+      (key) => validationErrors[key],
+    );
+    if (firstErrorField) {
+      const el = document.getElementById(firstErrorField);
+      if (el) {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      }
+      return;
+    }
 
     setForm(snapshot);
     setIsSubmitting(true);
     let recorded = false;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
         method: 'POST',
@@ -175,15 +202,16 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           'Full Name': snapshot.fullName.trim(),
           'Mobile Number': snapshot.mobileNumber.trim(),
           'Email Address': snapshot.email.trim(),
-          'Preferred Location': snapshot.preferredLocation,
-          'Interested In': snapshot.interestedIn,
+          'Preferred Location': snapshot.preferredLocation || 'Not specified',
+          'Interested In': snapshot.interestedIn || 'Not specified',
           'Approximate Budget': snapshot.budget,
           Message: snapshot.message.trim() || 'N/A',
-          _subject: `New Enquiry — ${snapshot.interestedIn} (${snapshot.fullName.trim()})`,
+          _subject: `New Enquiry — ${snapshot.interestedIn || 'General'} (${snapshot.fullName.trim()})`,
           _replyto: snapshot.email.trim(),
           _template: 'table',
           _honey: honeyValue,
@@ -200,6 +228,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
     } catch {
       recorded = false;
     } finally {
+      window.clearTimeout(timeoutId);
       setFormRecordedOnServer(recorded);
       setSubmittedSummary(snapshot);
       setIsSubmitting(false);
@@ -212,8 +241,8 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
       `Full Name: ${data.fullName}`,
       `Mobile Number: ${data.mobileNumber}`,
       `Email Address: ${data.email}`,
-      `Preferred Location: ${data.preferredLocation}`,
-      `Interested In: ${data.interestedIn}`,
+      `Preferred Location: ${data.preferredLocation || 'Not specified'}`,
+      `Interested In: ${data.interestedIn || 'Not specified'}`,
       `Approximate Budget: ${data.budget}`,
       `Message: ${data.message || 'N/A'}`,
     ].join('\n');
@@ -234,13 +263,21 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
   };
 
   const getMailtoUrl = (data: FormState) => {
-    const subject = encodeURIComponent(`Property Enquiry from ${data.fullName} — ${data.interestedIn}`);
+    const subject = encodeURIComponent(
+      `Property Enquiry from ${data.fullName} — ${data.interestedIn || 'General'}`,
+    );
     const body = encodeURIComponent(formatSummaryText(data));
     return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   };
 
+  const directWhatsAppUrl = siteConfig.whatsappDigits
+    ? `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(
+        'Hello MONTERRA REALTY team, I would like to discuss agricultural land, farmhouse plots, or second homes in Karjat & Pali (Raigad).',
+      )}`
+    : undefined;
+
   const inputBaseClass =
-    'mt-2 w-full rounded-lg border border-sand bg-ivory px-4 py-3 text-base sm:text-sm text-charcoal placeholder:text-charcoal-muted/55 focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30';
+    'mt-2 w-full rounded-lg border border-border-strong bg-ivory px-4 py-3 text-base sm:text-sm text-charcoal placeholder:text-charcoal-muted/70 focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70';
 
   return (
     <div>
@@ -331,6 +368,20 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                       </p>
                     </div>
                   </div>
+
+                  {directWhatsAppUrl && (
+                    <div className="pt-2">
+                      <a
+                        href={directWhatsAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-card"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Chat on WhatsApp
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -350,21 +401,45 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                 className="scroll-mt-24 rounded-2xl border border-sand bg-ivory-card p-6 sm:p-10"
               >
                 {submittedSummary ? (
-                  <div className="animate-fade-in space-y-6">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest text-ivory">
-                      <Check className="h-6 w-6" />
+                  <div
+                    ref={resultRef}
+                    tabIndex={-1}
+                    role="status"
+                    aria-live="polite"
+                    className="animate-fade-in scroll-mt-24 space-y-6 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
+                  >
+                    <div
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${
+                        formRecordedOnServer
+                          ? 'bg-forest text-ivory'
+                          : 'bg-sand-soft text-ochre-ink ring-1 ring-ochre-ink/40'
+                      }`}
+                    >
+                      {formRecordedOnServer ? (
+                        <Check className="h-6 w-6" />
+                      ) : (
+                        <AlertCircle className="h-6 w-6" />
+                      )}
                     </div>
                     <div>
-                      <span className="text-xs font-semibold tracking-[0.18em] uppercase text-sage-deep">
-                        {formRecordedOnServer ? 'Enquiry Received' : 'Enquiry Prepared'}
+                      <span
+                        className={`text-xs font-semibold tracking-[0.18em] uppercase ${
+                          formRecordedOnServer ? 'text-sage-deep' : 'text-ochre-ink'
+                        }`}
+                      >
+                        {formRecordedOnServer
+                          ? 'Enquiry Received'
+                          : 'Not Sent Yet — Choose a Channel'}
                       </span>
                       <h2 className="mt-2 text-3xl font-medium text-forest">
-                        Thank You, {submittedSummary.fullName}.
+                        {formRecordedOnServer
+                          ? `Thank You, ${submittedSummary.fullName}.`
+                          : `Almost Done, ${submittedSummary.fullName}.`}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
                         {formRecordedOnServer
                           ? 'Your enquiry has been sent to our advisory desk. You can also connect right away via WhatsApp or email below.'
-                          : 'Your consultation brief has been captured and formatted. Use any quick channel below to send it directly to our Mumbai advisory desk or retain a copy for your records.'}
+                          : "Email delivery isn't confirmed yet—please tap WhatsApp or Email App below so your enquiry reaches our team directly (nothing has been lost)."}
                       </p>
                     </div>
 
@@ -389,7 +464,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                             Preferred Location
                           </dt>
                           <dd className="font-medium text-forest">
-                            {submittedSummary.preferredLocation}
+                            {submittedSummary.preferredLocation || 'Not specified'}
                           </dd>
                         </div>
                         <div>
@@ -397,7 +472,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                             Interested In
                           </dt>
                           <dd className="font-medium text-forest">
-                            {submittedSummary.interestedIn}
+                            {submittedSummary.interestedIn || 'Not specified'}
                           </dd>
                         </div>
                         <div className="sm:col-span-2">
@@ -508,7 +583,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           className={inputBaseClass}
                         />
                         {errors.fullName && (
-                          <p id="fullName-error" className="mt-1 text-xs text-red-700">
+                          <p id="fullName-error" role="alert" className="mt-1 text-xs font-medium text-red-700">
                             {errors.fullName}
                           </p>
                         )}
@@ -536,7 +611,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           className={inputBaseClass}
                         />
                         {errors.mobileNumber && (
-                          <p id="mobileNumber-error" className="mt-1 text-xs text-red-700">
+                          <p id="mobileNumber-error" role="alert" className="mt-1 text-xs font-medium text-red-700">
                             {errors.mobileNumber}
                           </p>
                         )}
@@ -564,7 +639,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           className={inputBaseClass}
                         />
                         {errors.email && (
-                          <p id="email-error" className="mt-1 text-xs text-red-700">
+                          <p id="email-error" role="alert" className="mt-1 text-xs font-medium text-red-700">
                             {errors.email}
                           </p>
                         )}
@@ -594,8 +669,9 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                                 setSelectedMapCorridor(val);
                               }
                             }}
-                            className="w-full appearance-none rounded-lg border border-sand bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+                            className="w-full appearance-none rounded-lg border border-border-strong bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 sm:text-sm"
                           >
+                            <option value="">Select a location (optional)</option>
                             {locationOptions.map((loc) => (
                               <option key={loc} value={loc}>
                                 {loc}
@@ -623,7 +699,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                             name="budget"
                             value={form.budget}
                             onChange={(e) => setForm((prev) => ({ ...prev, budget: e.target.value }))}
-                            className="w-full appearance-none rounded-lg border border-sand bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
+                            className="w-full appearance-none rounded-lg border border-border-strong bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 sm:text-sm"
                           >
                             {budgetOptions.map((b) => (
                               <option key={b} value={b}>
@@ -652,10 +728,10 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                                 type="button"
                                 aria-pressed={active}
                                 onClick={() => setForm((prev) => ({ ...prev, interestedIn: option }))}
-                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                                className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
                                   active
                                     ? 'border-forest bg-forest text-ivory'
-                                    : 'border-sand bg-ivory text-charcoal hover:border-sage'
+                                    : 'border-border-strong bg-ivory text-charcoal hover:border-forest'
                                 }`}
                               >
                                 <span>{option}</span>

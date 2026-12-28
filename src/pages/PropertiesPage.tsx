@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -38,6 +38,7 @@ export default function PropertiesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const paramCategory = searchParams.get('category');
   const paramCorridor = searchParams.get('corridor');
+  const paramListing = searchParams.get('listing');
 
   const selectedCategory: 'All' | PropertyCategory =
     paramCategory && propertyCategories.includes(paramCategory as PropertyCategory)
@@ -49,22 +50,31 @@ export default function PropertiesPage() {
       ? (paramCorridor as CorridorLocation)
       : 'All';
 
-  const [activeListing, setActiveListing] = useState<PropertyListing | null>(null);
-  const [galleryIndex, setGalleryIndex] = useState(0);
+  const activeListing: PropertyListing | null = useMemo(() => {
+    if (!paramListing) return null;
+    return propertiesData.find((p) => p.id === paramListing) ?? null;
+  }, [paramListing]);
 
-  // Close modal with Escape key and lock background scroll while open
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Sync native <dialog> with URL ?listing=... so focus trapping, Escape, and Back button all work
   useEffect(() => {
-    if (!activeListing) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveListing(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (activeListing) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    } else if (dialog.open) {
+      dialog.close();
+    }
   }, [activeListing]);
 
   const filteredProperties = useMemo(() => {
@@ -100,8 +110,17 @@ export default function PropertiesPage() {
   };
 
   const openListingModal = (listing: PropertyListing) => {
-    setActiveListing(listing);
     setGalleryIndex(0);
+    const next = new URLSearchParams(searchParams);
+    next.set('listing', listing.id);
+    setSearchParams(next);
+  };
+
+  const closeListingModal = () => {
+    if (!searchParams.has('listing')) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete('listing');
+    setSearchParams(next, { replace: true });
   };
 
   return (
@@ -140,18 +159,17 @@ export default function PropertiesPage() {
           <div className="mt-7 space-y-3.5">
             <div
               className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pr-4 pb-1 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:pb-0"
-              role="tablist"
-              aria-label="Property Categories"
+              role="group"
+              aria-label="Filter by property category"
             >
               <span className="mr-1 shrink-0 text-xs font-semibold tracking-[0.14em] uppercase text-sage-deep">
                 Category:
               </span>
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === 'All'}
+                aria-pressed={selectedCategory === 'All'}
                 onClick={() => handleCategoryChange('All')}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
                   selectedCategory === 'All'
                     ? 'bg-forest text-ivory'
                     : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
@@ -165,10 +183,9 @@ export default function PropertiesPage() {
                   <button
                     key={cat}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
+                    aria-pressed={isSelected}
                     onClick={() => handleCategoryChange(cat)}
-                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
+                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 ${
                       isSelected
                         ? 'bg-forest text-ivory'
                         : 'border border-sand bg-ivory-card text-charcoal-muted hover:border-forest hover:text-forest'
@@ -245,10 +262,10 @@ export default function PropertiesPage() {
                   Show All Properties
                 </button>
                 <Link
-                  to="/contact"
+                  to="/contact#enquiry-form"
                   className="rounded-full bg-forest px-5 py-2.5 text-xs font-semibold uppercase text-ivory hover:bg-forest-mid"
                 >
-                  Request Custom Sourcing
+                  Talk to Our Team
                 </Link>
               </div>
             </div>
@@ -288,17 +305,19 @@ export default function PropertiesPage() {
                     {property.isIllustrative && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-sand/70 bg-sand-soft/95 px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-ochre-ink backdrop-blur-sm"
+                        className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-sand/80 bg-sand-soft/95 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ochre-ink backdrop-blur-sm"
                       >
-                        Sample Format
+                        Illustrative Visual
                       </span>
                     )}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
-                    >
-                      {property.images.length} Photos
-                    </span>
+                    {!property.isIllustrative && property.images.length > 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-charcoal/85 px-2.5 py-1 text-[11px] font-medium text-ivory backdrop-blur-sm"
+                      >
+                        {property.images.length} Photos
+                      </span>
+                    )}
                   </div>
 
                   {/* Card Body */}
@@ -349,8 +368,8 @@ export default function PropertiesPage() {
                         View Details &amp; Map
                       </button>
                       <Link
-                        to={`/contact?property=${encodeURIComponent(property.name)}&location=${encodeURIComponent(property.corridor)}&interest=${encodeURIComponent(property.propertyType)}`}
-                        className="inline-flex items-center justify-center rounded-full border border-sand p-2.5 text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+                        to={`/contact?property=${encodeURIComponent(property.name)}&location=${encodeURIComponent(property.corridor)}&interest=${encodeURIComponent(property.propertyType)}#enquiry-form`}
+                        className="inline-flex items-center justify-center rounded-full border border-border-strong p-2.5 text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
                         title="Enquire About This Property"
                         aria-label={`Enquire about ${property.name}`}
                       >
@@ -377,15 +396,15 @@ export default function PropertiesPage() {
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">
                   Because agricultural parcels and bespoke farmhouses require tailored eligibility
-                  and title checks, much of our active inventory is shared privately after
+                  and title checks, verified property options are shared privately after
                   understanding your requirements.
                 </p>
               </div>
               <Link
-                to="/contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid"
+                to="/contact#enquiry-form"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
               >
-                Request Private Shortlist
+                Talk to Our Team
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -393,19 +412,23 @@ export default function PropertiesPage() {
         </div>
       </section>
 
-      {/* Property Detail Modal (Scroll isolated cleanly inside rounded container) */}
-      {activeListing && (
-        <div
-          className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-charcoal/75 p-3 backdrop-blur-sm sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-property-title"
-          onClick={() => setActiveListing(null)}
-        >
-          <div
-            className="animate-modal-rise flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-sand bg-ivory shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {/* Native <dialog> Property Detail Modal (built-in focus trap, Escape & Back button) */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={activeListing ? 'modal-property-title' : undefined}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeListingModal();
+        }}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) {
+            closeListingModal();
+          }
+        }}
+        className="m-auto max-h-[92vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-hidden rounded-2xl border border-sand bg-ivory p-0 text-charcoal shadow-2xl open:flex open:flex-col sm:w-[calc(100%-3rem)]"
+      >
+        {activeListing && (
+          <>
             {/* Modal Header */}
             <div className="flex shrink-0 items-start justify-between gap-4 border-b border-sand bg-ivory px-5 py-4 sm:items-center sm:px-7">
               <div className="min-w-0">
@@ -421,8 +444,8 @@ export default function PropertiesPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveListing(null)}
-                className="shrink-0 rounded-full border border-sand p-2 text-charcoal transition-colors hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+                onClick={closeListingModal}
+                className="shrink-0 rounded-full border border-border-strong p-2 text-charcoal transition-colors hover:bg-sand-soft hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70"
                 aria-label="Close property details"
               >
                 <X className="h-5 w-5" />
@@ -475,31 +498,33 @@ export default function PropertiesPage() {
                 </div>
               </div>
 
-              {/* Thumbnail Selector */}
-              <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
-                {activeListing.images.map((img, idx) => (
-                  <button
-                    key={img.src + idx}
-                    type="button"
-                    onClick={() => setGalleryIndex(idx)}
-                    aria-label={`View photo ${idx + 1}: ${img.caption}`}
-                    className={`shrink-0 overflow-hidden rounded-lg border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
-                      idx === galleryIndex
-                        ? 'border-forest opacity-100'
-                        : 'border-transparent opacity-65 hover:opacity-95'
-                    }`}
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.caption}
-                      width={96}
-                      height={56}
-                      loading="lazy"
-                      className="h-14 w-24 object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
+              {/* Thumbnail Selector (only shown when multiple photos exist) */}
+              {activeListing.images.length > 1 && (
+                <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
+                  {activeListing.images.map((img, idx) => (
+                    <button
+                      key={img.src + idx}
+                      type="button"
+                      onClick={() => setGalleryIndex(idx)}
+                      aria-label={`View photo ${idx + 1}: ${img.caption}`}
+                      className={`shrink-0 overflow-hidden rounded-lg border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
+                        idx === galleryIndex
+                          ? 'border-forest opacity-100'
+                          : 'border-transparent opacity-65 hover:opacity-95'
+                      }`}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.caption}
+                        width={96}
+                        height={56}
+                        loading="lazy"
+                        className="h-14 w-24 object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {/* Details & Corridor Schematic Grid */}
               <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -625,8 +650,7 @@ export default function PropertiesPage() {
                       {activeListing.connectivityNote}
                     </p>
                     <Link
-                      to={`/contact?property=${encodeURIComponent(activeListing.name)}&location=${encodeURIComponent(activeListing.corridor)}&interest=${encodeURIComponent(activeListing.propertyType)}`}
-                      onClick={() => setActiveListing(null)}
+                      to={`/contact?property=${encodeURIComponent(activeListing.name)}&location=${encodeURIComponent(activeListing.corridor)}&interest=${encodeURIComponent(activeListing.propertyType)}#enquiry-form`}
                       className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-4 py-3 text-center text-xs font-semibold tracking-wider uppercase text-forest whitespace-nowrap transition-colors hover:bg-sand-soft"
                     >
                       Enquire About This Property
@@ -636,9 +660,9 @@ export default function PropertiesPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
     </div>
   );
 }

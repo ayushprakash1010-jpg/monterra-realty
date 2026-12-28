@@ -54,8 +54,17 @@ export default function PrivacyPage() {
               By submitting an enquiry, you consent to {siteConfig.brandName} contacting you by
               phone, WhatsApp, or email regarding your specific property or development brief. We
               treat client enquiries confidentially and do not sell, rent, or trade your personal
-              contact details to unrelated third parties. Enquiry form submissions are processed
-              only to deliver your brief to our advisory desk.
+              contact details to unrelated third parties. Online enquiry form submissions are
+              transmitted via third-party processor{' '}
+              <a
+                href="https://formsubmit.co/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-forest underline underline-offset-4 hover:text-sage-deep"
+              >
+                FormSubmit
+              </a>{' '}
+              solely to deliver your brief to our advisory desk email ({siteConfig.email}).
             </p>
           </article>
 

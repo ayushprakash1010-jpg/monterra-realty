@@ -25,7 +25,7 @@ export default function Layout({ children }: LayoutProps) {
     : { label: 'Talk to Our Team', to: '/contact#enquiry-form' };
   const mobileCta = isContactPage
     ? { label: 'Explore Properties', to: '/properties' }
-    : { label: 'Schedule a Consultation', to: '/contact#enquiry-form' };
+    : { label: 'Talk to Our Team', to: '/contact#enquiry-form' };
 
   useEffect(() => {
     const onScroll = () => setScrolledPastFold(window.scrollY > 220);
@@ -85,7 +85,7 @@ export default function Layout({ children }: LayoutProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary Navigation">
             {navLinks.map((item) => (
               <NavLink
                 key={item.to}
@@ -105,7 +105,7 @@ export default function Layout({ children }: LayoutProps) {
           </nav>
 
           {/* Header Action */}
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <Link
               to={headerCta.to}
               className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-soft"
@@ -115,10 +115,10 @@ export default function Layout({ children }: LayoutProps) {
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-ivory/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-sand p-2 text-forest transition-colors hover:bg-ivory/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/70 lg:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
@@ -132,11 +132,11 @@ export default function Layout({ children }: LayoutProps) {
       {mobileOpen && (
         <>
           <div
-            className="fixed inset-0 top-[66px] z-40 bg-charcoal/35 backdrop-blur-[2px] md:hidden"
+            className="fixed inset-0 top-[66px] z-40 bg-charcoal/35 backdrop-blur-[2px] lg:hidden"
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="animate-fade-in fixed inset-x-0 top-[66px] z-50 border-b border-sand bg-sand-soft px-5 pb-6 pt-4 shadow-xl md:hidden">
+          <div className="animate-fade-in fixed inset-x-0 top-[66px] z-50 border-b border-sand bg-sand-soft px-5 pb-6 pt-4 shadow-xl lg:hidden">
             <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
               {navLinks.map((item) => (
                 <NavLink
@@ -184,7 +184,7 @@ export default function Layout({ children }: LayoutProps) {
           target={siteConfig.whatsappDigits ? '_blank' : undefined}
           rel={siteConfig.whatsappDigits ? 'noopener noreferrer' : undefined}
           aria-label="WhatsApp Advisory — Chat with MONTERRA REALTY"
-          className="animate-fade-in fixed bottom-5 left-5 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest px-4 py-2.5 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
+          className="animate-fade-in fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest p-3 text-xs font-semibold tracking-wider text-ivory shadow-[0_12px_30px_-8px_rgba(20,56,34,0.45)] transition-all hover:-translate-y-0.5 hover:bg-forest-mid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 sm:right-5 sm:bottom-5 sm:px-4 sm:py-2.5"
         >
           <MessageCircle className="h-4 w-4 text-sand-soft" />
           <span className="hidden sm:inline">WhatsApp Advisory</span>
@@ -217,8 +217,8 @@ export default function Layout({ children }: LayoutProps) {
                 {siteConfig.tagline}
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-ivory/80">
-                A Mumbai-based real estate company specialising in agricultural land, farmhouse
-                development and second homes around Karjat, Pali and nearby destinations.
+                A Mumbai-based real estate advisory specialising in agricultural land, farmhouse
+                development and second homes around Karjat, Pali (Raigad) and nearby destinations.
               </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ivory/15 pt-5 text-xs text-ivory/75">
                 <span>HQ: {siteConfig.headquarters}</span>

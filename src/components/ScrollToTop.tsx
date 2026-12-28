@@ -8,7 +8,8 @@ export default function ScrollToTop() {
     if (hash) {
       const target = document.getElementById(hash.replace('#', ''));
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         return;
       }
     }

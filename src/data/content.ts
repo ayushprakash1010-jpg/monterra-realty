@@ -14,7 +14,6 @@ export interface FocusLocation {
   id: string;
   name: string;
   subtitle: string;
-  distanceHint: string;
   description: string;
   highlights: string[];
   image: string;
@@ -136,34 +135,31 @@ export const focusLocations: FocusLocation[] = [
     id: 'karjat',
     name: 'Karjat',
     subtitle: 'Sahyadri Foothills & Green Valleys',
-    distanceHint: 'Accessible from Mumbai & Navi Mumbai',
     description:
       'Known for lush hills, scenic reservoirs, and year-round countryside charm, Karjat remains a sought-after corridor for agricultural parcels, farmhouse plots, and weekend homes.',
     highlights: ['Agricultural Land & Farm Plots', 'Ready Weekend Villas', 'Misty Mountain Views'],
     image: '/images/corridor-karjat.webp',
-    imageAlt: 'Panoramic morning view of green Sahyadri hills and emerald water near Karjat',
+    imageAlt: 'Illustrative morning landscape representing Sahyadri hills and valley lakes near Karjat',
   },
   {
     id: 'pali',
     name: 'Pali, Raigad',
     subtitle: 'Raigad Countryside & Orchard Belt',
-    distanceHint: 'Connected via Mumbai–Pune & Konkan corridors',
     description:
       'Surrounded by unspoiled natural terrain and tranquil village settings, Pali (Raigad) offers spacious opportunities for land ownership, fertile plantations, and bespoke farmhouse living.',
     highlights: ['Expansive Acreage Opportunities', 'Orchard & Plantation Estates', 'Low-Density Calm'],
     image: '/images/corridor-pali.webp',
-    imageAlt: 'Expansive agricultural land bordered by dry stone walls and mango orchards in Pali, Raigad',
+    imageAlt: 'Illustrative countryside farmland bordered by dry stone walls representing Pali, Raigad',
   },
   {
     id: 'nearby',
     name: 'Nearby Destinations',
     subtitle: 'Curated Peripheral Corridors',
-    distanceHint: 'Evaluated per project suitability',
     description:
       'Beyond Karjat and Pali (Raigad), we evaluate select land and residential opportunities in neighbouring micro-markets based on road access, infrastructure, and buyer brief.',
     highlights: ['Approach Road Assessment', 'Clear Ownership Checks', 'Permitted Land-Use Alignment'],
     image: '/images/property-farm-plot.webp',
-    imageAlt: 'Manicured multi-acre estate plot with paved approach road and lush hills in Raigad district',
+    imageAlt: 'Illustrative estate plot with paved approach road and lush hills representing Raigad district',
   },
 ];
 

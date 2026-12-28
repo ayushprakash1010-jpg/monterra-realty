@@ -42,13 +42,16 @@ export default function ServicesPage() {
               <div className="overflow-hidden rounded-2xl border border-sand bg-sand-soft">
                 <img
                   src="/images/services-hero.webp"
-                  alt="Contemporary teak and basalt estate pavilion overlooking misty Sahyadri hills"
+                  alt="Illustrative teak and basalt estate pavilion overlooking misty hills"
                   width={1376}
                   height={768}
                   fetchPriority="high"
                   decoding="async"
                   className="aspect-[16/10] w-full object-cover"
                 />
+                <p className="border-t border-sand bg-ivory-card/95 px-4 py-2 text-right text-[11px] text-charcoal-muted">
+                  Illustrative visual
+                </p>
               </div>
             </div>
           </div>
@@ -149,10 +152,10 @@ export default function ServicesPage() {
 
                       <div className="mt-6">
                         <Link
-                          to={`/contact?service=${encodeURIComponent(service.title)}`}
+                          to={`/contact?service=${encodeURIComponent(service.title)}#enquiry-form`}
                           className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:text-sage-deep"
                         >
-                          Discuss This Service
+                          Talk to Our Team
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
                       </div>
@@ -191,10 +194,10 @@ export default function ServicesPage() {
             </div>
 
             <Link
-              to="/contact"
+              to="/contact#enquiry-form"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ivory px-7 py-4 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:bg-sand-soft"
             >
-              Enquire About Our Services
+              Talk to Our Team
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

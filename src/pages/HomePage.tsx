@@ -41,8 +41,9 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.95rem] xl:text-[3.1rem]">
-                Your Second Home. Your Own Piece of Nature.
+              <h1 className="mt-4 text-4xl leading-[1.06] font-normal text-forest sm:text-5xl lg:text-[2.5rem] xl:text-[2.7rem]">
+                Your Second Home.
+                <br className="hidden sm:inline" /> Your Own Piece of Nature.
               </h1>
 
               <p className="mt-4 text-[15px] leading-relaxed text-charcoal sm:text-[17px]">
@@ -60,8 +61,8 @@ export default function HomePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-forest/40 bg-transparent px-6 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                  to="/contact#enquiry-form"
+                  className="inline-flex items-center gap-2 rounded-full border border-forest/55 bg-transparent px-6 py-3 text-xs font-semibold tracking-wider uppercase text-forest transition-colors hover:border-forest hover:bg-sand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                 >
                   Talk to Our Team
                 </Link>
@@ -77,7 +78,7 @@ export default function HomePage() {
               <div className="group relative overflow-hidden rounded-2xl border border-sand bg-sand-soft shadow-[0_24px_60px_-18px_rgba(20,56,34,0.18)]">
                 <img
                   src="/images/hero-estate.webp"
-                  alt="Contemporary stone and teak farmhouse veranda overlooking misty Sahyadri hills in Karjat"
+                  alt="Illustrative contemporary stone and teak farmhouse veranda overlooking misty Sahyadri hills"
                   width={1376}
                   height={768}
                   fetchPriority="high"
@@ -88,7 +89,7 @@ export default function HomePage() {
                   <span className="font-medium text-forest">
                     Western Ghats &amp; Sahyadri Foothill Living
                   </span>
-                  <span>Property Discovery • Engineering • Verification</span>
+                  <span>Illustrative visual · Discovery • Engineering • Verification</span>
                 </div>
               </div>
             </div>
@@ -173,7 +174,7 @@ export default function HomePage() {
                   <div>
                     <p className="font-serif text-2xl font-medium text-forest">Regional Focus</p>
                     <p className="mt-1 text-[13px] leading-relaxed text-charcoal-muted">
-                      Ground familiarity across Karjat, Pali (Raigad) &amp; coastal transition belts.
+                      Ground familiarity across Karjat, Pali (Raigad) &amp; neighbouring destinations.
                     </p>
                   </div>
                   <div>
@@ -420,7 +421,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-5">
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {processSteps.map((step, index) => (
                 <div
                   key={step.step}
@@ -431,7 +432,7 @@ export default function HomePage() {
                       {step.step}
                     </span>
                     {index < processSteps.length - 1 && (
-                      <ArrowRight className="hidden h-4 w-4 text-sage md:block" />
+                      <ArrowRight className="hidden h-4 w-4 text-sage lg:block" />
                     )}
                   </div>
                   <h3 className="mt-3 text-xl font-medium text-forest">{step.title}</h3>
@@ -492,9 +493,12 @@ export default function HomePage() {
                     Industry Context
                   </span>
 
-                  <div className="mt-6 space-y-6 divide-y divide-ivory/15">
-                    {marketFigures.map((fig) => (
-                      <div key={fig.value} className="pt-6 first:pt-0">
+                  <div className="mt-6 flex flex-col gap-6">
+                    {marketFigures.map((fig, index) => (
+                      <div
+                        key={fig.value}
+                        className={index > 0 ? 'border-t border-ivory/15 pt-6' : ''}
+                      >
                         <p className="font-serif text-4xl font-normal text-sand-soft tabular-nums sm:text-5xl">
                           {fig.value}
                         </p>
@@ -557,14 +561,14 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-charcoal text-ivory">
         <img
           src="/images/closing-dusk.webp"
-          alt="Warm lantern-lit countryside farmhouse porch overlooking Sahyadri mountains at dusk"
+          alt="Illustrative lantern-lit countryside farmhouse porch overlooking hills at dusk"
           width={1376}
           height={768}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-forest/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/50 to-charcoal/15" />
 
         <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
           <div className="max-w-2xl">
@@ -587,10 +591,10 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-ivory/45 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-ivory/10"
+                to="/contact#enquiry-form"
+                className="inline-flex items-center gap-2 rounded-full border border-ivory/60 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase text-ivory transition-colors hover:bg-ivory/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
               >
-                Schedule a Consultation
+                Talk to Our Team
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

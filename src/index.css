@@ -7,6 +7,7 @@
   --color-sage-deep: #4f6344;
   --color-sand: #d8ccb8;
   --color-sand-soft: #efe8dc;
+  --color-border-strong: #8d8475;
   /* Ochre on dark surfaces (#143822) passes AA at 4.57:1; Ochre-ink on light ivory/cards passes AA at 4.94:1+ */
   --color-ochre: #b59467;
   --color-ochre-ink: #846133;
@@ -56,7 +57,12 @@
 }
 
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+dialog::backdrop {
+  background-color: rgb(31 36 33 / 0.75);
+  backdrop-filter: blur(4px);
 }
 
 .no-scrollbar {
