@@ -133,16 +133,16 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
   const [submittedSummary, setSubmittedSummary] = useState<FormState | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const validate = (): boolean => {
+  const validate = (data: FormState): boolean => {
     const newErrors: Partial<Record<keyof FormState, string>> = {};
-    if (!form.fullName.trim()) {
+    if (!data.fullName.trim()) {
       newErrors.fullName = 'Please enter your full name.';
     }
-    const cleanPhone = form.mobileNumber.replace(/\D/g, '');
+    const cleanPhone = data.mobileNumber.replace(/\D/g, '');
     if (cleanPhone.length < 10) {
       newErrors.mobileNumber = 'Please enter a valid 10-digit mobile number.';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
       newErrors.email = 'Please enter a valid email address.';
     }
     setErrors(newErrors);
@@ -151,8 +151,21 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate() || isSubmitting) return;
+    const fd = new FormData(e.currentTarget);
+    const snapshot: FormState = {
+      fullName: String(fd.get('fullName') ?? form.fullName),
+      mobileNumber: String(fd.get('mobileNumber') ?? form.mobileNumber),
+      email: String(fd.get('email') ?? form.email),
+      preferredLocation: String(fd.get('preferredLocation') ?? form.preferredLocation),
+      interestedIn: form.interestedIn,
+      budget: String(fd.get('budget') ?? form.budget),
+      message: String(fd.get('message') ?? form.message),
+    };
+    const honeyValue = String(fd.get('_honey') ?? honey);
 
+    if (!validate(snapshot) || isSubmitting) return;
+
+    setForm(snapshot);
     setIsSubmitting(true);
     let recorded = false;
     try {
@@ -163,17 +176,17 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          'Full Name': form.fullName.trim(),
-          'Mobile Number': form.mobileNumber.trim(),
-          'Email Address': form.email.trim(),
-          'Preferred Location': form.preferredLocation,
-          'Interested In': form.interestedIn,
-          'Approximate Budget': form.budget,
-          Message: form.message.trim() || 'N/A',
-          _subject: `New Enquiry — ${form.interestedIn} (${form.fullName.trim()})`,
-          _replyto: form.email.trim(),
+          'Full Name': snapshot.fullName.trim(),
+          'Mobile Number': snapshot.mobileNumber.trim(),
+          'Email Address': snapshot.email.trim(),
+          'Preferred Location': snapshot.preferredLocation,
+          'Interested In': snapshot.interestedIn,
+          'Approximate Budget': snapshot.budget,
+          Message: snapshot.message.trim() || 'N/A',
+          _subject: `New Enquiry — ${snapshot.interestedIn} (${snapshot.fullName.trim()})`,
+          _replyto: snapshot.email.trim(),
           _template: 'table',
-          _honey: honey,
+          _honey: honeyValue,
         }),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -188,7 +201,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
       recorded = false;
     } finally {
       setFormRecordedOnServer(recorded);
-      setSubmittedSummary({ ...form });
+      setSubmittedSummary(snapshot);
       setIsSubmitting(false);
     }
   };
@@ -490,7 +503,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           aria-invalid={Boolean(errors.fullName)}
                           aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                           value={form.fullName}
-                          onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                          onChange={(e) => setForm((prev) => ({ ...prev, fullName: e.target.value }))}
                           placeholder="e.g., Rohan Kulkarni"
                           className={inputBaseClass}
                         />
@@ -518,7 +531,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           aria-invalid={Boolean(errors.mobileNumber)}
                           aria-describedby={errors.mobileNumber ? 'mobileNumber-error' : undefined}
                           value={form.mobileNumber}
-                          onChange={(e) => setForm({ ...form, mobileNumber: e.target.value })}
+                          onChange={(e) => setForm((prev) => ({ ...prev, mobileNumber: e.target.value }))}
                           placeholder="+91 98XXX XXXXX"
                           className={inputBaseClass}
                         />
@@ -546,7 +559,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'email-error' : undefined}
                           value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                           placeholder="you@domain.com"
                           className={inputBaseClass}
                         />
@@ -572,7 +585,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                             value={form.preferredLocation}
                             onChange={(e) => {
                               const val = e.target.value;
-                              setForm({ ...form, preferredLocation: val });
+                              setForm((prev) => ({ ...prev, preferredLocation: val }));
                               if (
                                 val === 'Karjat' ||
                                 val === 'Pali' ||
@@ -609,7 +622,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                             id="budget"
                             name="budget"
                             value={form.budget}
-                            onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                            onChange={(e) => setForm((prev) => ({ ...prev, budget: e.target.value }))}
                             className="w-full appearance-none rounded-lg border border-sand bg-ivory py-3 pr-10 pl-4 text-base text-charcoal focus-visible:border-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 sm:text-sm"
                           >
                             {budgetOptions.map((b) => (
@@ -638,7 +651,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                                 key={option}
                                 type="button"
                                 aria-pressed={active}
-                                onClick={() => setForm({ ...form, interestedIn: option })}
+                                onClick={() => setForm((prev) => ({ ...prev, interestedIn: option }))}
                                 className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40 ${
                                   active
                                     ? 'border-forest bg-forest text-ivory'
@@ -666,7 +679,7 @@ function ContactPageContent({ searchParams }: { searchParams: URLSearchParams })
                           name="message"
                           rows={4}
                           value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
+                          onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                           placeholder="Share any preferred plot size, number of bedrooms, construction timeline, or questions..."
                           className={inputBaseClass}
                         />
